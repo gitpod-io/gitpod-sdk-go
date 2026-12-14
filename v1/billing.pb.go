@@ -977,7 +977,7 @@ func (x ListEnterpriseUserCreditUsageRequest_SortField) Number() protoreflect.En
 
 // Deprecated: Use ListEnterpriseUserCreditUsageRequest_SortField.Descriptor instead.
 func (ListEnterpriseUserCreditUsageRequest_SortField) EnumDescriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{62, 0}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{60, 0}
 }
 
 type BillingRecord struct {
@@ -4198,207 +4198,6 @@ func (x *UsageEventCorrectionResult) GetError() string {
 	return ""
 }
 
-type UsageEventInput struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	// Must be a known event type: "environment_usage" or "llm_usage".
-	EventName string `protobuf:"bytes,2,opt,name=event_name,json=eventName,proto3" json:"event_name,omitempty"`
-	// Unix epoch seconds. Raw int64 (not google.protobuf.Timestamp) to match
-	// the storage model and allow direct CSV round-tripping.
-	Timestamp int64   `protobuf:"varint,3,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
-	Value     int64   `protobuf:"varint,4,opt,name=value,proto3" json:"value,omitempty"`
-	UserId    *string `protobuf:"bytes,5,opt,name=user_id,json=userId,proto3,oneof" json:"user_id,omitempty"`
-	// JSON-encoded payload metadata. Validated per event_name by the service.
-	PayloadJson   string `protobuf:"bytes,6,opt,name=payload_json,json=payloadJson,proto3" json:"payload_json,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *UsageEventInput) Reset() {
-	*x = UsageEventInput{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[46]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UsageEventInput) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UsageEventInput) ProtoMessage() {}
-
-func (x *UsageEventInput) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[46]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UsageEventInput.ProtoReflect.Descriptor instead.
-func (*UsageEventInput) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{46}
-}
-
-func (x *UsageEventInput) GetOrganizationId() string {
-	if x != nil {
-		return x.OrganizationId
-	}
-	return ""
-}
-
-func (x *UsageEventInput) GetEventName() string {
-	if x != nil {
-		return x.EventName
-	}
-	return ""
-}
-
-func (x *UsageEventInput) GetTimestamp() int64 {
-	if x != nil {
-		return x.Timestamp
-	}
-	return 0
-}
-
-func (x *UsageEventInput) GetValue() int64 {
-	if x != nil {
-		return x.Value
-	}
-	return 0
-}
-
-func (x *UsageEventInput) GetUserId() string {
-	if x != nil && x.UserId != nil {
-		return *x.UserId
-	}
-	return ""
-}
-
-func (x *UsageEventInput) GetPayloadJson() string {
-	if x != nil {
-		return x.PayloadJson
-	}
-	return ""
-}
-
-type UsageEventInsertResult struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Original input fields echoed back.
-	OrganizationId string `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
-	EventName      string `protobuf:"bytes,2,opt,name=event_name,json=eventName,proto3" json:"event_name,omitempty"`
-	// Unix epoch seconds (echoed from input).
-	Timestamp   int64  `protobuf:"varint,3,opt,name=timestamp,proto3" json:"timestamp,omitempty"`
-	Value       int64  `protobuf:"varint,4,opt,name=value,proto3" json:"value,omitempty"`
-	UserId      string `protobuf:"bytes,5,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	PayloadJson string `protobuf:"bytes,6,opt,name=payload_json,json=payloadJson,proto3" json:"payload_json,omitempty"`
-	// "ok", "skipped", or "error".
-	Status string `protobuf:"bytes,7,opt,name=status,proto3" json:"status,omitempty"`
-	// Generated idempotency key (empty for validation errors before key generation).
-	IdempotencyKey string `protobuf:"bytes,8,opt,name=idempotency_key,json=idempotencyKey,proto3" json:"idempotency_key,omitempty"`
-	// Error/skip reason (empty for status "ok").
-	Message       string `protobuf:"bytes,9,opt,name=message,proto3" json:"message,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *UsageEventInsertResult) Reset() {
-	*x = UsageEventInsertResult{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[47]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *UsageEventInsertResult) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*UsageEventInsertResult) ProtoMessage() {}
-
-func (x *UsageEventInsertResult) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[47]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use UsageEventInsertResult.ProtoReflect.Descriptor instead.
-func (*UsageEventInsertResult) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{47}
-}
-
-func (x *UsageEventInsertResult) GetOrganizationId() string {
-	if x != nil {
-		return x.OrganizationId
-	}
-	return ""
-}
-
-func (x *UsageEventInsertResult) GetEventName() string {
-	if x != nil {
-		return x.EventName
-	}
-	return ""
-}
-
-func (x *UsageEventInsertResult) GetTimestamp() int64 {
-	if x != nil {
-		return x.Timestamp
-	}
-	return 0
-}
-
-func (x *UsageEventInsertResult) GetValue() int64 {
-	if x != nil {
-		return x.Value
-	}
-	return 0
-}
-
-func (x *UsageEventInsertResult) GetUserId() string {
-	if x != nil {
-		return x.UserId
-	}
-	return ""
-}
-
-func (x *UsageEventInsertResult) GetPayloadJson() string {
-	if x != nil {
-		return x.PayloadJson
-	}
-	return ""
-}
-
-func (x *UsageEventInsertResult) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *UsageEventInsertResult) GetIdempotencyKey() string {
-	if x != nil {
-		return x.IdempotencyKey
-	}
-	return ""
-}
-
-func (x *UsageEventInsertResult) GetMessage() string {
-	if x != nil {
-		return x.Message
-	}
-	return ""
-}
-
 type BYOKRateCardRate struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Id             string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -4417,7 +4216,7 @@ type BYOKRateCardRate struct {
 
 func (x *BYOKRateCardRate) Reset() {
 	*x = BYOKRateCardRate{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[48]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4429,7 +4228,7 @@ func (x *BYOKRateCardRate) String() string {
 func (*BYOKRateCardRate) ProtoMessage() {}
 
 func (x *BYOKRateCardRate) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[48]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4442,7 +4241,7 @@ func (x *BYOKRateCardRate) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BYOKRateCardRate.ProtoReflect.Descriptor instead.
 func (*BYOKRateCardRate) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{48}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *BYOKRateCardRate) GetId() string {
@@ -4521,7 +4320,7 @@ type EnterpriseAIUserBudgetPolicy struct {
 
 func (x *EnterpriseAIUserBudgetPolicy) Reset() {
 	*x = EnterpriseAIUserBudgetPolicy{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[49]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4533,7 +4332,7 @@ func (x *EnterpriseAIUserBudgetPolicy) String() string {
 func (*EnterpriseAIUserBudgetPolicy) ProtoMessage() {}
 
 func (x *EnterpriseAIUserBudgetPolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[49]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4546,7 +4345,7 @@ func (x *EnterpriseAIUserBudgetPolicy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnterpriseAIUserBudgetPolicy.ProtoReflect.Descriptor instead.
 func (*EnterpriseAIUserBudgetPolicy) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{49}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *EnterpriseAIUserBudgetPolicy) GetId() string {
@@ -4629,7 +4428,7 @@ type EffectiveEnterpriseAIUserBudgetPolicy struct {
 
 func (x *EffectiveEnterpriseAIUserBudgetPolicy) Reset() {
 	*x = EffectiveEnterpriseAIUserBudgetPolicy{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[50]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4641,7 +4440,7 @@ func (x *EffectiveEnterpriseAIUserBudgetPolicy) String() string {
 func (*EffectiveEnterpriseAIUserBudgetPolicy) ProtoMessage() {}
 
 func (x *EffectiveEnterpriseAIUserBudgetPolicy) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[50]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4654,7 +4453,7 @@ func (x *EffectiveEnterpriseAIUserBudgetPolicy) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use EffectiveEnterpriseAIUserBudgetPolicy.ProtoReflect.Descriptor instead.
 func (*EffectiveEnterpriseAIUserBudgetPolicy) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{50}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *EffectiveEnterpriseAIUserBudgetPolicy) GetSource() EnterpriseAIUserBudgetPolicySource {
@@ -4682,7 +4481,7 @@ type GetEnterpriseAIUserBudgetPolicyRequest struct {
 
 func (x *GetEnterpriseAIUserBudgetPolicyRequest) Reset() {
 	*x = GetEnterpriseAIUserBudgetPolicyRequest{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[51]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4694,7 +4493,7 @@ func (x *GetEnterpriseAIUserBudgetPolicyRequest) String() string {
 func (*GetEnterpriseAIUserBudgetPolicyRequest) ProtoMessage() {}
 
 func (x *GetEnterpriseAIUserBudgetPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[51]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4707,7 +4506,7 @@ func (x *GetEnterpriseAIUserBudgetPolicyRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use GetEnterpriseAIUserBudgetPolicyRequest.ProtoReflect.Descriptor instead.
 func (*GetEnterpriseAIUserBudgetPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{51}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *GetEnterpriseAIUserBudgetPolicyRequest) GetOrganizationId() string {
@@ -4741,7 +4540,7 @@ type GetEnterpriseAIUserBudgetPolicyResponse struct {
 
 func (x *GetEnterpriseAIUserBudgetPolicyResponse) Reset() {
 	*x = GetEnterpriseAIUserBudgetPolicyResponse{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[52]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4753,7 +4552,7 @@ func (x *GetEnterpriseAIUserBudgetPolicyResponse) String() string {
 func (*GetEnterpriseAIUserBudgetPolicyResponse) ProtoMessage() {}
 
 func (x *GetEnterpriseAIUserBudgetPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[52]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4766,7 +4565,7 @@ func (x *GetEnterpriseAIUserBudgetPolicyResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetEnterpriseAIUserBudgetPolicyResponse.ProtoReflect.Descriptor instead.
 func (*GetEnterpriseAIUserBudgetPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{52}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *GetEnterpriseAIUserBudgetPolicyResponse) GetPolicy() *EnterpriseAIUserBudgetPolicy {
@@ -4800,7 +4599,7 @@ type SetEnterpriseAIUserBudgetPolicyRequest struct {
 
 func (x *SetEnterpriseAIUserBudgetPolicyRequest) Reset() {
 	*x = SetEnterpriseAIUserBudgetPolicyRequest{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[53]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4812,7 +4611,7 @@ func (x *SetEnterpriseAIUserBudgetPolicyRequest) String() string {
 func (*SetEnterpriseAIUserBudgetPolicyRequest) ProtoMessage() {}
 
 func (x *SetEnterpriseAIUserBudgetPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[53]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4825,7 +4624,7 @@ func (x *SetEnterpriseAIUserBudgetPolicyRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use SetEnterpriseAIUserBudgetPolicyRequest.ProtoReflect.Descriptor instead.
 func (*SetEnterpriseAIUserBudgetPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{53}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *SetEnterpriseAIUserBudgetPolicyRequest) GetOrganizationId() string {
@@ -4886,7 +4685,7 @@ type SetEnterpriseAIUserBudgetPolicyResponse struct {
 
 func (x *SetEnterpriseAIUserBudgetPolicyResponse) Reset() {
 	*x = SetEnterpriseAIUserBudgetPolicyResponse{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[54]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4898,7 +4697,7 @@ func (x *SetEnterpriseAIUserBudgetPolicyResponse) String() string {
 func (*SetEnterpriseAIUserBudgetPolicyResponse) ProtoMessage() {}
 
 func (x *SetEnterpriseAIUserBudgetPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[54]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4911,7 +4710,7 @@ func (x *SetEnterpriseAIUserBudgetPolicyResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use SetEnterpriseAIUserBudgetPolicyResponse.ProtoReflect.Descriptor instead.
 func (*SetEnterpriseAIUserBudgetPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{54}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *SetEnterpriseAIUserBudgetPolicyResponse) GetPolicy() *EnterpriseAIUserBudgetPolicy {
@@ -4932,7 +4731,7 @@ type DeleteEnterpriseAIUserBudgetPolicyRequest struct {
 
 func (x *DeleteEnterpriseAIUserBudgetPolicyRequest) Reset() {
 	*x = DeleteEnterpriseAIUserBudgetPolicyRequest{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[55]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4944,7 +4743,7 @@ func (x *DeleteEnterpriseAIUserBudgetPolicyRequest) String() string {
 func (*DeleteEnterpriseAIUserBudgetPolicyRequest) ProtoMessage() {}
 
 func (x *DeleteEnterpriseAIUserBudgetPolicyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[55]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4957,7 +4756,7 @@ func (x *DeleteEnterpriseAIUserBudgetPolicyRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use DeleteEnterpriseAIUserBudgetPolicyRequest.ProtoReflect.Descriptor instead.
 func (*DeleteEnterpriseAIUserBudgetPolicyRequest) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{55}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *DeleteEnterpriseAIUserBudgetPolicyRequest) GetOrganizationId() string {
@@ -4989,7 +4788,7 @@ type DeleteEnterpriseAIUserBudgetPolicyResponse struct {
 
 func (x *DeleteEnterpriseAIUserBudgetPolicyResponse) Reset() {
 	*x = DeleteEnterpriseAIUserBudgetPolicyResponse{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[56]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5001,7 +4800,7 @@ func (x *DeleteEnterpriseAIUserBudgetPolicyResponse) String() string {
 func (*DeleteEnterpriseAIUserBudgetPolicyResponse) ProtoMessage() {}
 
 func (x *DeleteEnterpriseAIUserBudgetPolicyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[56]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5014,7 +4813,7 @@ func (x *DeleteEnterpriseAIUserBudgetPolicyResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use DeleteEnterpriseAIUserBudgetPolicyResponse.ProtoReflect.Descriptor instead.
 func (*DeleteEnterpriseAIUserBudgetPolicyResponse) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{56}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{54}
 }
 
 type GetCumulativeCreditUsageRequest struct {
@@ -5030,7 +4829,7 @@ type GetCumulativeCreditUsageRequest struct {
 
 func (x *GetCumulativeCreditUsageRequest) Reset() {
 	*x = GetCumulativeCreditUsageRequest{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[57]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5042,7 +4841,7 @@ func (x *GetCumulativeCreditUsageRequest) String() string {
 func (*GetCumulativeCreditUsageRequest) ProtoMessage() {}
 
 func (x *GetCumulativeCreditUsageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[57]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5055,7 +4854,7 @@ func (x *GetCumulativeCreditUsageRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCumulativeCreditUsageRequest.ProtoReflect.Descriptor instead.
 func (*GetCumulativeCreditUsageRequest) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{57}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *GetCumulativeCreditUsageRequest) GetOrganizationId() string {
@@ -5095,7 +4894,7 @@ type GetCumulativeCreditUsageResponse struct {
 
 func (x *GetCumulativeCreditUsageResponse) Reset() {
 	*x = GetCumulativeCreditUsageResponse{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[58]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5107,7 +4906,7 @@ func (x *GetCumulativeCreditUsageResponse) String() string {
 func (*GetCumulativeCreditUsageResponse) ProtoMessage() {}
 
 func (x *GetCumulativeCreditUsageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[58]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5120,7 +4919,7 @@ func (x *GetCumulativeCreditUsageResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetCumulativeCreditUsageResponse.ProtoReflect.Descriptor instead.
 func (*GetCumulativeCreditUsageResponse) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{58}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *GetCumulativeCreditUsageResponse) GetOrgUsage() *CumulativeCreditUsage {
@@ -5171,7 +4970,7 @@ type CumulativeCreditUsage struct {
 
 func (x *CumulativeCreditUsage) Reset() {
 	*x = CumulativeCreditUsage{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[59]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5183,7 +4982,7 @@ func (x *CumulativeCreditUsage) String() string {
 func (*CumulativeCreditUsage) ProtoMessage() {}
 
 func (x *CumulativeCreditUsage) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[59]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5196,7 +4995,7 @@ func (x *CumulativeCreditUsage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CumulativeCreditUsage.ProtoReflect.Descriptor instead.
 func (*CumulativeCreditUsage) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{59}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *CumulativeCreditUsage) GetTotalCredits() float64 {
@@ -5229,7 +5028,7 @@ type TeamCumulativeCreditUsage struct {
 
 func (x *TeamCumulativeCreditUsage) Reset() {
 	*x = TeamCumulativeCreditUsage{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[60]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5241,7 +5040,7 @@ func (x *TeamCumulativeCreditUsage) String() string {
 func (*TeamCumulativeCreditUsage) ProtoMessage() {}
 
 func (x *TeamCumulativeCreditUsage) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[60]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5254,7 +5053,7 @@ func (x *TeamCumulativeCreditUsage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeamCumulativeCreditUsage.ProtoReflect.Descriptor instead.
 func (*TeamCumulativeCreditUsage) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{60}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *TeamCumulativeCreditUsage) GetTeamId() string {
@@ -5306,7 +5105,7 @@ type UserCreditBudgetUsage struct {
 
 func (x *UserCreditBudgetUsage) Reset() {
 	*x = UserCreditBudgetUsage{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[61]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5318,7 +5117,7 @@ func (x *UserCreditBudgetUsage) String() string {
 func (*UserCreditBudgetUsage) ProtoMessage() {}
 
 func (x *UserCreditBudgetUsage) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[61]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5331,7 +5130,7 @@ func (x *UserCreditBudgetUsage) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserCreditBudgetUsage.ProtoReflect.Descriptor instead.
 func (*UserCreditBudgetUsage) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{61}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *UserCreditBudgetUsage) GetUserId() string {
@@ -5420,7 +5219,7 @@ type ListEnterpriseUserCreditUsageRequest struct {
 
 func (x *ListEnterpriseUserCreditUsageRequest) Reset() {
 	*x = ListEnterpriseUserCreditUsageRequest{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[62]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5432,7 +5231,7 @@ func (x *ListEnterpriseUserCreditUsageRequest) String() string {
 func (*ListEnterpriseUserCreditUsageRequest) ProtoMessage() {}
 
 func (x *ListEnterpriseUserCreditUsageRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[62]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5445,7 +5244,7 @@ func (x *ListEnterpriseUserCreditUsageRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use ListEnterpriseUserCreditUsageRequest.ProtoReflect.Descriptor instead.
 func (*ListEnterpriseUserCreditUsageRequest) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{62}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *ListEnterpriseUserCreditUsageRequest) GetPagination() *PaginationRequest {
@@ -5490,7 +5289,7 @@ type ListEnterpriseUserCreditUsageResponse struct {
 
 func (x *ListEnterpriseUserCreditUsageResponse) Reset() {
 	*x = ListEnterpriseUserCreditUsageResponse{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[63]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5502,7 +5301,7 @@ func (x *ListEnterpriseUserCreditUsageResponse) String() string {
 func (*ListEnterpriseUserCreditUsageResponse) ProtoMessage() {}
 
 func (x *ListEnterpriseUserCreditUsageResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[63]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5515,7 +5314,7 @@ func (x *ListEnterpriseUserCreditUsageResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use ListEnterpriseUserCreditUsageResponse.ProtoReflect.Descriptor instead.
 func (*ListEnterpriseUserCreditUsageResponse) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{63}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *ListEnterpriseUserCreditUsageResponse) GetUserUsage() []*UserCreditBudgetUsage {
@@ -5558,7 +5357,7 @@ type TeamCreditAllocationInfo struct {
 
 func (x *TeamCreditAllocationInfo) Reset() {
 	*x = TeamCreditAllocationInfo{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[64]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5570,7 +5369,7 @@ func (x *TeamCreditAllocationInfo) String() string {
 func (*TeamCreditAllocationInfo) ProtoMessage() {}
 
 func (x *TeamCreditAllocationInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[64]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5583,7 +5382,7 @@ func (x *TeamCreditAllocationInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use TeamCreditAllocationInfo.ProtoReflect.Descriptor instead.
 func (*TeamCreditAllocationInfo) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{64}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *TeamCreditAllocationInfo) GetId() string {
@@ -5657,7 +5456,7 @@ type CreateTeamCreditAllocationRequest struct {
 
 func (x *CreateTeamCreditAllocationRequest) Reset() {
 	*x = CreateTeamCreditAllocationRequest{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[65]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5669,7 +5468,7 @@ func (x *CreateTeamCreditAllocationRequest) String() string {
 func (*CreateTeamCreditAllocationRequest) ProtoMessage() {}
 
 func (x *CreateTeamCreditAllocationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[65]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5682,7 +5481,7 @@ func (x *CreateTeamCreditAllocationRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use CreateTeamCreditAllocationRequest.ProtoReflect.Descriptor instead.
 func (*CreateTeamCreditAllocationRequest) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{65}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *CreateTeamCreditAllocationRequest) GetOrganizationId() string {
@@ -5729,7 +5528,7 @@ type CreateTeamCreditAllocationResponse struct {
 
 func (x *CreateTeamCreditAllocationResponse) Reset() {
 	*x = CreateTeamCreditAllocationResponse{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[66]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5741,7 +5540,7 @@ func (x *CreateTeamCreditAllocationResponse) String() string {
 func (*CreateTeamCreditAllocationResponse) ProtoMessage() {}
 
 func (x *CreateTeamCreditAllocationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[66]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5754,7 +5553,7 @@ func (x *CreateTeamCreditAllocationResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use CreateTeamCreditAllocationResponse.ProtoReflect.Descriptor instead.
 func (*CreateTeamCreditAllocationResponse) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{66}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *CreateTeamCreditAllocationResponse) GetAllocation() *TeamCreditAllocationInfo {
@@ -5774,7 +5573,7 @@ type GetTeamCreditAllocationRequest struct {
 
 func (x *GetTeamCreditAllocationRequest) Reset() {
 	*x = GetTeamCreditAllocationRequest{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[67]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5786,7 +5585,7 @@ func (x *GetTeamCreditAllocationRequest) String() string {
 func (*GetTeamCreditAllocationRequest) ProtoMessage() {}
 
 func (x *GetTeamCreditAllocationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[67]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5799,7 +5598,7 @@ func (x *GetTeamCreditAllocationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTeamCreditAllocationRequest.ProtoReflect.Descriptor instead.
 func (*GetTeamCreditAllocationRequest) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{67}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *GetTeamCreditAllocationRequest) GetOrganizationId() string {
@@ -5825,7 +5624,7 @@ type GetTeamCreditAllocationResponse struct {
 
 func (x *GetTeamCreditAllocationResponse) Reset() {
 	*x = GetTeamCreditAllocationResponse{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[68]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5837,7 +5636,7 @@ func (x *GetTeamCreditAllocationResponse) String() string {
 func (*GetTeamCreditAllocationResponse) ProtoMessage() {}
 
 func (x *GetTeamCreditAllocationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[68]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5850,7 +5649,7 @@ func (x *GetTeamCreditAllocationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTeamCreditAllocationResponse.ProtoReflect.Descriptor instead.
 func (*GetTeamCreditAllocationResponse) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{68}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *GetTeamCreditAllocationResponse) GetAllocation() *TeamCreditAllocationInfo {
@@ -5879,7 +5678,7 @@ type UpdateTeamCreditAllocationRequest struct {
 
 func (x *UpdateTeamCreditAllocationRequest) Reset() {
 	*x = UpdateTeamCreditAllocationRequest{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[69]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5891,7 +5690,7 @@ func (x *UpdateTeamCreditAllocationRequest) String() string {
 func (*UpdateTeamCreditAllocationRequest) ProtoMessage() {}
 
 func (x *UpdateTeamCreditAllocationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[69]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5904,7 +5703,7 @@ func (x *UpdateTeamCreditAllocationRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use UpdateTeamCreditAllocationRequest.ProtoReflect.Descriptor instead.
 func (*UpdateTeamCreditAllocationRequest) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{69}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *UpdateTeamCreditAllocationRequest) GetOrganizationId() string {
@@ -5965,7 +5764,7 @@ type UpdateTeamCreditAllocationResponse struct {
 
 func (x *UpdateTeamCreditAllocationResponse) Reset() {
 	*x = UpdateTeamCreditAllocationResponse{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[70]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5977,7 +5776,7 @@ func (x *UpdateTeamCreditAllocationResponse) String() string {
 func (*UpdateTeamCreditAllocationResponse) ProtoMessage() {}
 
 func (x *UpdateTeamCreditAllocationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[70]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5990,7 +5789,7 @@ func (x *UpdateTeamCreditAllocationResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use UpdateTeamCreditAllocationResponse.ProtoReflect.Descriptor instead.
 func (*UpdateTeamCreditAllocationResponse) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{70}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *UpdateTeamCreditAllocationResponse) GetAllocation() *TeamCreditAllocationInfo {
@@ -6010,7 +5809,7 @@ type DeleteTeamCreditAllocationRequest struct {
 
 func (x *DeleteTeamCreditAllocationRequest) Reset() {
 	*x = DeleteTeamCreditAllocationRequest{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[71]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6022,7 +5821,7 @@ func (x *DeleteTeamCreditAllocationRequest) String() string {
 func (*DeleteTeamCreditAllocationRequest) ProtoMessage() {}
 
 func (x *DeleteTeamCreditAllocationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[71]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6035,7 +5834,7 @@ func (x *DeleteTeamCreditAllocationRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use DeleteTeamCreditAllocationRequest.ProtoReflect.Descriptor instead.
 func (*DeleteTeamCreditAllocationRequest) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{71}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *DeleteTeamCreditAllocationRequest) GetOrganizationId() string {
@@ -6060,7 +5859,7 @@ type DeleteTeamCreditAllocationResponse struct {
 
 func (x *DeleteTeamCreditAllocationResponse) Reset() {
 	*x = DeleteTeamCreditAllocationResponse{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[72]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6072,7 +5871,7 @@ func (x *DeleteTeamCreditAllocationResponse) String() string {
 func (*DeleteTeamCreditAllocationResponse) ProtoMessage() {}
 
 func (x *DeleteTeamCreditAllocationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[72]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6085,7 +5884,7 @@ func (x *DeleteTeamCreditAllocationResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use DeleteTeamCreditAllocationResponse.ProtoReflect.Descriptor instead.
 func (*DeleteTeamCreditAllocationResponse) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{72}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{70}
 }
 
 // Specifies a single environment and the time range of events to correct.
@@ -6108,7 +5907,7 @@ type EnvironmentCorrectionSpec struct {
 
 func (x *EnvironmentCorrectionSpec) Reset() {
 	*x = EnvironmentCorrectionSpec{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[73]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6120,7 +5919,7 @@ func (x *EnvironmentCorrectionSpec) String() string {
 func (*EnvironmentCorrectionSpec) ProtoMessage() {}
 
 func (x *EnvironmentCorrectionSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[73]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6133,7 +5932,7 @@ func (x *EnvironmentCorrectionSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnvironmentCorrectionSpec.ProtoReflect.Descriptor instead.
 func (*EnvironmentCorrectionSpec) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{73}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *EnvironmentCorrectionSpec) GetEnvironmentId() string {
@@ -6175,7 +5974,7 @@ type EnvironmentUsageSummary struct {
 
 func (x *EnvironmentUsageSummary) Reset() {
 	*x = EnvironmentUsageSummary{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[74]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6187,7 +5986,7 @@ func (x *EnvironmentUsageSummary) String() string {
 func (*EnvironmentUsageSummary) ProtoMessage() {}
 
 func (x *EnvironmentUsageSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[74]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6200,7 +5999,7 @@ func (x *EnvironmentUsageSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnvironmentUsageSummary.ProtoReflect.Descriptor instead.
 func (*EnvironmentUsageSummary) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{74}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *EnvironmentUsageSummary) GetEnvironmentId() string {
@@ -6233,7 +6032,7 @@ type ListEnterpriseAITeamUsageRequest_Filter struct {
 
 func (x *ListEnterpriseAITeamUsageRequest_Filter) Reset() {
 	*x = ListEnterpriseAITeamUsageRequest_Filter{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[75]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6245,7 +6044,7 @@ func (x *ListEnterpriseAITeamUsageRequest_Filter) String() string {
 func (*ListEnterpriseAITeamUsageRequest_Filter) ProtoMessage() {}
 
 func (x *ListEnterpriseAITeamUsageRequest_Filter) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[75]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6278,7 +6077,7 @@ type ListEnterpriseAIUserUsageRequest_Sort struct {
 
 func (x *ListEnterpriseAIUserUsageRequest_Sort) Reset() {
 	*x = ListEnterpriseAIUserUsageRequest_Sort{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[76]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6290,7 +6089,7 @@ func (x *ListEnterpriseAIUserUsageRequest_Sort) String() string {
 func (*ListEnterpriseAIUserUsageRequest_Sort) ProtoMessage() {}
 
 func (x *ListEnterpriseAIUserUsageRequest_Sort) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[76]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6332,7 +6131,7 @@ type ListEnterpriseAIUserUsageRequest_Filter struct {
 
 func (x *ListEnterpriseAIUserUsageRequest_Filter) Reset() {
 	*x = ListEnterpriseAIUserUsageRequest_Filter{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[77]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6344,7 +6143,7 @@ func (x *ListEnterpriseAIUserUsageRequest_Filter) String() string {
 func (*ListEnterpriseAIUserUsageRequest_Filter) ProtoMessage() {}
 
 func (x *ListEnterpriseAIUserUsageRequest_Filter) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[77]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6377,7 +6176,7 @@ type ListEnterpriseUserCreditUsageRequest_Sort struct {
 
 func (x *ListEnterpriseUserCreditUsageRequest_Sort) Reset() {
 	*x = ListEnterpriseUserCreditUsageRequest_Sort{}
-	mi := &file_gitpod_v1_billing_proto_msgTypes[78]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6389,7 +6188,7 @@ func (x *ListEnterpriseUserCreditUsageRequest_Sort) String() string {
 func (*ListEnterpriseUserCreditUsageRequest_Sort) ProtoMessage() {}
 
 func (x *ListEnterpriseUserCreditUsageRequest_Sort) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_billing_proto_msgTypes[78]
+	mi := &file_gitpod_v1_billing_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6402,7 +6201,7 @@ func (x *ListEnterpriseUserCreditUsageRequest_Sort) ProtoReflect() protoreflect.
 
 // Deprecated: Use ListEnterpriseUserCreditUsageRequest_Sort.ProtoReflect.Descriptor instead.
 func (*ListEnterpriseUserCreditUsageRequest_Sort) Descriptor() ([]byte, []int) {
-	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{62, 0}
+	return file_gitpod_v1_billing_proto_rawDescGZIP(), []int{60, 0}
 }
 
 func (x *ListEnterpriseUserCreditUsageRequest_Sort) GetField() ListEnterpriseUserCreditUsageRequest_SortField {
@@ -6722,28 +6521,7 @@ const file_gitpod_v1_billing_proto_rawDesc = "" +
 	"\x1aUsageEventCorrectionResult\x12'\n" +
 	"\x0fidempotency_key\x18\x01 \x01(\tR\x0eidempotencyKey\x12\x18\n" +
 	"\asuccess\x18\x02 \x01(\bR\asuccess\x12\x14\n" +
-	"\x05error\x18\x03 \x01(\tR\x05error\"\xf6\x01\n" +
-	"\x0fUsageEventInput\x121\n" +
-	"\x0forganization_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x0eorganizationId\x12&\n" +
-	"\n" +
-	"event_name\x18\x02 \x01(\tB\a\xbaH\x04r\x02\x10\x01R\teventName\x12%\n" +
-	"\ttimestamp\x18\x03 \x01(\x03B\a\xbaH\x04\"\x02 \x00R\ttimestamp\x12\x14\n" +
-	"\x05value\x18\x04 \x01(\x03R\x05value\x12\x1c\n" +
-	"\auser_id\x18\x05 \x01(\tH\x00R\x06userId\x88\x01\x01\x12!\n" +
-	"\fpayload_json\x18\x06 \x01(\tR\vpayloadJsonB\n" +
-	"\n" +
-	"\b_user_id\"\xab\x02\n" +
-	"\x16UsageEventInsertResult\x12'\n" +
-	"\x0forganization_id\x18\x01 \x01(\tR\x0eorganizationId\x12\x1d\n" +
-	"\n" +
-	"event_name\x18\x02 \x01(\tR\teventName\x12\x1c\n" +
-	"\ttimestamp\x18\x03 \x01(\x03R\ttimestamp\x12\x14\n" +
-	"\x05value\x18\x04 \x01(\x03R\x05value\x12\x17\n" +
-	"\auser_id\x18\x05 \x01(\tR\x06userId\x12!\n" +
-	"\fpayload_json\x18\x06 \x01(\tR\vpayloadJson\x12\x16\n" +
-	"\x06status\x18\a \x01(\tR\x06status\x12'\n" +
-	"\x0fidempotency_key\x18\b \x01(\tR\x0eidempotencyKey\x12\x18\n" +
-	"\amessage\x18\t \x01(\tR\amessage\"\xb4\x03\n" +
+	"\x05error\x18\x03 \x01(\tR\x05error\"\xb4\x03\n" +
 	"\x10BYOKRateCardRate\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x121\n" +
 	"\x0forganization_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x0eorganizationId\x12\x14\n" +
@@ -7033,7 +6811,7 @@ func file_gitpod_v1_billing_proto_rawDescGZIP() []byte {
 }
 
 var file_gitpod_v1_billing_proto_enumTypes = make([]protoimpl.EnumInfo, 18)
-var file_gitpod_v1_billing_proto_msgTypes = make([]protoimpl.MessageInfo, 79)
+var file_gitpod_v1_billing_proto_msgTypes = make([]protoimpl.MessageInfo, 77)
 var file_gitpod_v1_billing_proto_goTypes = []any{
 	(BillingPlanKind)(0),                                // 0: gitpod.v1.BillingPlanKind
 	(CreditCardVerificationStatus)(0),                   // 1: gitpod.v1.CreditCardVerificationStatus
@@ -7099,84 +6877,82 @@ var file_gitpod_v1_billing_proto_goTypes = []any{
 	(*EnterpriseAIUsageTimeSeriesFilter)(nil),           // 61: gitpod.v1.EnterpriseAIUsageTimeSeriesFilter
 	(*GetEnterpriseAIUsageTimeSeriesResponse)(nil),      // 62: gitpod.v1.GetEnterpriseAIUsageTimeSeriesResponse
 	(*UsageEventCorrectionResult)(nil),                  // 63: gitpod.v1.UsageEventCorrectionResult
-	(*UsageEventInput)(nil),                             // 64: gitpod.v1.UsageEventInput
-	(*UsageEventInsertResult)(nil),                      // 65: gitpod.v1.UsageEventInsertResult
-	(*BYOKRateCardRate)(nil),                            // 66: gitpod.v1.BYOKRateCardRate
-	(*EnterpriseAIUserBudgetPolicy)(nil),                // 67: gitpod.v1.EnterpriseAIUserBudgetPolicy
-	(*EffectiveEnterpriseAIUserBudgetPolicy)(nil),       // 68: gitpod.v1.EffectiveEnterpriseAIUserBudgetPolicy
-	(*GetEnterpriseAIUserBudgetPolicyRequest)(nil),      // 69: gitpod.v1.GetEnterpriseAIUserBudgetPolicyRequest
-	(*GetEnterpriseAIUserBudgetPolicyResponse)(nil),     // 70: gitpod.v1.GetEnterpriseAIUserBudgetPolicyResponse
-	(*SetEnterpriseAIUserBudgetPolicyRequest)(nil),      // 71: gitpod.v1.SetEnterpriseAIUserBudgetPolicyRequest
-	(*SetEnterpriseAIUserBudgetPolicyResponse)(nil),     // 72: gitpod.v1.SetEnterpriseAIUserBudgetPolicyResponse
-	(*DeleteEnterpriseAIUserBudgetPolicyRequest)(nil),   // 73: gitpod.v1.DeleteEnterpriseAIUserBudgetPolicyRequest
-	(*DeleteEnterpriseAIUserBudgetPolicyResponse)(nil),  // 74: gitpod.v1.DeleteEnterpriseAIUserBudgetPolicyResponse
-	(*GetCumulativeCreditUsageRequest)(nil),             // 75: gitpod.v1.GetCumulativeCreditUsageRequest
-	(*GetCumulativeCreditUsageResponse)(nil),            // 76: gitpod.v1.GetCumulativeCreditUsageResponse
-	(*CumulativeCreditUsage)(nil),                       // 77: gitpod.v1.CumulativeCreditUsage
-	(*TeamCumulativeCreditUsage)(nil),                   // 78: gitpod.v1.TeamCumulativeCreditUsage
-	(*UserCreditBudgetUsage)(nil),                       // 79: gitpod.v1.UserCreditBudgetUsage
-	(*ListEnterpriseUserCreditUsageRequest)(nil),        // 80: gitpod.v1.ListEnterpriseUserCreditUsageRequest
-	(*ListEnterpriseUserCreditUsageResponse)(nil),       // 81: gitpod.v1.ListEnterpriseUserCreditUsageResponse
-	(*TeamCreditAllocationInfo)(nil),                    // 82: gitpod.v1.TeamCreditAllocationInfo
-	(*CreateTeamCreditAllocationRequest)(nil),           // 83: gitpod.v1.CreateTeamCreditAllocationRequest
-	(*CreateTeamCreditAllocationResponse)(nil),          // 84: gitpod.v1.CreateTeamCreditAllocationResponse
-	(*GetTeamCreditAllocationRequest)(nil),              // 85: gitpod.v1.GetTeamCreditAllocationRequest
-	(*GetTeamCreditAllocationResponse)(nil),             // 86: gitpod.v1.GetTeamCreditAllocationResponse
-	(*UpdateTeamCreditAllocationRequest)(nil),           // 87: gitpod.v1.UpdateTeamCreditAllocationRequest
-	(*UpdateTeamCreditAllocationResponse)(nil),          // 88: gitpod.v1.UpdateTeamCreditAllocationResponse
-	(*DeleteTeamCreditAllocationRequest)(nil),           // 89: gitpod.v1.DeleteTeamCreditAllocationRequest
-	(*DeleteTeamCreditAllocationResponse)(nil),          // 90: gitpod.v1.DeleteTeamCreditAllocationResponse
-	(*EnvironmentCorrectionSpec)(nil),                   // 91: gitpod.v1.EnvironmentCorrectionSpec
-	(*EnvironmentUsageSummary)(nil),                     // 92: gitpod.v1.EnvironmentUsageSummary
-	(*ListEnterpriseAITeamUsageRequest_Filter)(nil),     // 93: gitpod.v1.ListEnterpriseAITeamUsageRequest.Filter
-	(*ListEnterpriseAIUserUsageRequest_Sort)(nil),       // 94: gitpod.v1.ListEnterpriseAIUserUsageRequest.Sort
-	(*ListEnterpriseAIUserUsageRequest_Filter)(nil),     // 95: gitpod.v1.ListEnterpriseAIUserUsageRequest.Filter
-	(*ListEnterpriseUserCreditUsageRequest_Sort)(nil),   // 96: gitpod.v1.ListEnterpriseUserCreditUsageRequest.Sort
-	(*timestamppb.Timestamp)(nil),                       // 97: google.protobuf.Timestamp
-	(*Subject)(nil),                                     // 98: gitpod.v1.Subject
-	(*DateRange)(nil),                                   // 99: gitpod.v1.DateRange
-	(*PaginationRequest)(nil),                           // 100: gitpod.v1.PaginationRequest
-	(*PaginationResponse)(nil),                          // 101: gitpod.v1.PaginationResponse
-	(SortOrder)(0),                                      // 102: gitpod.v1.SortOrder
+	(*BYOKRateCardRate)(nil),                            // 64: gitpod.v1.BYOKRateCardRate
+	(*EnterpriseAIUserBudgetPolicy)(nil),                // 65: gitpod.v1.EnterpriseAIUserBudgetPolicy
+	(*EffectiveEnterpriseAIUserBudgetPolicy)(nil),       // 66: gitpod.v1.EffectiveEnterpriseAIUserBudgetPolicy
+	(*GetEnterpriseAIUserBudgetPolicyRequest)(nil),      // 67: gitpod.v1.GetEnterpriseAIUserBudgetPolicyRequest
+	(*GetEnterpriseAIUserBudgetPolicyResponse)(nil),     // 68: gitpod.v1.GetEnterpriseAIUserBudgetPolicyResponse
+	(*SetEnterpriseAIUserBudgetPolicyRequest)(nil),      // 69: gitpod.v1.SetEnterpriseAIUserBudgetPolicyRequest
+	(*SetEnterpriseAIUserBudgetPolicyResponse)(nil),     // 70: gitpod.v1.SetEnterpriseAIUserBudgetPolicyResponse
+	(*DeleteEnterpriseAIUserBudgetPolicyRequest)(nil),   // 71: gitpod.v1.DeleteEnterpriseAIUserBudgetPolicyRequest
+	(*DeleteEnterpriseAIUserBudgetPolicyResponse)(nil),  // 72: gitpod.v1.DeleteEnterpriseAIUserBudgetPolicyResponse
+	(*GetCumulativeCreditUsageRequest)(nil),             // 73: gitpod.v1.GetCumulativeCreditUsageRequest
+	(*GetCumulativeCreditUsageResponse)(nil),            // 74: gitpod.v1.GetCumulativeCreditUsageResponse
+	(*CumulativeCreditUsage)(nil),                       // 75: gitpod.v1.CumulativeCreditUsage
+	(*TeamCumulativeCreditUsage)(nil),                   // 76: gitpod.v1.TeamCumulativeCreditUsage
+	(*UserCreditBudgetUsage)(nil),                       // 77: gitpod.v1.UserCreditBudgetUsage
+	(*ListEnterpriseUserCreditUsageRequest)(nil),        // 78: gitpod.v1.ListEnterpriseUserCreditUsageRequest
+	(*ListEnterpriseUserCreditUsageResponse)(nil),       // 79: gitpod.v1.ListEnterpriseUserCreditUsageResponse
+	(*TeamCreditAllocationInfo)(nil),                    // 80: gitpod.v1.TeamCreditAllocationInfo
+	(*CreateTeamCreditAllocationRequest)(nil),           // 81: gitpod.v1.CreateTeamCreditAllocationRequest
+	(*CreateTeamCreditAllocationResponse)(nil),          // 82: gitpod.v1.CreateTeamCreditAllocationResponse
+	(*GetTeamCreditAllocationRequest)(nil),              // 83: gitpod.v1.GetTeamCreditAllocationRequest
+	(*GetTeamCreditAllocationResponse)(nil),             // 84: gitpod.v1.GetTeamCreditAllocationResponse
+	(*UpdateTeamCreditAllocationRequest)(nil),           // 85: gitpod.v1.UpdateTeamCreditAllocationRequest
+	(*UpdateTeamCreditAllocationResponse)(nil),          // 86: gitpod.v1.UpdateTeamCreditAllocationResponse
+	(*DeleteTeamCreditAllocationRequest)(nil),           // 87: gitpod.v1.DeleteTeamCreditAllocationRequest
+	(*DeleteTeamCreditAllocationResponse)(nil),          // 88: gitpod.v1.DeleteTeamCreditAllocationResponse
+	(*EnvironmentCorrectionSpec)(nil),                   // 89: gitpod.v1.EnvironmentCorrectionSpec
+	(*EnvironmentUsageSummary)(nil),                     // 90: gitpod.v1.EnvironmentUsageSummary
+	(*ListEnterpriseAITeamUsageRequest_Filter)(nil),     // 91: gitpod.v1.ListEnterpriseAITeamUsageRequest.Filter
+	(*ListEnterpriseAIUserUsageRequest_Sort)(nil),       // 92: gitpod.v1.ListEnterpriseAIUserUsageRequest.Sort
+	(*ListEnterpriseAIUserUsageRequest_Filter)(nil),     // 93: gitpod.v1.ListEnterpriseAIUserUsageRequest.Filter
+	(*ListEnterpriseUserCreditUsageRequest_Sort)(nil),   // 94: gitpod.v1.ListEnterpriseUserCreditUsageRequest.Sort
+	(*timestamppb.Timestamp)(nil),                       // 95: google.protobuf.Timestamp
+	(*Subject)(nil),                                     // 96: gitpod.v1.Subject
+	(*DateRange)(nil),                                   // 97: gitpod.v1.DateRange
+	(*PaginationRequest)(nil),                           // 98: gitpod.v1.PaginationRequest
+	(*PaginationResponse)(nil),                          // 99: gitpod.v1.PaginationResponse
+	(SortOrder)(0),                                      // 100: gitpod.v1.SortOrder
 }
 var file_gitpod_v1_billing_proto_depIdxs = []int32{
 	19,  // 0: gitpod.v1.BillingRecord.metadata:type_name -> gitpod.v1.BillingRecordMetadata
 	20,  // 1: gitpod.v1.BillingRecord.spec:type_name -> gitpod.v1.BillingRecordSpec
 	22,  // 2: gitpod.v1.BillingRecord.status:type_name -> gitpod.v1.BillingRecordStatus
 	5,   // 3: gitpod.v1.BillingRecordMetadata.realm:type_name -> gitpod.v1.BillingRealm
-	97,  // 4: gitpod.v1.BillingRecordMetadata.created_at:type_name -> google.protobuf.Timestamp
-	97,  // 5: gitpod.v1.BillingRecordMetadata.updated_at:type_name -> google.protobuf.Timestamp
+	95,  // 4: gitpod.v1.BillingRecordMetadata.created_at:type_name -> google.protobuf.Timestamp
+	95,  // 5: gitpod.v1.BillingRecordMetadata.updated_at:type_name -> google.protobuf.Timestamp
 	21,  // 6: gitpod.v1.BillingRecordSpec.plan:type_name -> gitpod.v1.BillingPlanSpec
 	0,   // 7: gitpod.v1.BillingPlanSpec.kind:type_name -> gitpod.v1.BillingPlanKind
 	23,  // 8: gitpod.v1.BillingRecordStatus.plan:type_name -> gitpod.v1.BillingPlanStatus
 	24,  // 9: gitpod.v1.BillingRecordStatus.payment_method_verification:type_name -> gitpod.v1.PaymentMethodVerificationStatus
 	3,   // 10: gitpod.v1.BillingRecordStatus.credit:type_name -> gitpod.v1.CreditStatus
 	0,   // 11: gitpod.v1.BillingPlanStatus.kind:type_name -> gitpod.v1.BillingPlanKind
-	97,  // 12: gitpod.v1.BillingPlanStatus.ending_at:type_name -> google.protobuf.Timestamp
+	95,  // 12: gitpod.v1.BillingPlanStatus.ending_at:type_name -> google.protobuf.Timestamp
 	1,   // 13: gitpod.v1.PaymentMethodVerificationStatus.card_verification_status:type_name -> gitpod.v1.CreditCardVerificationStatus
-	97,  // 14: gitpod.v1.TopupPaymentFailureInfo.failed_at:type_name -> google.protobuf.Timestamp
+	95,  // 14: gitpod.v1.TopupPaymentFailureInfo.failed_at:type_name -> google.protobuf.Timestamp
 	2,   // 15: gitpod.v1.PaymentFailureInfo.state:type_name -> gitpod.v1.PaymentFailureState
-	97,  // 16: gitpod.v1.PaymentFailureInfo.grace_period_ends_at:type_name -> google.protobuf.Timestamp
-	97,  // 17: gitpod.v1.PaymentFailureInfo.failed_at:type_name -> google.protobuf.Timestamp
+	95,  // 16: gitpod.v1.PaymentFailureInfo.grace_period_ends_at:type_name -> google.protobuf.Timestamp
+	95,  // 17: gitpod.v1.PaymentFailureInfo.failed_at:type_name -> google.protobuf.Timestamp
 	6,   // 18: gitpod.v1.Subscription.subscription_type:type_name -> gitpod.v1.SubscriptionType
 	7,   // 19: gitpod.v1.Subscription.status:type_name -> gitpod.v1.SubscriptionStatus
-	97,  // 20: gitpod.v1.Subscription.starts_at:type_name -> google.protobuf.Timestamp
-	97,  // 21: gitpod.v1.Subscription.cancelled_at:type_name -> google.protobuf.Timestamp
-	97,  // 22: gitpod.v1.Subscription.ends_at:type_name -> google.protobuf.Timestamp
+	95,  // 20: gitpod.v1.Subscription.starts_at:type_name -> google.protobuf.Timestamp
+	95,  // 21: gitpod.v1.Subscription.cancelled_at:type_name -> google.protobuf.Timestamp
+	95,  // 22: gitpod.v1.Subscription.ends_at:type_name -> google.protobuf.Timestamp
 	29,  // 23: gitpod.v1.Coupon.config:type_name -> gitpod.v1.CouponConfig
-	97,  // 24: gitpod.v1.Coupon.expires_at:type_name -> google.protobuf.Timestamp
-	97,  // 25: gitpod.v1.Coupon.created_at:type_name -> google.protobuf.Timestamp
-	97,  // 26: gitpod.v1.Coupon.updated_at:type_name -> google.protobuf.Timestamp
+	95,  // 24: gitpod.v1.Coupon.expires_at:type_name -> google.protobuf.Timestamp
+	95,  // 25: gitpod.v1.Coupon.created_at:type_name -> google.protobuf.Timestamp
+	95,  // 26: gitpod.v1.Coupon.updated_at:type_name -> google.protobuf.Timestamp
 	15,  // 27: gitpod.v1.MetricConsumptionTimeSeries.kind:type_name -> gitpod.v1.MetricConsumptionTimeSeries.Kind
 	32,  // 28: gitpod.v1.MetricConsumptionTimeSeries.series:type_name -> gitpod.v1.CreditUsageDataPoint
-	97,  // 29: gitpod.v1.CreditUsageDataPoint.time:type_name -> google.protobuf.Timestamp
-	98,  // 30: gitpod.v1.CreditUsageReportFilter.subject:type_name -> gitpod.v1.Subject
-	99,  // 31: gitpod.v1.GetCreditUsageReportRequest.date_range:type_name -> gitpod.v1.DateRange
+	95,  // 29: gitpod.v1.CreditUsageDataPoint.time:type_name -> google.protobuf.Timestamp
+	96,  // 30: gitpod.v1.CreditUsageReportFilter.subject:type_name -> gitpod.v1.Subject
+	97,  // 31: gitpod.v1.GetCreditUsageReportRequest.date_range:type_name -> gitpod.v1.DateRange
 	34,  // 32: gitpod.v1.GetCreditUsageReportRequest.filter:type_name -> gitpod.v1.CreditUsageReportFilter
-	97,  // 33: gitpod.v1.GetCreditUsageReportResponse.updated_at:type_name -> google.protobuf.Timestamp
+	95,  // 33: gitpod.v1.GetCreditUsageReportResponse.updated_at:type_name -> google.protobuf.Timestamp
 	37,  // 34: gitpod.v1.GetCreditUsageReportResponse.daily_usage:type_name -> gitpod.v1.DailyCreditUsage
-	97,  // 35: gitpod.v1.GetCreditUsageReportResponse.period_start:type_name -> google.protobuf.Timestamp
-	97,  // 36: gitpod.v1.DailyCreditUsage.date:type_name -> google.protobuf.Timestamp
+	95,  // 35: gitpod.v1.GetCreditUsageReportResponse.period_start:type_name -> google.protobuf.Timestamp
+	95,  // 36: gitpod.v1.DailyCreditUsage.date:type_name -> google.protobuf.Timestamp
 	38,  // 37: gitpod.v1.DailyCreditUsage.org_usage:type_name -> gitpod.v1.CreditsByType
 	39,  // 38: gitpod.v1.DailyCreditUsage.user_usage:type_name -> gitpod.v1.UserCreditUsage
 	40,  // 39: gitpod.v1.DailyCreditUsage.team_usage:type_name -> gitpod.v1.TeamCreditUsage
@@ -7189,7 +6965,7 @@ var file_gitpod_v1_billing_proto_depIdxs = []int32{
 	38,  // 46: gitpod.v1.TeamCreditUsage.usage:type_name -> gitpod.v1.CreditsByType
 	38,  // 47: gitpod.v1.EnvironmentCreditUsage.usage:type_name -> gitpod.v1.CreditsByType
 	38,  // 48: gitpod.v1.AgentExecutionCreditUsage.usage:type_name -> gitpod.v1.CreditsByType
-	99,  // 49: gitpod.v1.GetCreditUsageExportRequest.date_range:type_name -> gitpod.v1.DateRange
+	97,  // 49: gitpod.v1.GetCreditUsageExportRequest.date_range:type_name -> gitpod.v1.DateRange
 	9,   // 50: gitpod.v1.GetCreditUsageExportRequest.group_by:type_name -> gitpod.v1.CreditUsageExportGroupBy
 	12,  // 51: gitpod.v1.EnterpriseAIUsage.currency:type_name -> gitpod.v1.BillingCurrency
 	45,  // 52: gitpod.v1.EnterpriseAIUsage.tokens:type_name -> gitpod.v1.EnterpriseAITokenUsage
@@ -7209,113 +6985,113 @@ var file_gitpod_v1_billing_proto_depIdxs = []int32{
 	46,  // 66: gitpod.v1.UserCostBudgetUsage.month_to_date_usage:type_name -> gitpod.v1.EnterpriseAIUsage
 	12,  // 67: gitpod.v1.UserCostBudgetUsage.currency:type_name -> gitpod.v1.BillingCurrency
 	14,  // 68: gitpod.v1.UserCostBudgetUsage.budget_source:type_name -> gitpod.v1.EnterpriseAIUserBudgetPolicySource
-	97,  // 69: gitpod.v1.DailyEnterpriseAIUsage.date:type_name -> google.protobuf.Timestamp
+	95,  // 69: gitpod.v1.DailyEnterpriseAIUsage.date:type_name -> google.protobuf.Timestamp
 	46,  // 70: gitpod.v1.DailyEnterpriseAIUsage.usage:type_name -> gitpod.v1.EnterpriseAIUsage
 	47,  // 71: gitpod.v1.DailyEnterpriseAIUsage.budget:type_name -> gitpod.v1.EnterpriseAIUsageBudget
 	51,  // 72: gitpod.v1.DailyEnterpriseAIUsage.user_usage:type_name -> gitpod.v1.UserEnterpriseAIUsage
 	50,  // 73: gitpod.v1.DailyEnterpriseAIUsage.team_usage:type_name -> gitpod.v1.TeamEnterpriseAIUsage
 	49,  // 74: gitpod.v1.DailyEnterpriseAIUsage.usage_by_model:type_name -> gitpod.v1.EnterpriseAIUsageByModel
-	99,  // 75: gitpod.v1.GetEnterpriseAIUsageSummaryRequest.date_range:type_name -> gitpod.v1.DateRange
-	97,  // 76: gitpod.v1.GetEnterpriseAIUsageSummaryResponse.calculated_at:type_name -> google.protobuf.Timestamp
+	97,  // 75: gitpod.v1.GetEnterpriseAIUsageSummaryRequest.date_range:type_name -> gitpod.v1.DateRange
+	95,  // 76: gitpod.v1.GetEnterpriseAIUsageSummaryResponse.calculated_at:type_name -> google.protobuf.Timestamp
 	46,  // 77: gitpod.v1.GetEnterpriseAIUsageSummaryResponse.usage:type_name -> gitpod.v1.EnterpriseAIUsage
 	47,  // 78: gitpod.v1.GetEnterpriseAIUsageSummaryResponse.budget:type_name -> gitpod.v1.EnterpriseAIUsageBudget
 	49,  // 79: gitpod.v1.GetEnterpriseAIUsageSummaryResponse.usage_by_model:type_name -> gitpod.v1.EnterpriseAIUsageByModel
-	100, // 80: gitpod.v1.ListEnterpriseAITeamUsageRequest.pagination:type_name -> gitpod.v1.PaginationRequest
-	99,  // 81: gitpod.v1.ListEnterpriseAITeamUsageRequest.date_range:type_name -> gitpod.v1.DateRange
-	93,  // 82: gitpod.v1.ListEnterpriseAITeamUsageRequest.filter:type_name -> gitpod.v1.ListEnterpriseAITeamUsageRequest.Filter
-	101, // 83: gitpod.v1.ListEnterpriseAITeamUsageResponse.pagination:type_name -> gitpod.v1.PaginationResponse
+	98,  // 80: gitpod.v1.ListEnterpriseAITeamUsageRequest.pagination:type_name -> gitpod.v1.PaginationRequest
+	97,  // 81: gitpod.v1.ListEnterpriseAITeamUsageRequest.date_range:type_name -> gitpod.v1.DateRange
+	91,  // 82: gitpod.v1.ListEnterpriseAITeamUsageRequest.filter:type_name -> gitpod.v1.ListEnterpriseAITeamUsageRequest.Filter
+	99,  // 83: gitpod.v1.ListEnterpriseAITeamUsageResponse.pagination:type_name -> gitpod.v1.PaginationResponse
 	50,  // 84: gitpod.v1.ListEnterpriseAITeamUsageResponse.team_usage:type_name -> gitpod.v1.TeamEnterpriseAIUsage
-	97,  // 85: gitpod.v1.ListEnterpriseAITeamUsageResponse.calculated_at:type_name -> google.protobuf.Timestamp
-	100, // 86: gitpod.v1.ListEnterpriseAIUserUsageRequest.pagination:type_name -> gitpod.v1.PaginationRequest
-	99,  // 87: gitpod.v1.ListEnterpriseAIUserUsageRequest.date_range:type_name -> gitpod.v1.DateRange
-	94,  // 88: gitpod.v1.ListEnterpriseAIUserUsageRequest.sort:type_name -> gitpod.v1.ListEnterpriseAIUserUsageRequest.Sort
-	95,  // 89: gitpod.v1.ListEnterpriseAIUserUsageRequest.filter:type_name -> gitpod.v1.ListEnterpriseAIUserUsageRequest.Filter
-	101, // 90: gitpod.v1.ListEnterpriseAIUserUsageResponse.pagination:type_name -> gitpod.v1.PaginationResponse
+	95,  // 85: gitpod.v1.ListEnterpriseAITeamUsageResponse.calculated_at:type_name -> google.protobuf.Timestamp
+	98,  // 86: gitpod.v1.ListEnterpriseAIUserUsageRequest.pagination:type_name -> gitpod.v1.PaginationRequest
+	97,  // 87: gitpod.v1.ListEnterpriseAIUserUsageRequest.date_range:type_name -> gitpod.v1.DateRange
+	92,  // 88: gitpod.v1.ListEnterpriseAIUserUsageRequest.sort:type_name -> gitpod.v1.ListEnterpriseAIUserUsageRequest.Sort
+	93,  // 89: gitpod.v1.ListEnterpriseAIUserUsageRequest.filter:type_name -> gitpod.v1.ListEnterpriseAIUserUsageRequest.Filter
+	99,  // 90: gitpod.v1.ListEnterpriseAIUserUsageResponse.pagination:type_name -> gitpod.v1.PaginationResponse
 	52,  // 91: gitpod.v1.ListEnterpriseAIUserUsageResponse.user_usage:type_name -> gitpod.v1.UserCostBudgetUsage
-	97,  // 92: gitpod.v1.ListEnterpriseAIUserUsageResponse.calculated_at:type_name -> google.protobuf.Timestamp
-	99,  // 93: gitpod.v1.GetEnterpriseAIUsageTimeSeriesRequest.date_range:type_name -> gitpod.v1.DateRange
+	95,  // 92: gitpod.v1.ListEnterpriseAIUserUsageResponse.calculated_at:type_name -> google.protobuf.Timestamp
+	97,  // 93: gitpod.v1.GetEnterpriseAIUsageTimeSeriesRequest.date_range:type_name -> gitpod.v1.DateRange
 	61,  // 94: gitpod.v1.GetEnterpriseAIUsageTimeSeriesRequest.filter:type_name -> gitpod.v1.EnterpriseAIUsageTimeSeriesFilter
-	98,  // 95: gitpod.v1.EnterpriseAIUsageTimeSeriesFilter.subject:type_name -> gitpod.v1.Subject
-	97,  // 96: gitpod.v1.GetEnterpriseAIUsageTimeSeriesResponse.calculated_at:type_name -> google.protobuf.Timestamp
+	96,  // 95: gitpod.v1.EnterpriseAIUsageTimeSeriesFilter.subject:type_name -> gitpod.v1.Subject
+	95,  // 96: gitpod.v1.GetEnterpriseAIUsageTimeSeriesResponse.calculated_at:type_name -> google.protobuf.Timestamp
 	53,  // 97: gitpod.v1.GetEnterpriseAIUsageTimeSeriesResponse.daily_usage:type_name -> gitpod.v1.DailyEnterpriseAIUsage
 	11,  // 98: gitpod.v1.BYOKRateCardRate.token_type:type_name -> gitpod.v1.BYOKRateCardTokenType
 	12,  // 99: gitpod.v1.BYOKRateCardRate.currency:type_name -> gitpod.v1.BillingCurrency
-	97,  // 100: gitpod.v1.BYOKRateCardRate.effective_at:type_name -> google.protobuf.Timestamp
-	97,  // 101: gitpod.v1.BYOKRateCardRate.created_at:type_name -> google.protobuf.Timestamp
+	95,  // 100: gitpod.v1.BYOKRateCardRate.effective_at:type_name -> google.protobuf.Timestamp
+	95,  // 101: gitpod.v1.BYOKRateCardRate.created_at:type_name -> google.protobuf.Timestamp
 	13,  // 102: gitpod.v1.EnterpriseAIUserBudgetPolicy.mode:type_name -> gitpod.v1.EnterpriseAIUserBudgetMode
 	12,  // 103: gitpod.v1.EnterpriseAIUserBudgetPolicy.currency:type_name -> gitpod.v1.BillingCurrency
-	97,  // 104: gitpod.v1.EnterpriseAIUserBudgetPolicy.created_at:type_name -> google.protobuf.Timestamp
-	97,  // 105: gitpod.v1.EnterpriseAIUserBudgetPolicy.updated_at:type_name -> google.protobuf.Timestamp
+	95,  // 104: gitpod.v1.EnterpriseAIUserBudgetPolicy.created_at:type_name -> google.protobuf.Timestamp
+	95,  // 105: gitpod.v1.EnterpriseAIUserBudgetPolicy.updated_at:type_name -> google.protobuf.Timestamp
 	14,  // 106: gitpod.v1.EffectiveEnterpriseAIUserBudgetPolicy.source:type_name -> gitpod.v1.EnterpriseAIUserBudgetPolicySource
-	67,  // 107: gitpod.v1.EffectiveEnterpriseAIUserBudgetPolicy.policy:type_name -> gitpod.v1.EnterpriseAIUserBudgetPolicy
+	65,  // 107: gitpod.v1.EffectiveEnterpriseAIUserBudgetPolicy.policy:type_name -> gitpod.v1.EnterpriseAIUserBudgetPolicy
 	13,  // 108: gitpod.v1.GetEnterpriseAIUserBudgetPolicyRequest.mode:type_name -> gitpod.v1.EnterpriseAIUserBudgetMode
-	67,  // 109: gitpod.v1.GetEnterpriseAIUserBudgetPolicyResponse.policy:type_name -> gitpod.v1.EnterpriseAIUserBudgetPolicy
-	68,  // 110: gitpod.v1.GetEnterpriseAIUserBudgetPolicyResponse.effective_policy:type_name -> gitpod.v1.EffectiveEnterpriseAIUserBudgetPolicy
+	65,  // 109: gitpod.v1.GetEnterpriseAIUserBudgetPolicyResponse.policy:type_name -> gitpod.v1.EnterpriseAIUserBudgetPolicy
+	66,  // 110: gitpod.v1.GetEnterpriseAIUserBudgetPolicyResponse.effective_policy:type_name -> gitpod.v1.EffectiveEnterpriseAIUserBudgetPolicy
 	13,  // 111: gitpod.v1.SetEnterpriseAIUserBudgetPolicyRequest.mode:type_name -> gitpod.v1.EnterpriseAIUserBudgetMode
 	12,  // 112: gitpod.v1.SetEnterpriseAIUserBudgetPolicyRequest.currency:type_name -> gitpod.v1.BillingCurrency
-	67,  // 113: gitpod.v1.SetEnterpriseAIUserBudgetPolicyResponse.policy:type_name -> gitpod.v1.EnterpriseAIUserBudgetPolicy
+	65,  // 113: gitpod.v1.SetEnterpriseAIUserBudgetPolicyResponse.policy:type_name -> gitpod.v1.EnterpriseAIUserBudgetPolicy
 	13,  // 114: gitpod.v1.DeleteEnterpriseAIUserBudgetPolicyRequest.mode:type_name -> gitpod.v1.EnterpriseAIUserBudgetMode
-	97,  // 115: gitpod.v1.GetCumulativeCreditUsageRequest.as_of:type_name -> google.protobuf.Timestamp
-	77,  // 116: gitpod.v1.GetCumulativeCreditUsageResponse.org_usage:type_name -> gitpod.v1.CumulativeCreditUsage
-	78,  // 117: gitpod.v1.GetCumulativeCreditUsageResponse.team_usage:type_name -> gitpod.v1.TeamCumulativeCreditUsage
-	77,  // 118: gitpod.v1.GetCumulativeCreditUsageResponse.unteamed_usage:type_name -> gitpod.v1.CumulativeCreditUsage
-	97,  // 119: gitpod.v1.GetCumulativeCreditUsageResponse.period_start:type_name -> google.protobuf.Timestamp
-	79,  // 120: gitpod.v1.GetCumulativeCreditUsageResponse.user_usage:type_name -> gitpod.v1.UserCreditBudgetUsage
+	95,  // 115: gitpod.v1.GetCumulativeCreditUsageRequest.as_of:type_name -> google.protobuf.Timestamp
+	75,  // 116: gitpod.v1.GetCumulativeCreditUsageResponse.org_usage:type_name -> gitpod.v1.CumulativeCreditUsage
+	76,  // 117: gitpod.v1.GetCumulativeCreditUsageResponse.team_usage:type_name -> gitpod.v1.TeamCumulativeCreditUsage
+	75,  // 118: gitpod.v1.GetCumulativeCreditUsageResponse.unteamed_usage:type_name -> gitpod.v1.CumulativeCreditUsage
+	95,  // 119: gitpod.v1.GetCumulativeCreditUsageResponse.period_start:type_name -> google.protobuf.Timestamp
+	77,  // 120: gitpod.v1.GetCumulativeCreditUsageResponse.user_usage:type_name -> gitpod.v1.UserCreditBudgetUsage
 	38,  // 121: gitpod.v1.CumulativeCreditUsage.usage_by_type:type_name -> gitpod.v1.CreditsByType
-	77,  // 122: gitpod.v1.TeamCumulativeCreditUsage.usage:type_name -> gitpod.v1.CumulativeCreditUsage
-	77,  // 123: gitpod.v1.UserCreditBudgetUsage.month_to_date_usage:type_name -> gitpod.v1.CumulativeCreditUsage
+	75,  // 122: gitpod.v1.TeamCumulativeCreditUsage.usage:type_name -> gitpod.v1.CumulativeCreditUsage
+	75,  // 123: gitpod.v1.UserCreditBudgetUsage.month_to_date_usage:type_name -> gitpod.v1.CumulativeCreditUsage
 	14,  // 124: gitpod.v1.UserCreditBudgetUsage.budget_source:type_name -> gitpod.v1.EnterpriseAIUserBudgetPolicySource
 	49,  // 125: gitpod.v1.UserCreditBudgetUsage.usage_by_model:type_name -> gitpod.v1.EnterpriseAIUsageByModel
-	100, // 126: gitpod.v1.ListEnterpriseUserCreditUsageRequest.pagination:type_name -> gitpod.v1.PaginationRequest
-	97,  // 127: gitpod.v1.ListEnterpriseUserCreditUsageRequest.as_of:type_name -> google.protobuf.Timestamp
-	96,  // 128: gitpod.v1.ListEnterpriseUserCreditUsageRequest.sort:type_name -> gitpod.v1.ListEnterpriseUserCreditUsageRequest.Sort
-	79,  // 129: gitpod.v1.ListEnterpriseUserCreditUsageResponse.user_usage:type_name -> gitpod.v1.UserCreditBudgetUsage
-	101, // 130: gitpod.v1.ListEnterpriseUserCreditUsageResponse.pagination:type_name -> gitpod.v1.PaginationResponse
-	97,  // 131: gitpod.v1.TeamCreditAllocationInfo.created_at:type_name -> google.protobuf.Timestamp
-	97,  // 132: gitpod.v1.TeamCreditAllocationInfo.updated_at:type_name -> google.protobuf.Timestamp
+	98,  // 126: gitpod.v1.ListEnterpriseUserCreditUsageRequest.pagination:type_name -> gitpod.v1.PaginationRequest
+	95,  // 127: gitpod.v1.ListEnterpriseUserCreditUsageRequest.as_of:type_name -> google.protobuf.Timestamp
+	94,  // 128: gitpod.v1.ListEnterpriseUserCreditUsageRequest.sort:type_name -> gitpod.v1.ListEnterpriseUserCreditUsageRequest.Sort
+	77,  // 129: gitpod.v1.ListEnterpriseUserCreditUsageResponse.user_usage:type_name -> gitpod.v1.UserCreditBudgetUsage
+	99,  // 130: gitpod.v1.ListEnterpriseUserCreditUsageResponse.pagination:type_name -> gitpod.v1.PaginationResponse
+	95,  // 131: gitpod.v1.TeamCreditAllocationInfo.created_at:type_name -> google.protobuf.Timestamp
+	95,  // 132: gitpod.v1.TeamCreditAllocationInfo.updated_at:type_name -> google.protobuf.Timestamp
 	12,  // 133: gitpod.v1.TeamCreditAllocationInfo.cost_budget_currency:type_name -> gitpod.v1.BillingCurrency
 	12,  // 134: gitpod.v1.CreateTeamCreditAllocationRequest.cost_budget_currency:type_name -> gitpod.v1.BillingCurrency
-	82,  // 135: gitpod.v1.CreateTeamCreditAllocationResponse.allocation:type_name -> gitpod.v1.TeamCreditAllocationInfo
-	82,  // 136: gitpod.v1.GetTeamCreditAllocationResponse.allocation:type_name -> gitpod.v1.TeamCreditAllocationInfo
+	80,  // 135: gitpod.v1.CreateTeamCreditAllocationResponse.allocation:type_name -> gitpod.v1.TeamCreditAllocationInfo
+	80,  // 136: gitpod.v1.GetTeamCreditAllocationResponse.allocation:type_name -> gitpod.v1.TeamCreditAllocationInfo
 	12,  // 137: gitpod.v1.UpdateTeamCreditAllocationRequest.cost_budget_currency:type_name -> gitpod.v1.BillingCurrency
-	82,  // 138: gitpod.v1.UpdateTeamCreditAllocationResponse.allocation:type_name -> gitpod.v1.TeamCreditAllocationInfo
-	97,  // 139: gitpod.v1.EnvironmentCorrectionSpec.start_time:type_name -> google.protobuf.Timestamp
-	97,  // 140: gitpod.v1.EnvironmentCorrectionSpec.end_time:type_name -> google.protobuf.Timestamp
+	80,  // 138: gitpod.v1.UpdateTeamCreditAllocationResponse.allocation:type_name -> gitpod.v1.TeamCreditAllocationInfo
+	95,  // 139: gitpod.v1.EnvironmentCorrectionSpec.start_time:type_name -> google.protobuf.Timestamp
+	95,  // 140: gitpod.v1.EnvironmentCorrectionSpec.end_time:type_name -> google.protobuf.Timestamp
 	16,  // 141: gitpod.v1.ListEnterpriseAIUserUsageRequest.Sort.field:type_name -> gitpod.v1.ListEnterpriseAIUserUsageRequest.SortField
-	102, // 142: gitpod.v1.ListEnterpriseAIUserUsageRequest.Sort.order:type_name -> gitpod.v1.SortOrder
-	98,  // 143: gitpod.v1.ListEnterpriseAIUserUsageRequest.Filter.subject:type_name -> gitpod.v1.Subject
+	100, // 142: gitpod.v1.ListEnterpriseAIUserUsageRequest.Sort.order:type_name -> gitpod.v1.SortOrder
+	96,  // 143: gitpod.v1.ListEnterpriseAIUserUsageRequest.Filter.subject:type_name -> gitpod.v1.Subject
 	17,  // 144: gitpod.v1.ListEnterpriseUserCreditUsageRequest.Sort.field:type_name -> gitpod.v1.ListEnterpriseUserCreditUsageRequest.SortField
-	102, // 145: gitpod.v1.ListEnterpriseUserCreditUsageRequest.Sort.order:type_name -> gitpod.v1.SortOrder
+	100, // 145: gitpod.v1.ListEnterpriseUserCreditUsageRequest.Sort.order:type_name -> gitpod.v1.SortOrder
 	35,  // 146: gitpod.v1.BillingService.GetCreditUsageReport:input_type -> gitpod.v1.GetCreditUsageReportRequest
 	43,  // 147: gitpod.v1.BillingService.GetCreditUsageExport:input_type -> gitpod.v1.GetCreditUsageExportRequest
 	54,  // 148: gitpod.v1.BillingService.GetEnterpriseAIUsageSummary:input_type -> gitpod.v1.GetEnterpriseAIUsageSummaryRequest
 	56,  // 149: gitpod.v1.BillingService.ListEnterpriseAITeamUsage:input_type -> gitpod.v1.ListEnterpriseAITeamUsageRequest
 	58,  // 150: gitpod.v1.BillingService.ListEnterpriseAIUserUsage:input_type -> gitpod.v1.ListEnterpriseAIUserUsageRequest
 	60,  // 151: gitpod.v1.BillingService.GetEnterpriseAIUsageTimeSeries:input_type -> gitpod.v1.GetEnterpriseAIUsageTimeSeriesRequest
-	69,  // 152: gitpod.v1.BillingService.GetEnterpriseAIUserBudgetPolicy:input_type -> gitpod.v1.GetEnterpriseAIUserBudgetPolicyRequest
-	71,  // 153: gitpod.v1.BillingService.SetEnterpriseAIUserBudgetPolicy:input_type -> gitpod.v1.SetEnterpriseAIUserBudgetPolicyRequest
-	73,  // 154: gitpod.v1.BillingService.DeleteEnterpriseAIUserBudgetPolicy:input_type -> gitpod.v1.DeleteEnterpriseAIUserBudgetPolicyRequest
-	75,  // 155: gitpod.v1.BillingService.GetCumulativeCreditUsage:input_type -> gitpod.v1.GetCumulativeCreditUsageRequest
-	80,  // 156: gitpod.v1.BillingService.ListEnterpriseUserCreditUsage:input_type -> gitpod.v1.ListEnterpriseUserCreditUsageRequest
-	83,  // 157: gitpod.v1.BillingService.CreateTeamCreditAllocation:input_type -> gitpod.v1.CreateTeamCreditAllocationRequest
-	85,  // 158: gitpod.v1.BillingService.GetTeamCreditAllocation:input_type -> gitpod.v1.GetTeamCreditAllocationRequest
-	87,  // 159: gitpod.v1.BillingService.UpdateTeamCreditAllocation:input_type -> gitpod.v1.UpdateTeamCreditAllocationRequest
-	89,  // 160: gitpod.v1.BillingService.DeleteTeamCreditAllocation:input_type -> gitpod.v1.DeleteTeamCreditAllocationRequest
+	67,  // 152: gitpod.v1.BillingService.GetEnterpriseAIUserBudgetPolicy:input_type -> gitpod.v1.GetEnterpriseAIUserBudgetPolicyRequest
+	69,  // 153: gitpod.v1.BillingService.SetEnterpriseAIUserBudgetPolicy:input_type -> gitpod.v1.SetEnterpriseAIUserBudgetPolicyRequest
+	71,  // 154: gitpod.v1.BillingService.DeleteEnterpriseAIUserBudgetPolicy:input_type -> gitpod.v1.DeleteEnterpriseAIUserBudgetPolicyRequest
+	73,  // 155: gitpod.v1.BillingService.GetCumulativeCreditUsage:input_type -> gitpod.v1.GetCumulativeCreditUsageRequest
+	78,  // 156: gitpod.v1.BillingService.ListEnterpriseUserCreditUsage:input_type -> gitpod.v1.ListEnterpriseUserCreditUsageRequest
+	81,  // 157: gitpod.v1.BillingService.CreateTeamCreditAllocation:input_type -> gitpod.v1.CreateTeamCreditAllocationRequest
+	83,  // 158: gitpod.v1.BillingService.GetTeamCreditAllocation:input_type -> gitpod.v1.GetTeamCreditAllocationRequest
+	85,  // 159: gitpod.v1.BillingService.UpdateTeamCreditAllocation:input_type -> gitpod.v1.UpdateTeamCreditAllocationRequest
+	87,  // 160: gitpod.v1.BillingService.DeleteTeamCreditAllocation:input_type -> gitpod.v1.DeleteTeamCreditAllocationRequest
 	36,  // 161: gitpod.v1.BillingService.GetCreditUsageReport:output_type -> gitpod.v1.GetCreditUsageReportResponse
 	44,  // 162: gitpod.v1.BillingService.GetCreditUsageExport:output_type -> gitpod.v1.GetCreditUsageExportResponse
 	55,  // 163: gitpod.v1.BillingService.GetEnterpriseAIUsageSummary:output_type -> gitpod.v1.GetEnterpriseAIUsageSummaryResponse
 	57,  // 164: gitpod.v1.BillingService.ListEnterpriseAITeamUsage:output_type -> gitpod.v1.ListEnterpriseAITeamUsageResponse
 	59,  // 165: gitpod.v1.BillingService.ListEnterpriseAIUserUsage:output_type -> gitpod.v1.ListEnterpriseAIUserUsageResponse
 	62,  // 166: gitpod.v1.BillingService.GetEnterpriseAIUsageTimeSeries:output_type -> gitpod.v1.GetEnterpriseAIUsageTimeSeriesResponse
-	70,  // 167: gitpod.v1.BillingService.GetEnterpriseAIUserBudgetPolicy:output_type -> gitpod.v1.GetEnterpriseAIUserBudgetPolicyResponse
-	72,  // 168: gitpod.v1.BillingService.SetEnterpriseAIUserBudgetPolicy:output_type -> gitpod.v1.SetEnterpriseAIUserBudgetPolicyResponse
-	74,  // 169: gitpod.v1.BillingService.DeleteEnterpriseAIUserBudgetPolicy:output_type -> gitpod.v1.DeleteEnterpriseAIUserBudgetPolicyResponse
-	76,  // 170: gitpod.v1.BillingService.GetCumulativeCreditUsage:output_type -> gitpod.v1.GetCumulativeCreditUsageResponse
-	81,  // 171: gitpod.v1.BillingService.ListEnterpriseUserCreditUsage:output_type -> gitpod.v1.ListEnterpriseUserCreditUsageResponse
-	84,  // 172: gitpod.v1.BillingService.CreateTeamCreditAllocation:output_type -> gitpod.v1.CreateTeamCreditAllocationResponse
-	86,  // 173: gitpod.v1.BillingService.GetTeamCreditAllocation:output_type -> gitpod.v1.GetTeamCreditAllocationResponse
-	88,  // 174: gitpod.v1.BillingService.UpdateTeamCreditAllocation:output_type -> gitpod.v1.UpdateTeamCreditAllocationResponse
-	90,  // 175: gitpod.v1.BillingService.DeleteTeamCreditAllocation:output_type -> gitpod.v1.DeleteTeamCreditAllocationResponse
+	68,  // 167: gitpod.v1.BillingService.GetEnterpriseAIUserBudgetPolicy:output_type -> gitpod.v1.GetEnterpriseAIUserBudgetPolicyResponse
+	70,  // 168: gitpod.v1.BillingService.SetEnterpriseAIUserBudgetPolicy:output_type -> gitpod.v1.SetEnterpriseAIUserBudgetPolicyResponse
+	72,  // 169: gitpod.v1.BillingService.DeleteEnterpriseAIUserBudgetPolicy:output_type -> gitpod.v1.DeleteEnterpriseAIUserBudgetPolicyResponse
+	74,  // 170: gitpod.v1.BillingService.GetCumulativeCreditUsage:output_type -> gitpod.v1.GetCumulativeCreditUsageResponse
+	79,  // 171: gitpod.v1.BillingService.ListEnterpriseUserCreditUsage:output_type -> gitpod.v1.ListEnterpriseUserCreditUsageResponse
+	82,  // 172: gitpod.v1.BillingService.CreateTeamCreditAllocation:output_type -> gitpod.v1.CreateTeamCreditAllocationResponse
+	84,  // 173: gitpod.v1.BillingService.GetTeamCreditAllocation:output_type -> gitpod.v1.GetTeamCreditAllocationResponse
+	86,  // 174: gitpod.v1.BillingService.UpdateTeamCreditAllocation:output_type -> gitpod.v1.UpdateTeamCreditAllocationResponse
+	88,  // 175: gitpod.v1.BillingService.DeleteTeamCreditAllocation:output_type -> gitpod.v1.DeleteTeamCreditAllocationResponse
 	161, // [161:176] is the sub-list for method output_type
 	146, // [146:161] is the sub-list for method input_type
 	146, // [146:146] is the sub-list for extension type_name
@@ -7338,26 +7114,25 @@ func file_gitpod_v1_billing_proto_init() {
 	file_gitpod_v1_billing_proto_msgTypes[29].OneofWrappers = []any{}
 	file_gitpod_v1_billing_proto_msgTypes[34].OneofWrappers = []any{}
 	file_gitpod_v1_billing_proto_msgTypes[43].OneofWrappers = []any{}
-	file_gitpod_v1_billing_proto_msgTypes[46].OneofWrappers = []any{}
+	file_gitpod_v1_billing_proto_msgTypes[47].OneofWrappers = []any{}
 	file_gitpod_v1_billing_proto_msgTypes[49].OneofWrappers = []any{}
 	file_gitpod_v1_billing_proto_msgTypes[51].OneofWrappers = []any{}
 	file_gitpod_v1_billing_proto_msgTypes[53].OneofWrappers = []any{}
 	file_gitpod_v1_billing_proto_msgTypes[55].OneofWrappers = []any{}
-	file_gitpod_v1_billing_proto_msgTypes[57].OneofWrappers = []any{}
+	file_gitpod_v1_billing_proto_msgTypes[58].OneofWrappers = []any{}
+	file_gitpod_v1_billing_proto_msgTypes[59].OneofWrappers = []any{}
 	file_gitpod_v1_billing_proto_msgTypes[60].OneofWrappers = []any{}
-	file_gitpod_v1_billing_proto_msgTypes[61].OneofWrappers = []any{}
 	file_gitpod_v1_billing_proto_msgTypes[62].OneofWrappers = []any{}
-	file_gitpod_v1_billing_proto_msgTypes[64].OneofWrappers = []any{}
-	file_gitpod_v1_billing_proto_msgTypes[65].OneofWrappers = []any{}
-	file_gitpod_v1_billing_proto_msgTypes[69].OneofWrappers = []any{}
-	file_gitpod_v1_billing_proto_msgTypes[77].OneofWrappers = []any{}
+	file_gitpod_v1_billing_proto_msgTypes[63].OneofWrappers = []any{}
+	file_gitpod_v1_billing_proto_msgTypes[67].OneofWrappers = []any{}
+	file_gitpod_v1_billing_proto_msgTypes[75].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_gitpod_v1_billing_proto_rawDesc), len(file_gitpod_v1_billing_proto_rawDesc)),
 			NumEnums:      18,
-			NumMessages:   79,
+			NumMessages:   77,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

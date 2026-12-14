@@ -180,6 +180,7 @@ type AccountServiceClient interface {
 	//
 	// When an account is blocked:
 	// - All API requests return 403 PERMISSION_DENIED
+	// - Service account tokens created by the account are disabled
 	// - All running environments are stopped
 	// - All active subscriptions are cancelled
 	//
@@ -457,6 +458,7 @@ type AccountServiceHandler interface {
 	//
 	// When an account is blocked:
 	// - All API requests return 403 PERMISSION_DENIED
+	// - Service account tokens created by the account are disabled
 	// - All running environments are stopped
 	// - All active subscriptions are cancelled
 	//

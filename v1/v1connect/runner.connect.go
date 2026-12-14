@@ -358,27 +358,13 @@ type RunnerServiceClient interface {
 	//	host: "github.com"
 	//	```
 	CheckAuthenticationForHost(context.Context, *connect.Request[v1.CheckAuthenticationForHostRequest]) (*connect.Response[v1.CheckAuthenticationForHostResponse], error)
-	// Checks if a principal has read access to a repository.
+	// Deprecated: This RPC has never been implemented and returns UNIMPLEMENTED.
 	//
-	// Use this method to:
-	// - Validate repository access before workflow execution
-	// - Verify executor credentials for automation bindings
+	// To check repository access, call RunnerService.ParseContextURL with the
+	// same runner ID and pass the repository URL as context_url. It returns
+	// the parsed context on success or an RPC error on failure.
 	//
-	// Returns:
-	// - has_access: true if the principal can read the repository
-	// - FAILED_PRECONDITION if authentication is required
-	// - INVALID_ARGUMENT if the repository URL is invalid
-	//
-	// ### Examples
-	//
-	// - Check access:
-	//
-	//	Verifies read access to a repository.
-	//
-	//	```yaml
-	//	runnerId: "d2c94c27-3b76-4a42-b88c-95a85e392c68"
-	//	repositoryUrl: "https://github.com/org/repo"
-	//	```
+	// Deprecated: do not use.
 	CheckRepositoryAccess(context.Context, *connect.Request[v1.CheckRepositoryAccessRequest]) (*connect.Response[v1.CheckRepositoryAccessResponse], error)
 	// Lists policies for a runner.
 	//
@@ -646,6 +632,8 @@ func (c *runnerServiceClient) CheckAuthenticationForHost(ctx context.Context, re
 }
 
 // CheckRepositoryAccess calls gitpod.v1.RunnerService.CheckRepositoryAccess.
+//
+// Deprecated: do not use.
 func (c *runnerServiceClient) CheckRepositoryAccess(ctx context.Context, req *connect.Request[v1.CheckRepositoryAccessRequest]) (*connect.Response[v1.CheckRepositoryAccessResponse], error) {
 	return c.checkRepositoryAccess.CallUnary(ctx, req)
 }
@@ -946,27 +934,13 @@ type RunnerServiceHandler interface {
 	//	host: "github.com"
 	//	```
 	CheckAuthenticationForHost(context.Context, *connect.Request[v1.CheckAuthenticationForHostRequest]) (*connect.Response[v1.CheckAuthenticationForHostResponse], error)
-	// Checks if a principal has read access to a repository.
+	// Deprecated: This RPC has never been implemented and returns UNIMPLEMENTED.
 	//
-	// Use this method to:
-	// - Validate repository access before workflow execution
-	// - Verify executor credentials for automation bindings
+	// To check repository access, call RunnerService.ParseContextURL with the
+	// same runner ID and pass the repository URL as context_url. It returns
+	// the parsed context on success or an RPC error on failure.
 	//
-	// Returns:
-	// - has_access: true if the principal can read the repository
-	// - FAILED_PRECONDITION if authentication is required
-	// - INVALID_ARGUMENT if the repository URL is invalid
-	//
-	// ### Examples
-	//
-	// - Check access:
-	//
-	//	Verifies read access to a repository.
-	//
-	//	```yaml
-	//	runnerId: "d2c94c27-3b76-4a42-b88c-95a85e392c68"
-	//	repositoryUrl: "https://github.com/org/repo"
-	//	```
+	// Deprecated: do not use.
 	CheckRepositoryAccess(context.Context, *connect.Request[v1.CheckRepositoryAccessRequest]) (*connect.Response[v1.CheckRepositoryAccessResponse], error)
 	// Lists policies for a runner.
 	//

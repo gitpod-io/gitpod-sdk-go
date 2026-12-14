@@ -81,7 +81,6 @@ const (
 	Principal_PRINCIPAL_RUNNER          Principal = 3
 	Principal_PRINCIPAL_ENVIRONMENT     Principal = 4
 	Principal_PRINCIPAL_SERVICE_ACCOUNT Principal = 5
-	Principal_PRINCIPAL_RUNNER_MANAGER  Principal = 6
 )
 
 // Enum value maps for Principal.
@@ -93,7 +92,6 @@ var (
 		3: "PRINCIPAL_RUNNER",
 		4: "PRINCIPAL_ENVIRONMENT",
 		5: "PRINCIPAL_SERVICE_ACCOUNT",
-		6: "PRINCIPAL_RUNNER_MANAGER",
 	}
 	Principal_value = map[string]int32{
 		"PRINCIPAL_UNSPECIFIED":     0,
@@ -102,7 +100,6 @@ var (
 		"PRINCIPAL_RUNNER":          3,
 		"PRINCIPAL_ENVIRONMENT":     4,
 		"PRINCIPAL_SERVICE_ACCOUNT": 5,
-		"PRINCIPAL_RUNNER_MANAGER":  6,
 	}
 )
 
@@ -496,15 +493,14 @@ const file_gitpod_v1_identity_proto_rawDesc = "" +
 	"\x0eIDTokenVersion\x12 \n" +
 	"\x1cID_TOKEN_VERSION_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13ID_TOKEN_VERSION_V1\x10\x01\x12\x17\n" +
-	"\x13ID_TOKEN_VERSION_V2\x10\x02*\xe0\x01\n" +
+	"\x13ID_TOKEN_VERSION_V2\x10\x02*\xe2\x01\n" +
 	"\tPrincipal\x12\x19\n" +
 	"\x15PRINCIPAL_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11PRINCIPAL_ACCOUNT\x10\x01\x12\x12\n" +
 	"\x0ePRINCIPAL_USER\x10\x02\x12\x14\n" +
 	"\x10PRINCIPAL_RUNNER\x10\x03\x12\x19\n" +
 	"\x15PRINCIPAL_ENVIRONMENT\x10\x04\x12\x1d\n" +
-	"\x19PRINCIPAL_SERVICE_ACCOUNT\x10\x05\x12\x1c\n" +
-	"\x18PRINCIPAL_RUNNER_MANAGER\x10\x06\"\x04\b\a\x10\a*\x19PRINCIPAL_AGENT_EXECUTION2\xae\x02\n" +
+	"\x19PRINCIPAL_SERVICE_ACCOUNT\x10\x05\"\x04\b\x06\x10\x06\"\x04\b\a\x10\a*\x18PRINCIPAL_RUNNER_MANAGER*\x19PRINCIPAL_AGENT_EXECUTION2\xae\x02\n" +
 	"\x0fIdentityService\x12K\n" +
 	"\n" +
 	"GetIDToken\x12\x1c.gitpod.v1.GetIDTokenRequest\x1a\x1d.gitpod.v1.GetIDTokenResponse\"\x00\x12x\n" +

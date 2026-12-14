@@ -140,6 +140,17 @@ type EnvironmentServiceClient interface {
 	//	filter:
 	//	  statusPhases: ["ENVIRONMENT_PHASE_STOPPED", "ENVIRONMENT_PHASE_DELETED"]
 	//	```
+	//
+	// - List environments with matching annotations:
+	//
+	//	Retrieves environments that contain every specified annotation key-value pair.
+	//
+	//	```yaml
+	//	filter:
+	//	  annotations:
+	//	    example.com/source: "automation"
+	//	    example.com/purpose: "review"
+	//	```
 	ListEnvironments(context.Context, *connect.Request[v1.ListEnvironmentsRequest]) (*connect.Response[v1.ListEnvironmentsResponse], error)
 	// Lists available environment classes with their specifications and resource limits.
 	//
@@ -728,6 +739,17 @@ type EnvironmentServiceHandler interface {
 	//	```yaml
 	//	filter:
 	//	  statusPhases: ["ENVIRONMENT_PHASE_STOPPED", "ENVIRONMENT_PHASE_DELETED"]
+	//	```
+	//
+	// - List environments with matching annotations:
+	//
+	//	Retrieves environments that contain every specified annotation key-value pair.
+	//
+	//	```yaml
+	//	filter:
+	//	  annotations:
+	//	    example.com/source: "automation"
+	//	    example.com/purpose: "review"
 	//	```
 	ListEnvironments(context.Context, *connect.Request[v1.ListEnvironmentsRequest]) (*connect.Response[v1.ListEnvironmentsResponse], error)
 	// Lists available environment classes with their specifications and resource limits.

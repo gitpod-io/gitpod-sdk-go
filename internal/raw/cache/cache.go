@@ -529,6 +529,25 @@ func (rc *ResourceCache[T]) List(ctx context.Context) ([]T, error) {
 	return res, nil
 }
 
+// ListCached returns valid items currently in the cache without fetching invalidated items.
+// Like List, its result is eventually consistent.
+func (rc *ResourceCache[T]) ListCached() ([]T, error) {
+	if rc.stopped.Load() {
+		return nil, ErrCacheClosed
+	}
+
+	res := make([]T, 0, rc.cache.Len())
+	for _, id := range rc.cache.Keys() {
+		item, ok := rc.cache.Get(id)
+		if !ok || item.IsZero() {
+			continue
+		}
+		res = append(res, item.Value)
+	}
+
+	return res, nil
+}
+
 // InvalidateItem invalidates the item with the given ID in the cache and notifies any listeners
 // that the item has changed.
 // Invalidated items are not removed from the cache, but they will be re-fetched from the underlying data source

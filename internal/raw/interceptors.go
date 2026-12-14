@@ -24,6 +24,8 @@ const (
 	UserAgentHeader         = "user-agent"
 	BearerPrefix            = "Bearer"
 	PrincipalHeader         = "X-Gitpod-Principal"
+	IDTokenIssuerHeader     = "X-Gitpod-ID-Token-Issuer"
+	IDTokenIssuerCanonical  = "canonical"
 
 	// Rate limit headers returned by the server
 	HeaderRateLimitRetryAfter = "RateLimit-RetryAfter"
@@ -73,30 +75,12 @@ func TokenSourceInterceptor(source oauth2.TokenSource) connect.Interceptor {
 }
 
 func TokenSourceWithContextInterceptor(source TokenSourceWithContext) connect.Interceptor {
-	return withHeaderValueFn(AuthorizationHeader, func(ctx context.Context) string {
-		if source == nil {
-			slog.DebugContext(ctx, "Token source is nil, no credentials will be attached to requests")
-			return ""
-		}
-
-		token, err := source.Token(ctx)
-		if err != nil {
-			slog.WarnContext(ctx, "Failed to get token from token source", slog.Any("err", err))
-			return ""
-		}
-
-		if token.AccessToken == "" {
-			slog.WarnContext(ctx, "Token source returned an empty token", slog.Any("token", token))
-			return ""
-		}
-
-		return fmt.Sprintf("%s %s", BearerPrefix, token.AccessToken)
-	})
+	return &contextualAuthInterceptor{tokenSource: source}
 }
 
 func TokenSourceWithContextAndProofInterceptor(source TokenSourceWithContext, proofProvider TokenProofProvider) connect.Interceptor {
-	return &tokenSourceWithContextAndProofInterceptor{
-		source:        source,
+	return &contextualAuthInterceptor{
+		tokenSource:   source,
 		proofProvider: proofProvider,
 	}
 }
@@ -134,15 +118,18 @@ type headerInterceptor struct {
 	valueFn func(ctx context.Context) string
 }
 
-type tokenSourceWithContextAndProofInterceptor struct {
-	source        TokenSourceWithContext
+type contextualAuthInterceptor struct {
+	tokenSource   TokenSourceWithContext
 	proofProvider TokenProofProvider
 }
 
-func (i *tokenSourceWithContextAndProofInterceptor) WrapUnary(next connect.UnaryFunc) connect.UnaryFunc {
+func (i *contextualAuthInterceptor) WrapUnary(next connect.UnaryFunc) connect.UnaryFunc {
 	return func(ctx context.Context, ar connect.AnyRequest) (connect.AnyResponse, error) {
 		if ar.Spec().IsClient {
-			authorization, proof := i.eval(ctx, ar.Spec().Procedure)
+			authorization, proof, err := i.evaluate(ctx, ar.Spec().Procedure)
+			if err != nil {
+				return nil, err
+			}
 			setHeader(ar.Header(), AuthorizationHeader, authorization)
 			setHeader(ar.Header(), tokenproof.HeaderName, proof)
 		}
@@ -151,46 +138,64 @@ func (i *tokenSourceWithContextAndProofInterceptor) WrapUnary(next connect.Unary
 	}
 }
 
-func (i *tokenSourceWithContextAndProofInterceptor) WrapStreamingClient(next connect.StreamingClientFunc) connect.StreamingClientFunc {
+func (i *contextualAuthInterceptor) WrapStreamingClient(next connect.StreamingClientFunc) connect.StreamingClientFunc {
 	return connect.StreamingClientFunc(func(ctx context.Context, spec connect.Spec) connect.StreamingClientConn {
+		authorization, proof, err := i.evaluate(ctx, spec.Procedure)
+		if err != nil {
+			return &failedStreamingClientConn{spec: spec, err: err, requestHeader: make(http.Header)}
+		}
 		conn := next(ctx, spec)
-		authorization, proof := i.eval(ctx, spec.Procedure)
 		setHeader(conn.RequestHeader(), AuthorizationHeader, authorization)
 		setHeader(conn.RequestHeader(), tokenproof.HeaderName, proof)
 		return conn
 	})
 }
 
-func (i *tokenSourceWithContextAndProofInterceptor) WrapStreamingHandler(next connect.StreamingHandlerFunc) connect.StreamingHandlerFunc {
+func (i *contextualAuthInterceptor) WrapStreamingHandler(next connect.StreamingHandlerFunc) connect.StreamingHandlerFunc {
 	return next
 }
 
-func (i *tokenSourceWithContextAndProofInterceptor) eval(ctx context.Context, procedure string) (authorization string, proof string) {
-	if i.source == nil {
+func (i *contextualAuthInterceptor) evaluate(ctx context.Context, procedure string) (authorization string, proof string, err error) {
+	if i.tokenSource == nil {
 		slog.DebugContext(ctx, "Token source is nil, no credentials will be attached to requests")
-		return "", ""
+		return "", "", nil
 	}
 
-	token, err := i.source.Token(ctx)
+	token, err := i.tokenSource.Token(ctx)
 	if err != nil {
-		slog.WarnContext(ctx, "Failed to get token from token source", slog.Any("err", err))
-		return "", ""
+		return "", "", fmt.Errorf("get token from token source: %w", err)
 	}
 
-	if token.AccessToken == "" {
+	if token == nil || token.AccessToken == "" {
 		slog.WarnContext(ctx, "Token source returned an empty token", slog.Any("token", token))
-		return "", ""
+		return "", "", nil
 	}
 
 	if i.proofProvider != nil {
 		proof, err = i.proofProvider.Proof(ctx, procedure, token.AccessToken)
 		if err != nil {
-			slog.WarnContext(ctx, "Failed to attach cnf proof", slog.String("procedure", procedure), slog.Any("err", err))
+			return "", "", fmt.Errorf("create token proof for %s: %w", procedure, err)
 		}
 	}
 
-	return fmt.Sprintf("%s %s", BearerPrefix, token.AccessToken), proof
+	return fmt.Sprintf("%s %s", BearerPrefix, token.AccessToken), proof, nil
 }
+
+type failedStreamingClientConn struct {
+	spec          connect.Spec
+	err           error
+	requestHeader http.Header
+}
+
+func (c *failedStreamingClientConn) Spec() connect.Spec         { return c.spec }
+func (*failedStreamingClientConn) Peer() connect.Peer           { return connect.Peer{} }
+func (c *failedStreamingClientConn) Send(any) error             { return c.err }
+func (c *failedStreamingClientConn) RequestHeader() http.Header { return c.requestHeader }
+func (c *failedStreamingClientConn) CloseRequest() error        { return c.err }
+func (c *failedStreamingClientConn) Receive(any) error          { return c.err }
+func (*failedStreamingClientConn) ResponseHeader() http.Header  { return nil }
+func (*failedStreamingClientConn) ResponseTrailer() http.Header { return nil }
+func (c *failedStreamingClientConn) CloseResponse() error       { return c.err }
 
 func (i *headerInterceptor) WrapUnary(next connect.UnaryFunc) connect.UnaryFunc {
 	return func(ctx context.Context, ar connect.AnyRequest) (connect.AnyResponse, error) {

@@ -2620,8 +2620,13 @@ type RunnerConfiguration struct {
 	// continuous_profiling indicates whether continuous profiling is enabled.
 	// This is an internal-only field used for debugging and is not exposed in the dashboard UI.
 	ContinuousProfiling bool `protobuf:"varint,9,opt,name=continuous_profiling,json=continuousProfiling,proto3" json:"continuous_profiling,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// warm_compute_enabled controls the runner's use of dynamically scaled instance and disk pools to reduce
+	// environment startup times. When creating an AWS EC2 or GCP runner, omitting this field defaults the stored
+	// preference to enabled. For other providers, omission defaults the stored preference to disabled.
+	// The preference only takes effect for supported runners when warm compute is available to the organization.
+	WarmComputeEnabled *bool `protobuf:"varint,10,opt,name=warm_compute_enabled,json=warmComputeEnabled,proto3,oneof" json:"warm_compute_enabled,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *RunnerConfiguration) Reset() {
@@ -2713,6 +2718,13 @@ func (x *RunnerConfiguration) GetEncryptedHoneycombApiKey() []byte {
 func (x *RunnerConfiguration) GetContinuousProfiling() bool {
 	if x != nil {
 		return x.ContinuousProfiling
+	}
+	return false
+}
+
+func (x *RunnerConfiguration) GetWarmComputeEnabled() bool {
+	if x != nil && x.WarmComputeEnabled != nil {
+		return *x.WarmComputeEnabled
 	}
 	return false
 }
@@ -3217,8 +3229,12 @@ type UpdateRunnerRequest_RunnerConfiguration struct {
 	// continuous_profiling enables continuous profiling on the runner.
 	// This is an internal-only field used for debugging.
 	ContinuousProfiling *bool `protobuf:"varint,8,opt,name=continuous_profiling,json=continuousProfiling,proto3,oneof" json:"continuous_profiling,omitempty"`
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// warm_compute_enabled controls the runner's use of dynamically scaled instance and disk pools to reduce
+	// environment startup times. Omitting this field leaves the runner's stored preference unchanged.
+	// The preference only takes effect for supported runners when warm compute is available to the organization.
+	WarmComputeEnabled *bool `protobuf:"varint,9,opt,name=warm_compute_enabled,json=warmComputeEnabled,proto3,oneof" json:"warm_compute_enabled,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *UpdateRunnerRequest_RunnerConfiguration) Reset() {
@@ -3303,6 +3319,13 @@ func (x *UpdateRunnerRequest_RunnerConfiguration) GetHoneycombApiKey() string {
 func (x *UpdateRunnerRequest_RunnerConfiguration) GetContinuousProfiling() bool {
 	if x != nil && x.ContinuousProfiling != nil {
 		return *x.ContinuousProfiling
+	}
+	return false
+}
+
+func (x *UpdateRunnerRequest_RunnerConfiguration) GetWarmComputeEnabled() bool {
+	if x != nil && x.WarmComputeEnabled != nil {
+		return *x.WarmComputeEnabled
 	}
 	return false
 }
@@ -3968,11 +3991,11 @@ const file_gitpod_v1_runner_proto_rawDesc = "" +
 	"\n" +
 	"pagination\x18\x01 \x01(\v2\x1d.gitpod.v1.PaginationResponseR\n" +
 	"pagination\x12+\n" +
-	"\arunners\x18\x02 \x03(\v2\x11.gitpod.v1.RunnerR\arunners\"\xa5\v\n" +
+	"\arunners\x18\x02 \x03(\v2\x11.gitpod.v1.RunnerR\arunners\"\x84\f\n" +
 	"\x13UpdateRunnerRequest\x12%\n" +
 	"\trunner_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\brunnerId\x12\"\n" +
 	"\x04name\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x03\x18\x7fH\x00R\x04name\x88\x01\x01\x12<\n" +
-	"\x04spec\x18\x03 \x01(\v2#.gitpod.v1.UpdateRunnerRequest.SpecH\x01R\x04spec\x88\x01\x01\x1a\xb3\x05\n" +
+	"\x04spec\x18\x03 \x01(\v2#.gitpod.v1.UpdateRunnerRequest.SpecH\x01R\x04spec\x88\x01\x01\x1a\x83\x06\n" +
 	"\x13RunnerConfiguration\x12M\n" +
 	"\x0frelease_channel\x18\x01 \x01(\x0e2\x1f.gitpod.v1.RunnerReleaseChannelH\x00R\x0ereleaseChannel\x88\x01\x01\x12$\n" +
 	"\vauto_update\x18\x02 \x01(\bH\x01R\n" +
@@ -3982,7 +4005,8 @@ const file_gitpod_v1_runner_proto_rawDesc = "" +
 	" devcontainer_image_cache_enabled\x18\x05 \x01(\bH\x04R\x1ddevcontainerImageCacheEnabled\x88\x01\x01\x12A\n" +
 	"\rupdate_window\x18\x06 \x01(\v2\x17.gitpod.v1.UpdateWindowH\x05R\fupdateWindow\x88\x01\x01\x12/\n" +
 	"\x11honeycomb_api_key\x18\a \x01(\tH\x06R\x0fhoneycombApiKey\x88\x01\x01\x126\n" +
-	"\x14continuous_profiling\x18\b \x01(\bH\aR\x13continuousProfiling\x88\x01\x01B\x12\n" +
+	"\x14continuous_profiling\x18\b \x01(\bH\aR\x13continuousProfiling\x88\x01\x01\x125\n" +
+	"\x14warm_compute_enabled\x18\t \x01(\bH\bR\x12warmComputeEnabled\x88\x01\x01B\x12\n" +
 	"\x10_release_channelB\x0e\n" +
 	"\f_auto_updateB\n" +
 	"\n" +
@@ -3992,7 +4016,8 @@ const file_gitpod_v1_runner_proto_rawDesc = "" +
 	"!_devcontainer_image_cache_enabledB\x10\n" +
 	"\x0e_update_windowB\x14\n" +
 	"\x12_honeycomb_api_keyB\x17\n" +
-	"\x15_continuous_profiling\x1a\xee\x02\n" +
+	"\x15_continuous_profilingB\x17\n" +
+	"\x15_warm_compute_enabled\x1a\xee\x02\n" +
 	"\x14MetricsConfiguration\x12\x1d\n" +
 	"\aenabled\x18\x01 \x01(\bH\x00R\aenabled\x88\x01\x01\x12\x15\n" +
 	"\x03url\x18\x02 \x01(\tH\x01R\x03url\x88\x01\x01\x12\x1f\n" +
@@ -4006,12 +4031,12 @@ const file_gitpod_v1_runner_proto_rawDesc = "" +
 	"\t_usernameB\v\n" +
 	"\t_passwordB\x1a\n" +
 	"\x18_managed_metrics_enabledB\x1a\n" +
-	"\x18_include_verbose_metrics\x1a\xcb\x01\n" +
+	"\x18_include_verbose_metrics\x1a\xda\x01\n" +
 	"\x04Spec\x12]\n" +
 	"\rconfiguration\x18\x01 \x01(\v22.gitpod.v1.UpdateRunnerRequest.RunnerConfigurationH\x00R\rconfiguration\x88\x01\x01\x12@\n" +
 	"\rdesired_phase\x18\x02 \x01(\x0e2\x16.gitpod.v1.RunnerPhaseH\x01R\fdesiredPhase\x88\x01\x01B\x10\n" +
 	"\x0e_configurationB\x10\n" +
-	"\x0e_desired_phaseB\a\n" +
+	"\x0e_desired_phaseJ\x04\b\x03\x10\x04R\apurposeB\a\n" +
 	"\x05_nameB\a\n" +
 	"\x05_spec\"\x16\n" +
 	"\x14UpdateRunnerResponse\"R\n" +
@@ -4168,12 +4193,12 @@ const file_gitpod_v1_runner_proto_rawDesc = "" +
 	"\x04kind\x18\b \x01(\x0e2\x15.gitpod.v1.RunnerKindR\x04kind\x125\n" +
 	"\bprovider\x18\t \x01(\x0e2\x19.gitpod.v1.RunnerProviderR\bprovider\x127\n" +
 	"\x11runner_manager_id\x18\n" +
-	" \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\xb0\x01\x01R\x0frunnerManagerId\"\xc3\x01\n" +
+	" \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\xb0\x01\x01R\x0frunnerManagerId\"\xd2\x01\n" +
 	"\n" +
 	"RunnerSpec\x12;\n" +
 	"\rdesired_phase\x18\x01 \x01(\x0e2\x16.gitpod.v1.RunnerPhaseR\fdesiredPhase\x12D\n" +
 	"\rconfiguration\x18\x02 \x01(\v2\x1e.gitpod.v1.RunnerConfigurationR\rconfiguration\x122\n" +
-	"\avariant\x18\x03 \x01(\x0e2\x18.gitpod.v1.RunnerVariantR\avariant\"\xfe\x03\n" +
+	"\avariant\x18\x03 \x01(\x0e2\x18.gitpod.v1.RunnerVariantR\avariantJ\x04\b\x04\x10\x05R\apurpose\"\xce\x04\n" +
 	"\x13RunnerConfiguration\x12\x16\n" +
 	"\x06region\x18\x01 \x01(\tR\x06region\x12H\n" +
 	"\x0frelease_channel\x18\x02 \x01(\x0e2\x1f.gitpod.v1.RunnerReleaseChannelR\x0ereleaseChannel\x12\x1f\n" +
@@ -4184,7 +4209,10 @@ const file_gitpod_v1_runner_proto_rawDesc = "" +
 	" devcontainer_image_cache_enabled\x18\x06 \x01(\bR\x1ddevcontainerImageCacheEnabled\x12<\n" +
 	"\rupdate_window\x18\a \x01(\v2\x17.gitpod.v1.UpdateWindowR\fupdateWindow\x12=\n" +
 	"\x1bencrypted_honeycomb_api_key\x18\b \x01(\fR\x18encryptedHoneycombApiKey\x121\n" +
-	"\x14continuous_profiling\x18\t \x01(\bR\x13continuousProfiling\"n\n" +
+	"\x14continuous_profiling\x18\t \x01(\bR\x13continuousProfiling\x125\n" +
+	"\x14warm_compute_enabled\x18\n" +
+	" \x01(\bH\x00R\x12warmComputeEnabled\x88\x01\x01B\x17\n" +
+	"\x15_warm_compute_enabled\"n\n" +
 	"\fUpdateWindow\x12\"\n" +
 	"\n" +
 	"start_hour\x18\x01 \x01(\rH\x00R\tstartHour\x88\x01\x01\x12\x1e\n" +
@@ -4272,7 +4300,7 @@ const file_gitpod_v1_runner_proto_rawDesc = "" +
 	"RunnerRole\x12\x1b\n" +
 	"\x17RUNNER_ROLE_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11RUNNER_ROLE_ADMIN\x10\x01\x12\x14\n" +
-	"\x10RUNNER_ROLE_USER\x10\x022\xa6\f\n" +
+	"\x10RUNNER_ROLE_USER\x10\x022\xa9\f\n" +
 	"\rRunnerService\x12Q\n" +
 	"\fCreateRunner\x12\x1e.gitpod.v1.CreateRunnerRequest\x1a\x1f.gitpod.v1.CreateRunnerResponse\"\x00\x12K\n" +
 	"\tGetRunner\x12\x1b.gitpod.v1.GetRunnerRequest\x1a\x1c.gitpod.v1.GetRunnerResponse\"\x03\x90\x02\x01\x12Q\n" +
@@ -4284,8 +4312,8 @@ const file_gitpod_v1_runner_proto_rawDesc = "" +
 	"\x0fParseContextURL\x12!.gitpod.v1.ParseContextURLRequest\x1a\".gitpod.v1.ParseContextURLResponse\"\x00\x12c\n" +
 	"\x12SearchRepositories\x12$.gitpod.v1.SearchRepositoriesRequest\x1a%.gitpod.v1.SearchRepositoriesResponse\"\x00\x12i\n" +
 	"\x14ListSCMOrganizations\x12&.gitpod.v1.ListSCMOrganizationsRequest\x1a'.gitpod.v1.ListSCMOrganizationsResponse\"\x00\x12{\n" +
-	"\x1aCheckAuthenticationForHost\x12,.gitpod.v1.CheckAuthenticationForHostRequest\x1a-.gitpod.v1.CheckAuthenticationForHostResponse\"\x00\x12l\n" +
-	"\x15CheckRepositoryAccess\x12'.gitpod.v1.CheckRepositoryAccessRequest\x1a(.gitpod.v1.CheckRepositoryAccessResponse\"\x00\x12f\n" +
+	"\x1aCheckAuthenticationForHost\x12,.gitpod.v1.CheckAuthenticationForHostRequest\x1a-.gitpod.v1.CheckAuthenticationForHostResponse\"\x00\x12o\n" +
+	"\x15CheckRepositoryAccess\x12'.gitpod.v1.CheckRepositoryAccessRequest\x1a(.gitpod.v1.CheckRepositoryAccessResponse\"\x03\x88\x02\x01\x12f\n" +
 	"\x12ListRunnerPolicies\x12$.gitpod.v1.ListRunnerPoliciesRequest\x1a%.gitpod.v1.ListRunnerPoliciesResponse\"\x03\x90\x02\x01\x12c\n" +
 	"\x12CreateRunnerPolicy\x12$.gitpod.v1.CreateRunnerPolicyRequest\x1a%.gitpod.v1.CreateRunnerPolicyResponse\"\x00\x12c\n" +
 	"\x12UpdateRunnerPolicy\x12$.gitpod.v1.UpdateRunnerPolicyRequest\x1a%.gitpod.v1.UpdateRunnerPolicyResponse\"\x00\x12c\n" +
@@ -4487,6 +4515,7 @@ func file_gitpod_v1_runner_proto_init() {
 	file_gitpod_v1_pagination_proto_init()
 	file_gitpod_v1_runner_configuration_proto_init()
 	file_gitpod_v1_runner_proto_msgTypes[6].OneofWrappers = []any{}
+	file_gitpod_v1_runner_proto_msgTypes[35].OneofWrappers = []any{}
 	file_gitpod_v1_runner_proto_msgTypes[36].OneofWrappers = []any{}
 	file_gitpod_v1_runner_proto_msgTypes[42].OneofWrappers = []any{}
 	file_gitpod_v1_runner_proto_msgTypes[43].OneofWrappers = []any{}

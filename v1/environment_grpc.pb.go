@@ -96,6 +96,17 @@ type EnvironmentServiceClient interface {
 	//	filter:
 	//	  statusPhases: ["ENVIRONMENT_PHASE_STOPPED", "ENVIRONMENT_PHASE_DELETED"]
 	//	```
+	//
+	// - List environments with matching annotations:
+	//
+	//	Retrieves environments that contain every specified annotation key-value pair.
+	//
+	//	```yaml
+	//	filter:
+	//	  annotations:
+	//	    example.com/source: "automation"
+	//	    example.com/purpose: "review"
+	//	```
 	ListEnvironments(ctx context.Context, in *ListEnvironmentsRequest, opts ...grpc.CallOption) (*ListEnvironmentsResponse, error)
 	// Lists available environment classes with their specifications and resource limits.
 	//
@@ -639,6 +650,17 @@ type EnvironmentServiceServer interface {
 	//	```yaml
 	//	filter:
 	//	  statusPhases: ["ENVIRONMENT_PHASE_STOPPED", "ENVIRONMENT_PHASE_DELETED"]
+	//	```
+	//
+	// - List environments with matching annotations:
+	//
+	//	Retrieves environments that contain every specified annotation key-value pair.
+	//
+	//	```yaml
+	//	filter:
+	//	  annotations:
+	//	    example.com/source: "automation"
+	//	    example.com/purpose: "review"
 	//	```
 	ListEnvironments(context.Context, *ListEnvironmentsRequest) (*ListEnvironmentsResponse, error)
 	// Lists available environment classes with their specifications and resource limits.

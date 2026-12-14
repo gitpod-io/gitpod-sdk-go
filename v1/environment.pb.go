@@ -4057,7 +4057,10 @@ type ListEnvironmentsRequest_Filter struct {
 	// search performs case-insensitive search across environment ID, name, repository URL, and branch
 	Search string `protobuf:"bytes,11,opt,name=search,proto3" json:"search,omitempty"`
 	// session_ids filters the response to only environments belonging to the specified sessions
-	SessionIds    []string `protobuf:"bytes,12,rep,name=session_ids,json=sessionIds,proto3" json:"session_ids,omitempty"`
+	SessionIds []string `protobuf:"bytes,12,rep,name=session_ids,json=sessionIds,proto3" json:"session_ids,omitempty"`
+	// annotations filters by exact key-value pairs. Only environments containing
+	// all specified annotations are returned. Additional annotations are allowed.
+	Annotations   map[string]string `protobuf:"bytes,14,rep,name=annotations,proto3" json:"annotations,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4169,6 +4172,13 @@ func (x *ListEnvironmentsRequest_Filter) GetSessionIds() []string {
 	return nil
 }
 
+func (x *ListEnvironmentsRequest_Filter) GetAnnotations() map[string]string {
+	if x != nil {
+		return x.Annotations
+	}
+	return nil
+}
+
 // Exec controls executable blocking
 type Veto_Exec struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -4202,7 +4212,7 @@ type Veto_Exec struct {
 
 func (x *Veto_Exec) Reset() {
 	*x = Veto_Exec{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[52]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4214,7 +4224,7 @@ func (x *Veto_Exec) String() string {
 func (*Veto_Exec) ProtoMessage() {}
 
 func (x *Veto_Exec) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[52]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4297,7 +4307,7 @@ type Veto_File struct {
 
 func (x *Veto_File) Reset() {
 	*x = Veto_File{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[53]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4309,7 +4319,7 @@ func (x *Veto_File) String() string {
 func (*Veto_File) ProtoMessage() {}
 
 func (x *Veto_File) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[53]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4368,7 +4378,7 @@ type Veto_File_SupervisorProtection struct {
 
 func (x *Veto_File_SupervisorProtection) Reset() {
 	*x = Veto_File_SupervisorProtection{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[54]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4380,7 +4390,7 @@ func (x *Veto_File_SupervisorProtection) String() string {
 func (*Veto_File_SupervisorProtection) ProtoMessage() {}
 
 func (x *Veto_File_SupervisorProtection) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[54]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4422,7 +4432,7 @@ type EnvironmentSpec_Timeout struct {
 
 func (x *EnvironmentSpec_Timeout) Reset() {
 	*x = EnvironmentSpec_Timeout{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[55]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4434,7 +4444,7 @@ func (x *EnvironmentSpec_Timeout) String() string {
 func (*EnvironmentSpec_Timeout) ProtoMessage() {}
 
 func (x *EnvironmentSpec_Timeout) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[55]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4472,7 +4482,7 @@ type EnvironmentSpec_Machine struct {
 
 func (x *EnvironmentSpec_Machine) Reset() {
 	*x = EnvironmentSpec_Machine{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[56]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4484,7 +4494,7 @@ func (x *EnvironmentSpec_Machine) String() string {
 func (*EnvironmentSpec_Machine) ProtoMessage() {}
 
 func (x *EnvironmentSpec_Machine) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[56]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4536,7 +4546,7 @@ type EnvironmentSpec_Content struct {
 
 func (x *EnvironmentSpec_Content) Reset() {
 	*x = EnvironmentSpec_Content{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[57]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4548,7 +4558,7 @@ func (x *EnvironmentSpec_Content) String() string {
 func (*EnvironmentSpec_Content) ProtoMessage() {}
 
 func (x *EnvironmentSpec_Content) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[57]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4610,7 +4620,7 @@ type EnvironmentSpec_DevContainer struct {
 
 func (x *EnvironmentSpec_DevContainer) Reset() {
 	*x = EnvironmentSpec_DevContainer{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[58]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4622,7 +4632,7 @@ func (x *EnvironmentSpec_DevContainer) String() string {
 func (*EnvironmentSpec_DevContainer) ProtoMessage() {}
 
 func (x *EnvironmentSpec_DevContainer) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[58]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4716,7 +4726,7 @@ type EnvironmentSpec_Secret struct {
 
 func (x *EnvironmentSpec_Secret) Reset() {
 	*x = EnvironmentSpec_Secret{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[59]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4728,7 +4738,7 @@ func (x *EnvironmentSpec_Secret) String() string {
 func (*EnvironmentSpec_Secret) ProtoMessage() {}
 
 func (x *EnvironmentSpec_Secret) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[59]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4911,7 +4921,7 @@ type EnvironmentSpec_EnvironmentPort struct {
 
 func (x *EnvironmentSpec_EnvironmentPort) Reset() {
 	*x = EnvironmentSpec_EnvironmentPort{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[60]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4923,7 +4933,7 @@ func (x *EnvironmentSpec_EnvironmentPort) String() string {
 func (*EnvironmentSpec_EnvironmentPort) ProtoMessage() {}
 
 func (x *EnvironmentSpec_EnvironmentPort) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[60]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4986,7 +4996,7 @@ type EnvironmentSpec_SSHPublicKey struct {
 
 func (x *EnvironmentSpec_SSHPublicKey) Reset() {
 	*x = EnvironmentSpec_SSHPublicKey{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[61]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4998,7 +5008,7 @@ func (x *EnvironmentSpec_SSHPublicKey) String() string {
 func (*EnvironmentSpec_SSHPublicKey) ProtoMessage() {}
 
 func (x *EnvironmentSpec_SSHPublicKey) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[61]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5044,7 +5054,7 @@ type EnvironmentSpec_AutomationsFile struct {
 
 func (x *EnvironmentSpec_AutomationsFile) Reset() {
 	*x = EnvironmentSpec_AutomationsFile{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[62]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5056,7 +5066,7 @@ func (x *EnvironmentSpec_AutomationsFile) String() string {
 func (*EnvironmentSpec_AutomationsFile) ProtoMessage() {}
 
 func (x *EnvironmentSpec_AutomationsFile) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[62]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5103,7 +5113,7 @@ type EnvironmentSpec_DevContainer_Dotfiles struct {
 
 func (x *EnvironmentSpec_DevContainer_Dotfiles) Reset() {
 	*x = EnvironmentSpec_DevContainer_Dotfiles{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[63]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5115,7 +5125,7 @@ func (x *EnvironmentSpec_DevContainer_Dotfiles) String() string {
 func (*EnvironmentSpec_DevContainer_Dotfiles) ProtoMessage() {}
 
 func (x *EnvironmentSpec_DevContainer_Dotfiles) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[63]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5150,7 +5160,7 @@ type EnvironmentStatus_EnvironmentPortURL struct {
 
 func (x *EnvironmentStatus_EnvironmentPortURL) Reset() {
 	*x = EnvironmentStatus_EnvironmentPortURL{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[64]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5162,7 +5172,7 @@ func (x *EnvironmentStatus_EnvironmentPortURL) String() string {
 func (*EnvironmentStatus_EnvironmentPortURL) ProtoMessage() {}
 
 func (x *EnvironmentStatus_EnvironmentPortURL) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[64]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5201,7 +5211,7 @@ type EnvironmentStatus_EnvironmentSSHURL struct {
 
 func (x *EnvironmentStatus_EnvironmentSSHURL) Reset() {
 	*x = EnvironmentStatus_EnvironmentSSHURL{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[65]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5213,7 +5223,7 @@ func (x *EnvironmentStatus_EnvironmentSSHURL) String() string {
 func (*EnvironmentStatus_EnvironmentSSHURL) ProtoMessage() {}
 
 func (x *EnvironmentStatus_EnvironmentSSHURL) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[65]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5255,7 +5265,7 @@ type EnvironmentStatus_EnvironmentURLs struct {
 
 func (x *EnvironmentStatus_EnvironmentURLs) Reset() {
 	*x = EnvironmentStatus_EnvironmentURLs{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[66]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5267,7 +5277,7 @@ func (x *EnvironmentStatus_EnvironmentURLs) String() string {
 func (*EnvironmentStatus_EnvironmentURLs) ProtoMessage() {}
 
 func (x *EnvironmentStatus_EnvironmentURLs) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[66]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5350,7 +5360,7 @@ type EnvironmentStatus_Machine struct {
 
 func (x *EnvironmentStatus_Machine) Reset() {
 	*x = EnvironmentStatus_Machine{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[67]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5362,7 +5372,7 @@ func (x *EnvironmentStatus_Machine) String() string {
 func (*EnvironmentStatus_Machine) ProtoMessage() {}
 
 func (x *EnvironmentStatus_Machine) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[67]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5449,7 +5459,7 @@ type EnvironmentStatus_Content struct {
 
 func (x *EnvironmentStatus_Content) Reset() {
 	*x = EnvironmentStatus_Content{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[68]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5461,7 +5471,7 @@ func (x *EnvironmentStatus_Content) String() string {
 func (*EnvironmentStatus_Content) ProtoMessage() {}
 
 func (x *EnvironmentStatus_Content) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[68]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5537,7 +5547,7 @@ type EnvironmentStatus_Secret struct {
 
 func (x *EnvironmentStatus_Secret) Reset() {
 	*x = EnvironmentStatus_Secret{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[69]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5549,7 +5559,7 @@ func (x *EnvironmentStatus_Secret) String() string {
 func (*EnvironmentStatus_Secret) ProtoMessage() {}
 
 func (x *EnvironmentStatus_Secret) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[69]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5639,7 +5649,7 @@ type EnvironmentStatus_DevContainer struct {
 
 func (x *EnvironmentStatus_DevContainer) Reset() {
 	*x = EnvironmentStatus_DevContainer{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[70]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5651,7 +5661,7 @@ func (x *EnvironmentStatus_DevContainer) String() string {
 func (*EnvironmentStatus_DevContainer) ProtoMessage() {}
 
 func (x *EnvironmentStatus_DevContainer) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[70]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5764,7 +5774,7 @@ type EnvironmentStatus_RunnerACK struct {
 
 func (x *EnvironmentStatus_RunnerACK) Reset() {
 	*x = EnvironmentStatus_RunnerACK{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[71]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5776,7 +5786,7 @@ func (x *EnvironmentStatus_RunnerACK) String() string {
 func (*EnvironmentStatus_RunnerACK) ProtoMessage() {}
 
 func (x *EnvironmentStatus_RunnerACK) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[71]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5825,7 +5835,7 @@ type EnvironmentStatus_SSHPublicKey struct {
 
 func (x *EnvironmentStatus_SSHPublicKey) Reset() {
 	*x = EnvironmentStatus_SSHPublicKey{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[72]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5837,7 +5847,7 @@ func (x *EnvironmentStatus_SSHPublicKey) String() string {
 func (*EnvironmentStatus_SSHPublicKey) ProtoMessage() {}
 
 func (x *EnvironmentStatus_SSHPublicKey) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[72]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5889,7 +5899,7 @@ type EnvironmentStatus_AutomationsFile struct {
 
 func (x *EnvironmentStatus_AutomationsFile) Reset() {
 	*x = EnvironmentStatus_AutomationsFile{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[73]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5901,7 +5911,7 @@ func (x *EnvironmentStatus_AutomationsFile) String() string {
 func (*EnvironmentStatus_AutomationsFile) ProtoMessage() {}
 
 func (x *EnvironmentStatus_AutomationsFile) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[73]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5970,7 +5980,7 @@ type EnvironmentStatus_Machine_Versions struct {
 
 func (x *EnvironmentStatus_Machine_Versions) Reset() {
 	*x = EnvironmentStatus_Machine_Versions{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[74]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5982,7 +5992,7 @@ func (x *EnvironmentStatus_Machine_Versions) String() string {
 func (*EnvironmentStatus_Machine_Versions) ProtoMessage() {}
 
 func (x *EnvironmentStatus_Machine_Versions) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[74]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6032,7 +6042,7 @@ type EnvironmentInitializer_Spec struct {
 
 func (x *EnvironmentInitializer_Spec) Reset() {
 	*x = EnvironmentInitializer_Spec{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[75]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6044,7 +6054,7 @@ func (x *EnvironmentInitializer_Spec) String() string {
 func (*EnvironmentInitializer_Spec) ProtoMessage() {}
 
 func (x *EnvironmentInitializer_Spec) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[75]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6117,7 +6127,7 @@ type UpdateEnvironmentRequest_Content struct {
 
 func (x *UpdateEnvironmentRequest_Content) Reset() {
 	*x = UpdateEnvironmentRequest_Content{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[76]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6129,7 +6139,7 @@ func (x *UpdateEnvironmentRequest_Content) String() string {
 func (*UpdateEnvironmentRequest_Content) ProtoMessage() {}
 
 func (x *UpdateEnvironmentRequest_Content) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[76]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6186,7 +6196,7 @@ type UpdateEnvironmentRequest_SSHPublicKey struct {
 
 func (x *UpdateEnvironmentRequest_SSHPublicKey) Reset() {
 	*x = UpdateEnvironmentRequest_SSHPublicKey{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[77]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6198,7 +6208,7 @@ func (x *UpdateEnvironmentRequest_SSHPublicKey) String() string {
 func (*UpdateEnvironmentRequest_SSHPublicKey) ProtoMessage() {}
 
 func (x *UpdateEnvironmentRequest_SSHPublicKey) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[77]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6240,7 +6250,7 @@ type UpdateEnvironmentRequest_DevContainer struct {
 
 func (x *UpdateEnvironmentRequest_DevContainer) Reset() {
 	*x = UpdateEnvironmentRequest_DevContainer{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[78]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6252,7 +6262,7 @@ func (x *UpdateEnvironmentRequest_DevContainer) String() string {
 func (*UpdateEnvironmentRequest_DevContainer) ProtoMessage() {}
 
 func (x *UpdateEnvironmentRequest_DevContainer) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[78]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6293,7 +6303,7 @@ type UpdateEnvironmentRequest_Timeout struct {
 
 func (x *UpdateEnvironmentRequest_Timeout) Reset() {
 	*x = UpdateEnvironmentRequest_Timeout{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[79]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6305,7 +6315,7 @@ func (x *UpdateEnvironmentRequest_Timeout) String() string {
 func (*UpdateEnvironmentRequest_Timeout) ProtoMessage() {}
 
 func (x *UpdateEnvironmentRequest_Timeout) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[79]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6340,7 +6350,7 @@ type UpdateEnvironmentRequest_AutomationsFile struct {
 
 func (x *UpdateEnvironmentRequest_AutomationsFile) Reset() {
 	*x = UpdateEnvironmentRequest_AutomationsFile{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[80]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[81]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6352,7 +6362,7 @@ func (x *UpdateEnvironmentRequest_AutomationsFile) String() string {
 func (*UpdateEnvironmentRequest_AutomationsFile) ProtoMessage() {}
 
 func (x *UpdateEnvironmentRequest_AutomationsFile) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[80]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[81]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6397,7 +6407,7 @@ type UpdateEnvironmentRequest_Metadata struct {
 
 func (x *UpdateEnvironmentRequest_Metadata) Reset() {
 	*x = UpdateEnvironmentRequest_Metadata{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[81]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[82]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6409,7 +6419,7 @@ func (x *UpdateEnvironmentRequest_Metadata) String() string {
 func (*UpdateEnvironmentRequest_Metadata) ProtoMessage() {}
 
 func (x *UpdateEnvironmentRequest_Metadata) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[81]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[82]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6460,7 +6470,7 @@ type UpdateEnvironmentRequest_Spec struct {
 
 func (x *UpdateEnvironmentRequest_Spec) Reset() {
 	*x = UpdateEnvironmentRequest_Spec{}
-	mi := &file_gitpod_v1_environment_proto_msgTypes[82]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[83]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6472,7 +6482,7 @@ func (x *UpdateEnvironmentRequest_Spec) String() string {
 func (*UpdateEnvironmentRequest_Spec) ProtoMessage() {}
 
 func (x *UpdateEnvironmentRequest_Spec) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_environment_proto_msgTypes[82]
+	mi := &file_gitpod_v1_environment_proto_msgTypes[83]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6552,7 +6562,7 @@ const file_gitpod_v1_environment_proto_rawDesc = "" +
 	"\x15GetEnvironmentRequest\x122\n" +
 	"\x0eenvironment_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\renvironmentId\"Z\n" +
 	"\x16GetEnvironmentResponse\x12@\n" +
-	"\venvironment\x18\x01 \x01(\v2\x16.gitpod.v1.EnvironmentB\x06\xbaH\x03\xc8\x01\x01R\venvironment\"\x83\v\n" +
+	"\venvironment\x18\x01 \x01(\v2\x16.gitpod.v1.EnvironmentB\x06\xbaH\x03\xc8\x01\x01R\venvironment\"\xa1\f\n" +
 	"\x17ListEnvironmentsRequest\x12<\n" +
 	"\n" +
 	"pagination\x18\x01 \x01(\v2\x1c.gitpod.v1.PaginationRequestR\n" +
@@ -6562,7 +6572,7 @@ const file_gitpod_v1_environment_proto_rawDesc = "" +
 	"\x04sort\x18\x05 \x01(\v2'.gitpod.v1.ListEnvironmentsRequest.SortR\x04sort\x1a\x80\x01\n" +
 	"\x04Sort\x12L\n" +
 	"\x05field\x18\x01 \x01(\x0e2,.gitpod.v1.ListEnvironmentsRequest.SortFieldB\b\xbaH\x05\x82\x01\x02\x10\x01R\x05field\x12*\n" +
-	"\x05order\x18\x02 \x01(\x0e2\x14.gitpod.v1.SortOrderR\x05order\x1a\x92\x06\n" +
+	"\x05order\x18\x02 \x01(\x0e2\x14.gitpod.v1.SortOrderR\x05order\x1a\xb0\a\n" +
 	"\x06Filter\x120\n" +
 	"\n" +
 	"runner_ids\x18\x01 \x03(\tB\x11\xbaH\x0e\x92\x01\v\b\x00\x10\x19\"\x05r\x03\xb0\x01\x01R\trunnerIds\x12L\n" +
@@ -6581,7 +6591,11 @@ const file_gitpod_v1_environment_proto_rawDesc = "" +
 	"\x06search\x18\v \x01(\tB\n" +
 	"\xbaH\ar\x05\x10\x00\x18\x80\x02R\x06search\x122\n" +
 	"\vsession_ids\x18\f \x03(\tB\x11\xbaH\x0e\x92\x01\v\b\x00\x10\x19\"\x05r\x03\xb0\x01\x01R\n" +
-	"sessionIdsB\x12\n" +
+	"sessionIds\x12\\\n" +
+	"\vannotations\x18\x0e \x03(\v2:.gitpod.v1.ListEnvironmentsRequest.Filter.AnnotationsEntryR\vannotations\x1a>\n" +
+	"\x10AnnotationsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\x12\n" +
 	"\x10_archival_statusB\x11\n" +
 	"\x0f_created_beforeB\x12\n" +
 	"\x10_lockdown_before\"\x84\x01\n" +
@@ -7122,7 +7136,7 @@ func file_gitpod_v1_environment_proto_rawDescGZIP() []byte {
 }
 
 var file_gitpod_v1_environment_proto_enumTypes = make([]protoimpl.EnumInfo, 19)
-var file_gitpod_v1_environment_proto_msgTypes = make([]protoimpl.MessageInfo, 83)
+var file_gitpod_v1_environment_proto_msgTypes = make([]protoimpl.MessageInfo, 84)
 var file_gitpod_v1_environment_proto_goTypes = []any{
 	(KernelControlsAction)(0),                                             // 0: gitpod.v1.KernelControlsAction
 	(VetoFileSurface)(0),                                                  // 1: gitpod.v1.VetoFileSurface
@@ -7192,204 +7206,206 @@ var file_gitpod_v1_environment_proto_goTypes = []any{
 	(*AllowPortAccessResponse)(nil),                                       // 65: gitpod.v1.AllowPortAccessResponse
 	(*ListEnvironmentsRequest_Sort)(nil),                                  // 66: gitpod.v1.ListEnvironmentsRequest.Sort
 	(*ListEnvironmentsRequest_Filter)(nil),                                // 67: gitpod.v1.ListEnvironmentsRequest.Filter
-	nil,                                                                   // 68: gitpod.v1.CreateEnvironmentRequest.AnnotationsEntry
-	nil,                                                                   // 69: gitpod.v1.CreateEnvironmentFromProjectRequest.AnnotationsEntry
-	nil,                                                                   // 70: gitpod.v1.EnvironmentMetadata.AnnotationsEntry
-	(*Veto_Exec)(nil),                                                     // 71: gitpod.v1.Veto.Exec
-	(*Veto_File)(nil),                                                     // 72: gitpod.v1.Veto.File
-	(*Veto_File_SupervisorProtection)(nil),                                // 73: gitpod.v1.Veto.File.SupervisorProtection
-	(*EnvironmentSpec_Timeout)(nil),                                       // 74: gitpod.v1.EnvironmentSpec.Timeout
-	(*EnvironmentSpec_Machine)(nil),                                       // 75: gitpod.v1.EnvironmentSpec.Machine
-	(*EnvironmentSpec_Content)(nil),                                       // 76: gitpod.v1.EnvironmentSpec.Content
-	(*EnvironmentSpec_DevContainer)(nil),                                  // 77: gitpod.v1.EnvironmentSpec.DevContainer
-	(*EnvironmentSpec_Secret)(nil),                                        // 78: gitpod.v1.EnvironmentSpec.Secret
-	(*EnvironmentSpec_EnvironmentPort)(nil),                               // 79: gitpod.v1.EnvironmentSpec.EnvironmentPort
-	(*EnvironmentSpec_SSHPublicKey)(nil),                                  // 80: gitpod.v1.EnvironmentSpec.SSHPublicKey
-	(*EnvironmentSpec_AutomationsFile)(nil),                               // 81: gitpod.v1.EnvironmentSpec.AutomationsFile
-	(*EnvironmentSpec_DevContainer_Dotfiles)(nil),                         // 82: gitpod.v1.EnvironmentSpec.DevContainer.Dotfiles
-	(*EnvironmentStatus_EnvironmentPortURL)(nil),                          // 83: gitpod.v1.EnvironmentStatus.EnvironmentPortURL
-	(*EnvironmentStatus_EnvironmentSSHURL)(nil),                           // 84: gitpod.v1.EnvironmentStatus.EnvironmentSSHURL
-	(*EnvironmentStatus_EnvironmentURLs)(nil),                             // 85: gitpod.v1.EnvironmentStatus.EnvironmentURLs
-	(*EnvironmentStatus_Machine)(nil),                                     // 86: gitpod.v1.EnvironmentStatus.Machine
-	(*EnvironmentStatus_Content)(nil),                                     // 87: gitpod.v1.EnvironmentStatus.Content
-	(*EnvironmentStatus_Secret)(nil),                                      // 88: gitpod.v1.EnvironmentStatus.Secret
-	(*EnvironmentStatus_DevContainer)(nil),                                // 89: gitpod.v1.EnvironmentStatus.DevContainer
-	(*EnvironmentStatus_RunnerACK)(nil),                                   // 90: gitpod.v1.EnvironmentStatus.RunnerACK
-	(*EnvironmentStatus_SSHPublicKey)(nil),                                // 91: gitpod.v1.EnvironmentStatus.SSHPublicKey
-	(*EnvironmentStatus_AutomationsFile)(nil),                             // 92: gitpod.v1.EnvironmentStatus.AutomationsFile
-	(*EnvironmentStatus_Machine_Versions)(nil),                            // 93: gitpod.v1.EnvironmentStatus.Machine.Versions
-	(*EnvironmentInitializer_Spec)(nil),                                   // 94: gitpod.v1.EnvironmentInitializer.Spec
-	(*UpdateEnvironmentRequest_Content)(nil),                              // 95: gitpod.v1.UpdateEnvironmentRequest.Content
-	(*UpdateEnvironmentRequest_SSHPublicKey)(nil),                         // 96: gitpod.v1.UpdateEnvironmentRequest.SSHPublicKey
-	(*UpdateEnvironmentRequest_DevContainer)(nil),                         // 97: gitpod.v1.UpdateEnvironmentRequest.DevContainer
-	(*UpdateEnvironmentRequest_Timeout)(nil),                              // 98: gitpod.v1.UpdateEnvironmentRequest.Timeout
-	(*UpdateEnvironmentRequest_AutomationsFile)(nil),                      // 99: gitpod.v1.UpdateEnvironmentRequest.AutomationsFile
-	(*UpdateEnvironmentRequest_Metadata)(nil),                             // 100: gitpod.v1.UpdateEnvironmentRequest.Metadata
-	(*UpdateEnvironmentRequest_Spec)(nil),                                 // 101: gitpod.v1.UpdateEnvironmentRequest.Spec
-	(*timestamppb.Timestamp)(nil),                                         // 102: google.protobuf.Timestamp
-	(*PaginationRequest)(nil),                                             // 103: gitpod.v1.PaginationRequest
-	(*CountRequest)(nil),                                                  // 104: gitpod.v1.CountRequest
-	(*PaginationResponse)(nil),                                            // 105: gitpod.v1.PaginationResponse
-	(*CountResponse)(nil),                                                 // 106: gitpod.v1.CountResponse
-	(*Subject)(nil),                                                       // 107: gitpod.v1.Subject
-	(SortOrder)(0),                                                        // 108: gitpod.v1.SortOrder
-	(RunnerKind)(0),                                                       // 109: gitpod.v1.RunnerKind
-	(*durationpb.Duration)(nil),                                           // 110: google.protobuf.Duration
-	(*Secret_CredentialProxy)(nil),                                        // 111: gitpod.v1.Secret.CredentialProxy
-	(*Secret_Source)(nil),                                                 // 112: gitpod.v1.Secret.Source
-	(*AutomationTrigger)(nil),                                             // 113: gitpod.v1.AutomationTrigger
-	(*ListEnvironmentClassesRequest)(nil),                                 // 114: gitpod.v1.ListEnvironmentClassesRequest
-	(*ListEnvironmentClassesResponse)(nil),                                // 115: gitpod.v1.ListEnvironmentClassesResponse
+	nil,                                                                   // 68: gitpod.v1.ListEnvironmentsRequest.Filter.AnnotationsEntry
+	nil,                                                                   // 69: gitpod.v1.CreateEnvironmentRequest.AnnotationsEntry
+	nil,                                                                   // 70: gitpod.v1.CreateEnvironmentFromProjectRequest.AnnotationsEntry
+	nil,                                                                   // 71: gitpod.v1.EnvironmentMetadata.AnnotationsEntry
+	(*Veto_Exec)(nil),                                                     // 72: gitpod.v1.Veto.Exec
+	(*Veto_File)(nil),                                                     // 73: gitpod.v1.Veto.File
+	(*Veto_File_SupervisorProtection)(nil),                                // 74: gitpod.v1.Veto.File.SupervisorProtection
+	(*EnvironmentSpec_Timeout)(nil),                                       // 75: gitpod.v1.EnvironmentSpec.Timeout
+	(*EnvironmentSpec_Machine)(nil),                                       // 76: gitpod.v1.EnvironmentSpec.Machine
+	(*EnvironmentSpec_Content)(nil),                                       // 77: gitpod.v1.EnvironmentSpec.Content
+	(*EnvironmentSpec_DevContainer)(nil),                                  // 78: gitpod.v1.EnvironmentSpec.DevContainer
+	(*EnvironmentSpec_Secret)(nil),                                        // 79: gitpod.v1.EnvironmentSpec.Secret
+	(*EnvironmentSpec_EnvironmentPort)(nil),                               // 80: gitpod.v1.EnvironmentSpec.EnvironmentPort
+	(*EnvironmentSpec_SSHPublicKey)(nil),                                  // 81: gitpod.v1.EnvironmentSpec.SSHPublicKey
+	(*EnvironmentSpec_AutomationsFile)(nil),                               // 82: gitpod.v1.EnvironmentSpec.AutomationsFile
+	(*EnvironmentSpec_DevContainer_Dotfiles)(nil),                         // 83: gitpod.v1.EnvironmentSpec.DevContainer.Dotfiles
+	(*EnvironmentStatus_EnvironmentPortURL)(nil),                          // 84: gitpod.v1.EnvironmentStatus.EnvironmentPortURL
+	(*EnvironmentStatus_EnvironmentSSHURL)(nil),                           // 85: gitpod.v1.EnvironmentStatus.EnvironmentSSHURL
+	(*EnvironmentStatus_EnvironmentURLs)(nil),                             // 86: gitpod.v1.EnvironmentStatus.EnvironmentURLs
+	(*EnvironmentStatus_Machine)(nil),                                     // 87: gitpod.v1.EnvironmentStatus.Machine
+	(*EnvironmentStatus_Content)(nil),                                     // 88: gitpod.v1.EnvironmentStatus.Content
+	(*EnvironmentStatus_Secret)(nil),                                      // 89: gitpod.v1.EnvironmentStatus.Secret
+	(*EnvironmentStatus_DevContainer)(nil),                                // 90: gitpod.v1.EnvironmentStatus.DevContainer
+	(*EnvironmentStatus_RunnerACK)(nil),                                   // 91: gitpod.v1.EnvironmentStatus.RunnerACK
+	(*EnvironmentStatus_SSHPublicKey)(nil),                                // 92: gitpod.v1.EnvironmentStatus.SSHPublicKey
+	(*EnvironmentStatus_AutomationsFile)(nil),                             // 93: gitpod.v1.EnvironmentStatus.AutomationsFile
+	(*EnvironmentStatus_Machine_Versions)(nil),                            // 94: gitpod.v1.EnvironmentStatus.Machine.Versions
+	(*EnvironmentInitializer_Spec)(nil),                                   // 95: gitpod.v1.EnvironmentInitializer.Spec
+	(*UpdateEnvironmentRequest_Content)(nil),                              // 96: gitpod.v1.UpdateEnvironmentRequest.Content
+	(*UpdateEnvironmentRequest_SSHPublicKey)(nil),                         // 97: gitpod.v1.UpdateEnvironmentRequest.SSHPublicKey
+	(*UpdateEnvironmentRequest_DevContainer)(nil),                         // 98: gitpod.v1.UpdateEnvironmentRequest.DevContainer
+	(*UpdateEnvironmentRequest_Timeout)(nil),                              // 99: gitpod.v1.UpdateEnvironmentRequest.Timeout
+	(*UpdateEnvironmentRequest_AutomationsFile)(nil),                      // 100: gitpod.v1.UpdateEnvironmentRequest.AutomationsFile
+	(*UpdateEnvironmentRequest_Metadata)(nil),                             // 101: gitpod.v1.UpdateEnvironmentRequest.Metadata
+	(*UpdateEnvironmentRequest_Spec)(nil),                                 // 102: gitpod.v1.UpdateEnvironmentRequest.Spec
+	(*timestamppb.Timestamp)(nil),                                         // 103: google.protobuf.Timestamp
+	(*PaginationRequest)(nil),                                             // 104: gitpod.v1.PaginationRequest
+	(*CountRequest)(nil),                                                  // 105: gitpod.v1.CountRequest
+	(*PaginationResponse)(nil),                                            // 106: gitpod.v1.PaginationResponse
+	(*CountResponse)(nil),                                                 // 107: gitpod.v1.CountResponse
+	(*Subject)(nil),                                                       // 108: gitpod.v1.Subject
+	(SortOrder)(0),                                                        // 109: gitpod.v1.SortOrder
+	(RunnerKind)(0),                                                       // 110: gitpod.v1.RunnerKind
+	(*durationpb.Duration)(nil),                                           // 111: google.protobuf.Duration
+	(*Secret_CredentialProxy)(nil),                                        // 112: gitpod.v1.Secret.CredentialProxy
+	(*Secret_Source)(nil),                                                 // 113: gitpod.v1.Secret.Source
+	(*AutomationTrigger)(nil),                                             // 114: gitpod.v1.AutomationTrigger
+	(*ListEnvironmentClassesRequest)(nil),                                 // 115: gitpod.v1.ListEnvironmentClassesRequest
+	(*ListEnvironmentClassesResponse)(nil),                                // 116: gitpod.v1.ListEnvironmentClassesResponse
 }
 var file_gitpod_v1_environment_proto_depIdxs = []int32{
 	20,  // 0: gitpod.v1.MarkEnvironmentActiveRequest.activity_signal:type_name -> gitpod.v1.EnvironmentActivitySignal
-	102, // 1: gitpod.v1.EnvironmentActivitySignal.timestamp:type_name -> google.protobuf.Timestamp
+	103, // 1: gitpod.v1.EnvironmentActivitySignal.timestamp:type_name -> google.protobuf.Timestamp
 	36,  // 2: gitpod.v1.GetEnvironmentResponse.environment:type_name -> gitpod.v1.Environment
-	103, // 3: gitpod.v1.ListEnvironmentsRequest.pagination:type_name -> gitpod.v1.PaginationRequest
+	104, // 3: gitpod.v1.ListEnvironmentsRequest.pagination:type_name -> gitpod.v1.PaginationRequest
 	67,  // 4: gitpod.v1.ListEnvironmentsRequest.filter:type_name -> gitpod.v1.ListEnvironmentsRequest.Filter
-	104, // 5: gitpod.v1.ListEnvironmentsRequest.count:type_name -> gitpod.v1.CountRequest
+	105, // 5: gitpod.v1.ListEnvironmentsRequest.count:type_name -> gitpod.v1.CountRequest
 	66,  // 6: gitpod.v1.ListEnvironmentsRequest.sort:type_name -> gitpod.v1.ListEnvironmentsRequest.Sort
-	105, // 7: gitpod.v1.ListEnvironmentsResponse.pagination:type_name -> gitpod.v1.PaginationResponse
+	106, // 7: gitpod.v1.ListEnvironmentsResponse.pagination:type_name -> gitpod.v1.PaginationResponse
 	36,  // 8: gitpod.v1.ListEnvironmentsResponse.environments:type_name -> gitpod.v1.Environment
-	106, // 9: gitpod.v1.ListEnvironmentsResponse.count:type_name -> gitpod.v1.CountResponse
+	107, // 9: gitpod.v1.ListEnvironmentsResponse.count:type_name -> gitpod.v1.CountResponse
 	43,  // 10: gitpod.v1.CreateEnvironmentRequest.spec:type_name -> gitpod.v1.EnvironmentSpec
-	68,  // 11: gitpod.v1.CreateEnvironmentRequest.annotations:type_name -> gitpod.v1.CreateEnvironmentRequest.AnnotationsEntry
+	69,  // 11: gitpod.v1.CreateEnvironmentRequest.annotations:type_name -> gitpod.v1.CreateEnvironmentRequest.AnnotationsEntry
 	36,  // 12: gitpod.v1.CreateEnvironmentResponse.environment:type_name -> gitpod.v1.Environment
 	43,  // 13: gitpod.v1.CreateEnvironmentFromProjectRequest.spec:type_name -> gitpod.v1.EnvironmentSpec
-	69,  // 14: gitpod.v1.CreateEnvironmentFromProjectRequest.annotations:type_name -> gitpod.v1.CreateEnvironmentFromProjectRequest.AnnotationsEntry
+	70,  // 14: gitpod.v1.CreateEnvironmentFromProjectRequest.annotations:type_name -> gitpod.v1.CreateEnvironmentFromProjectRequest.AnnotationsEntry
 	36,  // 15: gitpod.v1.CreateEnvironmentFromProjectResponse.environment:type_name -> gitpod.v1.Environment
 	37,  // 16: gitpod.v1.Environment.metadata:type_name -> gitpod.v1.EnvironmentMetadata
 	43,  // 17: gitpod.v1.Environment.spec:type_name -> gitpod.v1.EnvironmentSpec
 	44,  // 18: gitpod.v1.Environment.status:type_name -> gitpod.v1.EnvironmentStatus
-	70,  // 19: gitpod.v1.EnvironmentMetadata.annotations:type_name -> gitpod.v1.EnvironmentMetadata.AnnotationsEntry
-	107, // 20: gitpod.v1.EnvironmentMetadata.creator:type_name -> gitpod.v1.Subject
-	102, // 21: gitpod.v1.EnvironmentMetadata.created_at:type_name -> google.protobuf.Timestamp
-	102, // 22: gitpod.v1.EnvironmentMetadata.last_started_at:type_name -> google.protobuf.Timestamp
-	102, // 23: gitpod.v1.EnvironmentMetadata.archived_at:type_name -> google.protobuf.Timestamp
+	71,  // 19: gitpod.v1.EnvironmentMetadata.annotations:type_name -> gitpod.v1.EnvironmentMetadata.AnnotationsEntry
+	108, // 20: gitpod.v1.EnvironmentMetadata.creator:type_name -> gitpod.v1.Subject
+	103, // 21: gitpod.v1.EnvironmentMetadata.created_at:type_name -> google.protobuf.Timestamp
+	103, // 22: gitpod.v1.EnvironmentMetadata.last_started_at:type_name -> google.protobuf.Timestamp
+	103, // 23: gitpod.v1.EnvironmentMetadata.archived_at:type_name -> google.protobuf.Timestamp
 	5,   // 24: gitpod.v1.EnvironmentMetadata.role:type_name -> gitpod.v1.EnvironmentRole
-	102, // 25: gitpod.v1.EnvironmentMetadata.lockdown_at:type_name -> google.protobuf.Timestamp
+	103, // 25: gitpod.v1.EnvironmentMetadata.lockdown_at:type_name -> google.protobuf.Timestamp
 	1,   // 26: gitpod.v1.VetoFilePathEntry.surface:type_name -> gitpod.v1.VetoFileSurface
 	0,   // 27: gitpod.v1.VetoFilePathEntry.effect:type_name -> gitpod.v1.KernelControlsAction
 	38,  // 28: gitpod.v1.VetoFilePathPolicy.entries:type_name -> gitpod.v1.VetoFilePathEntry
 	1,   // 29: gitpod.v1.VetoFilePathPolicy.default_surface:type_name -> gitpod.v1.VetoFileSurface
 	0,   // 30: gitpod.v1.VetoFilePathPolicy.default_effect:type_name -> gitpod.v1.KernelControlsAction
 	0,   // 31: gitpod.v1.VetoFileBlockDevicesPolicy.action:type_name -> gitpod.v1.KernelControlsAction
-	71,  // 32: gitpod.v1.Veto.exec:type_name -> gitpod.v1.Veto.Exec
-	72,  // 33: gitpod.v1.Veto.file:type_name -> gitpod.v1.Veto.File
+	72,  // 32: gitpod.v1.Veto.exec:type_name -> gitpod.v1.Veto.Exec
+	73,  // 33: gitpod.v1.Veto.file:type_name -> gitpod.v1.Veto.File
 	41,  // 34: gitpod.v1.KernelControlsConfig.veto:type_name -> gitpod.v1.Veto
 	2,   // 35: gitpod.v1.KernelControlsConfig.bpf_debug_level:type_name -> gitpod.v1.BPFDebugLevel
 	4,   // 36: gitpod.v1.EnvironmentSpec.desired_phase:type_name -> gitpod.v1.EnvironmentPhase
-	75,  // 37: gitpod.v1.EnvironmentSpec.machine:type_name -> gitpod.v1.EnvironmentSpec.Machine
-	76,  // 38: gitpod.v1.EnvironmentSpec.content:type_name -> gitpod.v1.EnvironmentSpec.Content
-	78,  // 39: gitpod.v1.EnvironmentSpec.secrets:type_name -> gitpod.v1.EnvironmentSpec.Secret
-	79,  // 40: gitpod.v1.EnvironmentSpec.ports:type_name -> gitpod.v1.EnvironmentSpec.EnvironmentPort
-	74,  // 41: gitpod.v1.EnvironmentSpec.timeout:type_name -> gitpod.v1.EnvironmentSpec.Timeout
+	76,  // 37: gitpod.v1.EnvironmentSpec.machine:type_name -> gitpod.v1.EnvironmentSpec.Machine
+	77,  // 38: gitpod.v1.EnvironmentSpec.content:type_name -> gitpod.v1.EnvironmentSpec.Content
+	79,  // 39: gitpod.v1.EnvironmentSpec.secrets:type_name -> gitpod.v1.EnvironmentSpec.Secret
+	80,  // 40: gitpod.v1.EnvironmentSpec.ports:type_name -> gitpod.v1.EnvironmentSpec.EnvironmentPort
+	75,  // 41: gitpod.v1.EnvironmentSpec.timeout:type_name -> gitpod.v1.EnvironmentSpec.Timeout
 	3,   // 42: gitpod.v1.EnvironmentSpec.admission:type_name -> gitpod.v1.AdmissionLevel
-	77,  // 43: gitpod.v1.EnvironmentSpec.devcontainer:type_name -> gitpod.v1.EnvironmentSpec.DevContainer
-	80,  // 44: gitpod.v1.EnvironmentSpec.ssh_public_keys:type_name -> gitpod.v1.EnvironmentSpec.SSHPublicKey
-	81,  // 45: gitpod.v1.EnvironmentSpec.automations_file:type_name -> gitpod.v1.EnvironmentSpec.AutomationsFile
+	78,  // 43: gitpod.v1.EnvironmentSpec.devcontainer:type_name -> gitpod.v1.EnvironmentSpec.DevContainer
+	81,  // 44: gitpod.v1.EnvironmentSpec.ssh_public_keys:type_name -> gitpod.v1.EnvironmentSpec.SSHPublicKey
+	82,  // 45: gitpod.v1.EnvironmentSpec.automations_file:type_name -> gitpod.v1.EnvironmentSpec.AutomationsFile
 	42,  // 46: gitpod.v1.EnvironmentSpec.kernel_controls_config:type_name -> gitpod.v1.KernelControlsConfig
-	90,  // 47: gitpod.v1.EnvironmentStatus.runner_ack:type_name -> gitpod.v1.EnvironmentStatus.RunnerACK
+	91,  // 47: gitpod.v1.EnvironmentStatus.runner_ack:type_name -> gitpod.v1.EnvironmentStatus.RunnerACK
 	4,   // 48: gitpod.v1.EnvironmentStatus.phase:type_name -> gitpod.v1.EnvironmentPhase
-	85,  // 49: gitpod.v1.EnvironmentStatus.environment_urls:type_name -> gitpod.v1.EnvironmentStatus.EnvironmentURLs
-	86,  // 50: gitpod.v1.EnvironmentStatus.machine:type_name -> gitpod.v1.EnvironmentStatus.Machine
-	88,  // 51: gitpod.v1.EnvironmentStatus.secrets:type_name -> gitpod.v1.EnvironmentStatus.Secret
-	87,  // 52: gitpod.v1.EnvironmentStatus.content:type_name -> gitpod.v1.EnvironmentStatus.Content
-	89,  // 53: gitpod.v1.EnvironmentStatus.devcontainer:type_name -> gitpod.v1.EnvironmentStatus.DevContainer
-	91,  // 54: gitpod.v1.EnvironmentStatus.ssh_public_keys:type_name -> gitpod.v1.EnvironmentStatus.SSHPublicKey
-	92,  // 55: gitpod.v1.EnvironmentStatus.automations_file:type_name -> gitpod.v1.EnvironmentStatus.AutomationsFile
+	86,  // 49: gitpod.v1.EnvironmentStatus.environment_urls:type_name -> gitpod.v1.EnvironmentStatus.EnvironmentURLs
+	87,  // 50: gitpod.v1.EnvironmentStatus.machine:type_name -> gitpod.v1.EnvironmentStatus.Machine
+	89,  // 51: gitpod.v1.EnvironmentStatus.secrets:type_name -> gitpod.v1.EnvironmentStatus.Secret
+	88,  // 52: gitpod.v1.EnvironmentStatus.content:type_name -> gitpod.v1.EnvironmentStatus.Content
+	90,  // 53: gitpod.v1.EnvironmentStatus.devcontainer:type_name -> gitpod.v1.EnvironmentStatus.DevContainer
+	92,  // 54: gitpod.v1.EnvironmentStatus.ssh_public_keys:type_name -> gitpod.v1.EnvironmentStatus.SSHPublicKey
+	93,  // 55: gitpod.v1.EnvironmentStatus.automations_file:type_name -> gitpod.v1.EnvironmentStatus.AutomationsFile
 	20,  // 56: gitpod.v1.EnvironmentStatus.activity_signal:type_name -> gitpod.v1.EnvironmentActivitySignal
 	46,  // 57: gitpod.v1.EnvironmentGitStatus.changed_files:type_name -> gitpod.v1.FileChange
 	17,  // 58: gitpod.v1.FileChange.change_type:type_name -> gitpod.v1.FileChange.ChangeType
-	94,  // 59: gitpod.v1.EnvironmentInitializer.specs:type_name -> gitpod.v1.EnvironmentInitializer.Spec
+	95,  // 59: gitpod.v1.EnvironmentInitializer.specs:type_name -> gitpod.v1.EnvironmentInitializer.Spec
 	18,  // 60: gitpod.v1.GitInitializer.target_mode:type_name -> gitpod.v1.GitInitializer.CloneTargetMode
-	100, // 61: gitpod.v1.UpdateEnvironmentRequest.metadata:type_name -> gitpod.v1.UpdateEnvironmentRequest.Metadata
-	101, // 62: gitpod.v1.UpdateEnvironmentRequest.spec:type_name -> gitpod.v1.UpdateEnvironmentRequest.Spec
+	101, // 61: gitpod.v1.UpdateEnvironmentRequest.metadata:type_name -> gitpod.v1.UpdateEnvironmentRequest.Metadata
+	102, // 62: gitpod.v1.UpdateEnvironmentRequest.spec:type_name -> gitpod.v1.UpdateEnvironmentRequest.Spec
 	7,   // 63: gitpod.v1.ListEnvironmentsRequest.Sort.field:type_name -> gitpod.v1.ListEnvironmentsRequest.SortField
-	108, // 64: gitpod.v1.ListEnvironmentsRequest.Sort.order:type_name -> gitpod.v1.SortOrder
+	109, // 64: gitpod.v1.ListEnvironmentsRequest.Sort.order:type_name -> gitpod.v1.SortOrder
 	4,   // 65: gitpod.v1.ListEnvironmentsRequest.Filter.status_phases:type_name -> gitpod.v1.EnvironmentPhase
-	109, // 66: gitpod.v1.ListEnvironmentsRequest.Filter.runner_kinds:type_name -> gitpod.v1.RunnerKind
+	110, // 66: gitpod.v1.ListEnvironmentsRequest.Filter.runner_kinds:type_name -> gitpod.v1.RunnerKind
 	6,   // 67: gitpod.v1.ListEnvironmentsRequest.Filter.archival_status:type_name -> gitpod.v1.ListEnvironmentsRequest.ArchivalStatus
-	102, // 68: gitpod.v1.ListEnvironmentsRequest.Filter.created_before:type_name -> google.protobuf.Timestamp
+	103, // 68: gitpod.v1.ListEnvironmentsRequest.Filter.created_before:type_name -> google.protobuf.Timestamp
 	5,   // 69: gitpod.v1.ListEnvironmentsRequest.Filter.roles:type_name -> gitpod.v1.EnvironmentRole
-	102, // 70: gitpod.v1.ListEnvironmentsRequest.Filter.lockdown_before:type_name -> google.protobuf.Timestamp
-	0,   // 71: gitpod.v1.Veto.Exec.action:type_name -> gitpod.v1.KernelControlsAction
-	39,  // 72: gitpod.v1.Veto.File.paths:type_name -> gitpod.v1.VetoFilePathPolicy
-	40,  // 73: gitpod.v1.Veto.File.block_devices:type_name -> gitpod.v1.VetoFileBlockDevicesPolicy
-	73,  // 74: gitpod.v1.Veto.File.supervisor_protection:type_name -> gitpod.v1.Veto.File.SupervisorProtection
-	0,   // 75: gitpod.v1.Veto.File.SupervisorProtection.effect:type_name -> gitpod.v1.KernelControlsAction
-	110, // 76: gitpod.v1.EnvironmentSpec.Timeout.disconnected:type_name -> google.protobuf.Duration
-	47,  // 77: gitpod.v1.EnvironmentSpec.Content.initializer:type_name -> gitpod.v1.EnvironmentInitializer
-	82,  // 78: gitpod.v1.EnvironmentSpec.DevContainer.dotfiles:type_name -> gitpod.v1.EnvironmentSpec.DevContainer.Dotfiles
-	8,   // 79: gitpod.v1.EnvironmentSpec.DevContainer.lifecycle_stage:type_name -> gitpod.v1.EnvironmentSpec.DevContainer.LifecycleStage
-	9,   // 80: gitpod.v1.EnvironmentSpec.Secret.scope:type_name -> gitpod.v1.EnvironmentSpec.Secret.Scope
-	111, // 81: gitpod.v1.EnvironmentSpec.Secret.credential_proxy:type_name -> gitpod.v1.Secret.CredentialProxy
-	112, // 82: gitpod.v1.EnvironmentSpec.Secret.source_details:type_name -> gitpod.v1.Secret.Source
-	3,   // 83: gitpod.v1.EnvironmentSpec.EnvironmentPort.admission:type_name -> gitpod.v1.AdmissionLevel
-	10,  // 84: gitpod.v1.EnvironmentSpec.EnvironmentPort.protocol:type_name -> gitpod.v1.EnvironmentSpec.EnvironmentPort.Protocol
-	113, // 85: gitpod.v1.EnvironmentSpec.AutomationsFile.trigger_filter:type_name -> gitpod.v1.AutomationTrigger
-	84,  // 86: gitpod.v1.EnvironmentStatus.EnvironmentURLs.ssh:type_name -> gitpod.v1.EnvironmentStatus.EnvironmentSSHURL
-	83,  // 87: gitpod.v1.EnvironmentStatus.EnvironmentURLs.ports:type_name -> gitpod.v1.EnvironmentStatus.EnvironmentPortURL
-	12,  // 88: gitpod.v1.EnvironmentStatus.Machine.phase:type_name -> gitpod.v1.EnvironmentStatus.Machine.Phase
-	93,  // 89: gitpod.v1.EnvironmentStatus.Machine.versions:type_name -> gitpod.v1.EnvironmentStatus.Machine.Versions
-	11,  // 90: gitpod.v1.EnvironmentStatus.Content.phase:type_name -> gitpod.v1.EnvironmentStatus.ContentPhase
-	45,  // 91: gitpod.v1.EnvironmentStatus.Content.git:type_name -> gitpod.v1.EnvironmentGitStatus
-	11,  // 92: gitpod.v1.EnvironmentStatus.Secret.phase:type_name -> gitpod.v1.EnvironmentStatus.ContentPhase
-	13,  // 93: gitpod.v1.EnvironmentStatus.DevContainer.phase:type_name -> gitpod.v1.EnvironmentStatus.DevContainer.Phase
-	14,  // 94: gitpod.v1.EnvironmentStatus.DevContainer.devcontainer_file_presence:type_name -> gitpod.v1.EnvironmentStatus.DevContainer.Presence
-	15,  // 95: gitpod.v1.EnvironmentStatus.RunnerACK.status_code:type_name -> gitpod.v1.EnvironmentStatus.RunnerACK.StatusCode
-	11,  // 96: gitpod.v1.EnvironmentStatus.SSHPublicKey.phase:type_name -> gitpod.v1.EnvironmentStatus.ContentPhase
-	11,  // 97: gitpod.v1.EnvironmentStatus.AutomationsFile.phase:type_name -> gitpod.v1.EnvironmentStatus.ContentPhase
-	16,  // 98: gitpod.v1.EnvironmentStatus.AutomationsFile.automations_file_presence:type_name -> gitpod.v1.EnvironmentStatus.AutomationsFile.Presence
-	49,  // 99: gitpod.v1.EnvironmentInitializer.Spec.git:type_name -> gitpod.v1.GitInitializer
-	48,  // 100: gitpod.v1.EnvironmentInitializer.Spec.context_url:type_name -> gitpod.v1.ContextURLInitializer
-	47,  // 101: gitpod.v1.UpdateEnvironmentRequest.Content.initializer:type_name -> gitpod.v1.EnvironmentInitializer
-	110, // 102: gitpod.v1.UpdateEnvironmentRequest.Timeout.disconnected:type_name -> google.protobuf.Duration
-	102, // 103: gitpod.v1.UpdateEnvironmentRequest.Metadata.lockdown_at:type_name -> google.protobuf.Timestamp
-	95,  // 104: gitpod.v1.UpdateEnvironmentRequest.Spec.content:type_name -> gitpod.v1.UpdateEnvironmentRequest.Content
-	96,  // 105: gitpod.v1.UpdateEnvironmentRequest.Spec.ssh_public_keys:type_name -> gitpod.v1.UpdateEnvironmentRequest.SSHPublicKey
-	97,  // 106: gitpod.v1.UpdateEnvironmentRequest.Spec.devcontainer:type_name -> gitpod.v1.UpdateEnvironmentRequest.DevContainer
-	79,  // 107: gitpod.v1.UpdateEnvironmentRequest.Spec.ports:type_name -> gitpod.v1.EnvironmentSpec.EnvironmentPort
-	98,  // 108: gitpod.v1.UpdateEnvironmentRequest.Spec.timeout:type_name -> gitpod.v1.UpdateEnvironmentRequest.Timeout
-	99,  // 109: gitpod.v1.UpdateEnvironmentRequest.Spec.automations_file:type_name -> gitpod.v1.UpdateEnvironmentRequest.AutomationsFile
-	42,  // 110: gitpod.v1.UpdateEnvironmentRequest.Spec.kernel_controls_config:type_name -> gitpod.v1.KernelControlsConfig
-	22,  // 111: gitpod.v1.EnvironmentService.GetEnvironment:input_type -> gitpod.v1.GetEnvironmentRequest
-	24,  // 112: gitpod.v1.EnvironmentService.ListEnvironments:input_type -> gitpod.v1.ListEnvironmentsRequest
-	114, // 113: gitpod.v1.EnvironmentService.ListEnvironmentClasses:input_type -> gitpod.v1.ListEnvironmentClassesRequest
-	26,  // 114: gitpod.v1.EnvironmentService.CreateEnvironment:input_type -> gitpod.v1.CreateEnvironmentRequest
-	28,  // 115: gitpod.v1.EnvironmentService.CreateEnvironmentFromProject:input_type -> gitpod.v1.CreateEnvironmentFromProjectRequest
-	50,  // 116: gitpod.v1.EnvironmentService.StartEnvironment:input_type -> gitpod.v1.StartEnvironmentRequest
-	52,  // 117: gitpod.v1.EnvironmentService.StopEnvironment:input_type -> gitpod.v1.StopEnvironmentRequest
-	54,  // 118: gitpod.v1.EnvironmentService.UpdateEnvironment:input_type -> gitpod.v1.UpdateEnvironmentRequest
-	56,  // 119: gitpod.v1.EnvironmentService.DeleteEnvironment:input_type -> gitpod.v1.DeleteEnvironmentRequest
-	58,  // 120: gitpod.v1.EnvironmentService.CreateEnvironmentLogsToken:input_type -> gitpod.v1.CreateEnvironmentLogsTokenRequest
-	60,  // 121: gitpod.v1.EnvironmentService.CreateEnvironmentAccessToken:input_type -> gitpod.v1.CreateEnvironmentAccessTokenRequest
-	62,  // 122: gitpod.v1.EnvironmentService.CreatePortAccessToken:input_type -> gitpod.v1.CreatePortAccessTokenRequest
-	64,  // 123: gitpod.v1.EnvironmentService.AllowPortAccess:input_type -> gitpod.v1.AllowPortAccessRequest
-	19,  // 124: gitpod.v1.EnvironmentService.MarkEnvironmentActive:input_type -> gitpod.v1.MarkEnvironmentActiveRequest
-	32,  // 125: gitpod.v1.EnvironmentService.UnarchiveEnvironment:input_type -> gitpod.v1.UnarchiveEnvironmentRequest
-	34,  // 126: gitpod.v1.EnvironmentService.ArchiveEnvironment:input_type -> gitpod.v1.ArchiveEnvironmentRequest
-	23,  // 127: gitpod.v1.EnvironmentService.GetEnvironment:output_type -> gitpod.v1.GetEnvironmentResponse
-	25,  // 128: gitpod.v1.EnvironmentService.ListEnvironments:output_type -> gitpod.v1.ListEnvironmentsResponse
-	115, // 129: gitpod.v1.EnvironmentService.ListEnvironmentClasses:output_type -> gitpod.v1.ListEnvironmentClassesResponse
-	27,  // 130: gitpod.v1.EnvironmentService.CreateEnvironment:output_type -> gitpod.v1.CreateEnvironmentResponse
-	29,  // 131: gitpod.v1.EnvironmentService.CreateEnvironmentFromProject:output_type -> gitpod.v1.CreateEnvironmentFromProjectResponse
-	51,  // 132: gitpod.v1.EnvironmentService.StartEnvironment:output_type -> gitpod.v1.StartEnvironmentResponse
-	53,  // 133: gitpod.v1.EnvironmentService.StopEnvironment:output_type -> gitpod.v1.StopEnvironmentResponse
-	55,  // 134: gitpod.v1.EnvironmentService.UpdateEnvironment:output_type -> gitpod.v1.UpdateEnvironmentResponse
-	57,  // 135: gitpod.v1.EnvironmentService.DeleteEnvironment:output_type -> gitpod.v1.DeleteEnvironmentResponse
-	59,  // 136: gitpod.v1.EnvironmentService.CreateEnvironmentLogsToken:output_type -> gitpod.v1.CreateEnvironmentLogsTokenResponse
-	61,  // 137: gitpod.v1.EnvironmentService.CreateEnvironmentAccessToken:output_type -> gitpod.v1.CreateEnvironmentAccessTokenResponse
-	63,  // 138: gitpod.v1.EnvironmentService.CreatePortAccessToken:output_type -> gitpod.v1.CreatePortAccessTokenResponse
-	65,  // 139: gitpod.v1.EnvironmentService.AllowPortAccess:output_type -> gitpod.v1.AllowPortAccessResponse
-	21,  // 140: gitpod.v1.EnvironmentService.MarkEnvironmentActive:output_type -> gitpod.v1.MarkEnvironmentActiveResponse
-	33,  // 141: gitpod.v1.EnvironmentService.UnarchiveEnvironment:output_type -> gitpod.v1.UnarchiveEnvironmentResponse
-	35,  // 142: gitpod.v1.EnvironmentService.ArchiveEnvironment:output_type -> gitpod.v1.ArchiveEnvironmentResponse
-	127, // [127:143] is the sub-list for method output_type
-	111, // [111:127] is the sub-list for method input_type
-	111, // [111:111] is the sub-list for extension type_name
-	111, // [111:111] is the sub-list for extension extendee
-	0,   // [0:111] is the sub-list for field type_name
+	103, // 70: gitpod.v1.ListEnvironmentsRequest.Filter.lockdown_before:type_name -> google.protobuf.Timestamp
+	68,  // 71: gitpod.v1.ListEnvironmentsRequest.Filter.annotations:type_name -> gitpod.v1.ListEnvironmentsRequest.Filter.AnnotationsEntry
+	0,   // 72: gitpod.v1.Veto.Exec.action:type_name -> gitpod.v1.KernelControlsAction
+	39,  // 73: gitpod.v1.Veto.File.paths:type_name -> gitpod.v1.VetoFilePathPolicy
+	40,  // 74: gitpod.v1.Veto.File.block_devices:type_name -> gitpod.v1.VetoFileBlockDevicesPolicy
+	74,  // 75: gitpod.v1.Veto.File.supervisor_protection:type_name -> gitpod.v1.Veto.File.SupervisorProtection
+	0,   // 76: gitpod.v1.Veto.File.SupervisorProtection.effect:type_name -> gitpod.v1.KernelControlsAction
+	111, // 77: gitpod.v1.EnvironmentSpec.Timeout.disconnected:type_name -> google.protobuf.Duration
+	47,  // 78: gitpod.v1.EnvironmentSpec.Content.initializer:type_name -> gitpod.v1.EnvironmentInitializer
+	83,  // 79: gitpod.v1.EnvironmentSpec.DevContainer.dotfiles:type_name -> gitpod.v1.EnvironmentSpec.DevContainer.Dotfiles
+	8,   // 80: gitpod.v1.EnvironmentSpec.DevContainer.lifecycle_stage:type_name -> gitpod.v1.EnvironmentSpec.DevContainer.LifecycleStage
+	9,   // 81: gitpod.v1.EnvironmentSpec.Secret.scope:type_name -> gitpod.v1.EnvironmentSpec.Secret.Scope
+	112, // 82: gitpod.v1.EnvironmentSpec.Secret.credential_proxy:type_name -> gitpod.v1.Secret.CredentialProxy
+	113, // 83: gitpod.v1.EnvironmentSpec.Secret.source_details:type_name -> gitpod.v1.Secret.Source
+	3,   // 84: gitpod.v1.EnvironmentSpec.EnvironmentPort.admission:type_name -> gitpod.v1.AdmissionLevel
+	10,  // 85: gitpod.v1.EnvironmentSpec.EnvironmentPort.protocol:type_name -> gitpod.v1.EnvironmentSpec.EnvironmentPort.Protocol
+	114, // 86: gitpod.v1.EnvironmentSpec.AutomationsFile.trigger_filter:type_name -> gitpod.v1.AutomationTrigger
+	85,  // 87: gitpod.v1.EnvironmentStatus.EnvironmentURLs.ssh:type_name -> gitpod.v1.EnvironmentStatus.EnvironmentSSHURL
+	84,  // 88: gitpod.v1.EnvironmentStatus.EnvironmentURLs.ports:type_name -> gitpod.v1.EnvironmentStatus.EnvironmentPortURL
+	12,  // 89: gitpod.v1.EnvironmentStatus.Machine.phase:type_name -> gitpod.v1.EnvironmentStatus.Machine.Phase
+	94,  // 90: gitpod.v1.EnvironmentStatus.Machine.versions:type_name -> gitpod.v1.EnvironmentStatus.Machine.Versions
+	11,  // 91: gitpod.v1.EnvironmentStatus.Content.phase:type_name -> gitpod.v1.EnvironmentStatus.ContentPhase
+	45,  // 92: gitpod.v1.EnvironmentStatus.Content.git:type_name -> gitpod.v1.EnvironmentGitStatus
+	11,  // 93: gitpod.v1.EnvironmentStatus.Secret.phase:type_name -> gitpod.v1.EnvironmentStatus.ContentPhase
+	13,  // 94: gitpod.v1.EnvironmentStatus.DevContainer.phase:type_name -> gitpod.v1.EnvironmentStatus.DevContainer.Phase
+	14,  // 95: gitpod.v1.EnvironmentStatus.DevContainer.devcontainer_file_presence:type_name -> gitpod.v1.EnvironmentStatus.DevContainer.Presence
+	15,  // 96: gitpod.v1.EnvironmentStatus.RunnerACK.status_code:type_name -> gitpod.v1.EnvironmentStatus.RunnerACK.StatusCode
+	11,  // 97: gitpod.v1.EnvironmentStatus.SSHPublicKey.phase:type_name -> gitpod.v1.EnvironmentStatus.ContentPhase
+	11,  // 98: gitpod.v1.EnvironmentStatus.AutomationsFile.phase:type_name -> gitpod.v1.EnvironmentStatus.ContentPhase
+	16,  // 99: gitpod.v1.EnvironmentStatus.AutomationsFile.automations_file_presence:type_name -> gitpod.v1.EnvironmentStatus.AutomationsFile.Presence
+	49,  // 100: gitpod.v1.EnvironmentInitializer.Spec.git:type_name -> gitpod.v1.GitInitializer
+	48,  // 101: gitpod.v1.EnvironmentInitializer.Spec.context_url:type_name -> gitpod.v1.ContextURLInitializer
+	47,  // 102: gitpod.v1.UpdateEnvironmentRequest.Content.initializer:type_name -> gitpod.v1.EnvironmentInitializer
+	111, // 103: gitpod.v1.UpdateEnvironmentRequest.Timeout.disconnected:type_name -> google.protobuf.Duration
+	103, // 104: gitpod.v1.UpdateEnvironmentRequest.Metadata.lockdown_at:type_name -> google.protobuf.Timestamp
+	96,  // 105: gitpod.v1.UpdateEnvironmentRequest.Spec.content:type_name -> gitpod.v1.UpdateEnvironmentRequest.Content
+	97,  // 106: gitpod.v1.UpdateEnvironmentRequest.Spec.ssh_public_keys:type_name -> gitpod.v1.UpdateEnvironmentRequest.SSHPublicKey
+	98,  // 107: gitpod.v1.UpdateEnvironmentRequest.Spec.devcontainer:type_name -> gitpod.v1.UpdateEnvironmentRequest.DevContainer
+	80,  // 108: gitpod.v1.UpdateEnvironmentRequest.Spec.ports:type_name -> gitpod.v1.EnvironmentSpec.EnvironmentPort
+	99,  // 109: gitpod.v1.UpdateEnvironmentRequest.Spec.timeout:type_name -> gitpod.v1.UpdateEnvironmentRequest.Timeout
+	100, // 110: gitpod.v1.UpdateEnvironmentRequest.Spec.automations_file:type_name -> gitpod.v1.UpdateEnvironmentRequest.AutomationsFile
+	42,  // 111: gitpod.v1.UpdateEnvironmentRequest.Spec.kernel_controls_config:type_name -> gitpod.v1.KernelControlsConfig
+	22,  // 112: gitpod.v1.EnvironmentService.GetEnvironment:input_type -> gitpod.v1.GetEnvironmentRequest
+	24,  // 113: gitpod.v1.EnvironmentService.ListEnvironments:input_type -> gitpod.v1.ListEnvironmentsRequest
+	115, // 114: gitpod.v1.EnvironmentService.ListEnvironmentClasses:input_type -> gitpod.v1.ListEnvironmentClassesRequest
+	26,  // 115: gitpod.v1.EnvironmentService.CreateEnvironment:input_type -> gitpod.v1.CreateEnvironmentRequest
+	28,  // 116: gitpod.v1.EnvironmentService.CreateEnvironmentFromProject:input_type -> gitpod.v1.CreateEnvironmentFromProjectRequest
+	50,  // 117: gitpod.v1.EnvironmentService.StartEnvironment:input_type -> gitpod.v1.StartEnvironmentRequest
+	52,  // 118: gitpod.v1.EnvironmentService.StopEnvironment:input_type -> gitpod.v1.StopEnvironmentRequest
+	54,  // 119: gitpod.v1.EnvironmentService.UpdateEnvironment:input_type -> gitpod.v1.UpdateEnvironmentRequest
+	56,  // 120: gitpod.v1.EnvironmentService.DeleteEnvironment:input_type -> gitpod.v1.DeleteEnvironmentRequest
+	58,  // 121: gitpod.v1.EnvironmentService.CreateEnvironmentLogsToken:input_type -> gitpod.v1.CreateEnvironmentLogsTokenRequest
+	60,  // 122: gitpod.v1.EnvironmentService.CreateEnvironmentAccessToken:input_type -> gitpod.v1.CreateEnvironmentAccessTokenRequest
+	62,  // 123: gitpod.v1.EnvironmentService.CreatePortAccessToken:input_type -> gitpod.v1.CreatePortAccessTokenRequest
+	64,  // 124: gitpod.v1.EnvironmentService.AllowPortAccess:input_type -> gitpod.v1.AllowPortAccessRequest
+	19,  // 125: gitpod.v1.EnvironmentService.MarkEnvironmentActive:input_type -> gitpod.v1.MarkEnvironmentActiveRequest
+	32,  // 126: gitpod.v1.EnvironmentService.UnarchiveEnvironment:input_type -> gitpod.v1.UnarchiveEnvironmentRequest
+	34,  // 127: gitpod.v1.EnvironmentService.ArchiveEnvironment:input_type -> gitpod.v1.ArchiveEnvironmentRequest
+	23,  // 128: gitpod.v1.EnvironmentService.GetEnvironment:output_type -> gitpod.v1.GetEnvironmentResponse
+	25,  // 129: gitpod.v1.EnvironmentService.ListEnvironments:output_type -> gitpod.v1.ListEnvironmentsResponse
+	116, // 130: gitpod.v1.EnvironmentService.ListEnvironmentClasses:output_type -> gitpod.v1.ListEnvironmentClassesResponse
+	27,  // 131: gitpod.v1.EnvironmentService.CreateEnvironment:output_type -> gitpod.v1.CreateEnvironmentResponse
+	29,  // 132: gitpod.v1.EnvironmentService.CreateEnvironmentFromProject:output_type -> gitpod.v1.CreateEnvironmentFromProjectResponse
+	51,  // 133: gitpod.v1.EnvironmentService.StartEnvironment:output_type -> gitpod.v1.StartEnvironmentResponse
+	53,  // 134: gitpod.v1.EnvironmentService.StopEnvironment:output_type -> gitpod.v1.StopEnvironmentResponse
+	55,  // 135: gitpod.v1.EnvironmentService.UpdateEnvironment:output_type -> gitpod.v1.UpdateEnvironmentResponse
+	57,  // 136: gitpod.v1.EnvironmentService.DeleteEnvironment:output_type -> gitpod.v1.DeleteEnvironmentResponse
+	59,  // 137: gitpod.v1.EnvironmentService.CreateEnvironmentLogsToken:output_type -> gitpod.v1.CreateEnvironmentLogsTokenResponse
+	61,  // 138: gitpod.v1.EnvironmentService.CreateEnvironmentAccessToken:output_type -> gitpod.v1.CreateEnvironmentAccessTokenResponse
+	63,  // 139: gitpod.v1.EnvironmentService.CreatePortAccessToken:output_type -> gitpod.v1.CreatePortAccessTokenResponse
+	65,  // 140: gitpod.v1.EnvironmentService.AllowPortAccess:output_type -> gitpod.v1.AllowPortAccessResponse
+	21,  // 141: gitpod.v1.EnvironmentService.MarkEnvironmentActive:output_type -> gitpod.v1.MarkEnvironmentActiveResponse
+	33,  // 142: gitpod.v1.EnvironmentService.UnarchiveEnvironment:output_type -> gitpod.v1.UnarchiveEnvironmentResponse
+	35,  // 143: gitpod.v1.EnvironmentService.ArchiveEnvironment:output_type -> gitpod.v1.ArchiveEnvironmentResponse
+	128, // [128:144] is the sub-list for method output_type
+	112, // [112:128] is the sub-list for method input_type
+	112, // [112:112] is the sub-list for extension type_name
+	112, // [112:112] is the sub-list for extension extendee
+	0,   // [0:112] is the sub-list for field type_name
 }
 
 func init() { file_gitpod_v1_environment_proto_init() }
@@ -7409,32 +7425,32 @@ func file_gitpod_v1_environment_proto_init() {
 	file_gitpod_v1_environment_proto_msgTypes[24].OneofWrappers = []any{}
 	file_gitpod_v1_environment_proto_msgTypes[35].OneofWrappers = []any{}
 	file_gitpod_v1_environment_proto_msgTypes[48].OneofWrappers = []any{}
-	file_gitpod_v1_environment_proto_msgTypes[54].OneofWrappers = []any{}
-	file_gitpod_v1_environment_proto_msgTypes[59].OneofWrappers = []any{
+	file_gitpod_v1_environment_proto_msgTypes[55].OneofWrappers = []any{}
+	file_gitpod_v1_environment_proto_msgTypes[60].OneofWrappers = []any{
 		(*EnvironmentSpec_Secret_FilePath)(nil),
 		(*EnvironmentSpec_Secret_EnvironmentVariable)(nil),
 		(*EnvironmentSpec_Secret_GitCredentialHost)(nil),
 		(*EnvironmentSpec_Secret_ContainerRegistryBasicAuthHost)(nil),
 		(*EnvironmentSpec_Secret_ApiOnly)(nil),
 	}
-	file_gitpod_v1_environment_proto_msgTypes[75].OneofWrappers = []any{
+	file_gitpod_v1_environment_proto_msgTypes[76].OneofWrappers = []any{
 		(*EnvironmentInitializer_Spec_Git)(nil),
 		(*EnvironmentInitializer_Spec_ContextUrl)(nil),
 	}
-	file_gitpod_v1_environment_proto_msgTypes[76].OneofWrappers = []any{}
 	file_gitpod_v1_environment_proto_msgTypes[77].OneofWrappers = []any{}
 	file_gitpod_v1_environment_proto_msgTypes[78].OneofWrappers = []any{}
 	file_gitpod_v1_environment_proto_msgTypes[79].OneofWrappers = []any{}
 	file_gitpod_v1_environment_proto_msgTypes[80].OneofWrappers = []any{}
 	file_gitpod_v1_environment_proto_msgTypes[81].OneofWrappers = []any{}
 	file_gitpod_v1_environment_proto_msgTypes[82].OneofWrappers = []any{}
+	file_gitpod_v1_environment_proto_msgTypes[83].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_gitpod_v1_environment_proto_rawDesc), len(file_gitpod_v1_environment_proto_rawDesc)),
 			NumEnums:      19,
-			NumMessages:   83,
+			NumMessages:   84,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

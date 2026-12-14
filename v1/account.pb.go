@@ -1007,8 +1007,10 @@ type BlockAccountResponse struct {
 	EnvironmentsStopped int32 `protobuf:"varint,1,opt,name=environments_stopped,json=environmentsStopped,proto3" json:"environments_stopped,omitempty"`
 	// subscriptions_cancelled is the number of subscriptions that were cancelled
 	SubscriptionsCancelled int32 `protobuf:"varint,2,opt,name=subscriptions_cancelled,json=subscriptionsCancelled,proto3" json:"subscriptions_cancelled,omitempty"`
-	unknownFields          protoimpl.UnknownFields
-	sizeCache              protoimpl.SizeCache
+	// disabled_service_account_tokens contains the service account tokens disabled by this block.
+	DisabledServiceAccountTokens []*ServiceAccountToken `protobuf:"bytes,3,rep,name=disabled_service_account_tokens,json=disabledServiceAccountTokens,proto3" json:"disabled_service_account_tokens,omitempty"`
+	unknownFields                protoimpl.UnknownFields
+	sizeCache                    protoimpl.SizeCache
 }
 
 func (x *BlockAccountResponse) Reset() {
@@ -1053,6 +1055,13 @@ func (x *BlockAccountResponse) GetSubscriptionsCancelled() int32 {
 		return x.SubscriptionsCancelled
 	}
 	return 0
+}
+
+func (x *BlockAccountResponse) GetDisabledServiceAccountTokens() []*ServiceAccountToken {
+	if x != nil {
+		return x.DisabledServiceAccountTokens
+	}
+	return nil
 }
 
 type UnblockAccountRequest struct {
@@ -1248,7 +1257,7 @@ var File_gitpod_v1_account_proto protoreflect.FileDescriptor
 
 const file_gitpod_v1_account_proto_rawDesc = "" +
 	"\n" +
-	"\x17gitpod/v1/account.proto\x12\tgitpod.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1cgitpod/v1/organization.proto\x1a\x1agitpod/v1/pagination.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x13\n" +
+	"\x17gitpod/v1/account.proto\x12\tgitpod.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1cgitpod/v1/organization.proto\x1a\x1agitpod/v1/pagination.proto\x1a\x1fgitpod/v1/service_account.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x13\n" +
 	"\x11GetAccountRequest\"J\n" +
 	"\x12GetAccountResponse\x124\n" +
 	"\aaccount\x18\x01 \x01(\v2\x12.gitpod.v1.AccountB\x06\xbaH\x03\xc8\x01\x01R\aaccount\"w\n" +
@@ -1343,10 +1352,11 @@ const file_gitpod_v1_account_proto_rawDesc = "" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\taccountId\x12%\n" +
 	"\x06reason\x18\x02 \x01(\tB\r\xbaH\n" +
-	"\xc8\x01\x01r\x05\x10\x01\x18\x80\bR\x06reason\"\x82\x01\n" +
+	"\xc8\x01\x01r\x05\x10\x01\x18\x80\bR\x06reason\"\xe9\x01\n" +
 	"\x14BlockAccountResponse\x121\n" +
 	"\x14environments_stopped\x18\x01 \x01(\x05R\x13environmentsStopped\x127\n" +
-	"\x17subscriptions_cancelled\x18\x02 \x01(\x05R\x16subscriptionsCancelled\"C\n" +
+	"\x17subscriptions_cancelled\x18\x02 \x01(\x05R\x16subscriptionsCancelled\x12e\n" +
+	"\x1fdisabled_service_account_tokens\x18\x03 \x03(\v2\x1e.gitpod.v1.ServiceAccountTokenR\x1cdisabledServiceAccountTokens\"C\n" +
 	"\x15UnblockAccountRequest\x12*\n" +
 	"\n" +
 	"account_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\taccountId\"\x18\n" +
@@ -1403,6 +1413,7 @@ var file_gitpod_v1_account_proto_goTypes = []any{
 	(OrganizationTier)(0),                     // 24: gitpod.v1.OrganizationTier
 	(*PaginationRequest)(nil),                 // 25: gitpod.v1.PaginationRequest
 	(*PaginationResponse)(nil),                // 26: gitpod.v1.PaginationResponse
+	(*ServiceAccountToken)(nil),               // 27: gitpod.v1.ServiceAccountToken
 }
 var file_gitpod_v1_account_proto_depIdxs = []int32{
 	4,  // 0: gitpod.v1.GetAccountResponse.account:type_name -> gitpod.v1.Account
@@ -1422,27 +1433,28 @@ var file_gitpod_v1_account_proto_depIdxs = []int32{
 	25, // 14: gitpod.v1.ListJoinableOrganizationsRequest.pagination:type_name -> gitpod.v1.PaginationRequest
 	6,  // 15: gitpod.v1.ListJoinableOrganizationsResponse.joinable_organizations:type_name -> gitpod.v1.JoinableOrganization
 	26, // 16: gitpod.v1.ListJoinableOrganizationsResponse.pagination:type_name -> gitpod.v1.PaginationResponse
-	0,  // 17: gitpod.v1.AccountService.GetAccount:input_type -> gitpod.v1.GetAccountRequest
-	2,  // 18: gitpod.v1.AccountService.DeleteAccount:input_type -> gitpod.v1.DeleteAccountRequest
-	7,  // 19: gitpod.v1.AccountService.GetSSOLoginURL:input_type -> gitpod.v1.GetSSOLoginURLRequest
-	9,  // 20: gitpod.v1.AccountService.ListSSOLogins:input_type -> gitpod.v1.ListSSOLoginsRequest
-	11, // 21: gitpod.v1.AccountService.ListLoginProviders:input_type -> gitpod.v1.ListLoginProvidersRequest
-	14, // 22: gitpod.v1.AccountService.ListJoinableOrganizations:input_type -> gitpod.v1.ListJoinableOrganizationsRequest
-	16, // 23: gitpod.v1.AccountService.BlockAccount:input_type -> gitpod.v1.BlockAccountRequest
-	18, // 24: gitpod.v1.AccountService.UnblockAccount:input_type -> gitpod.v1.UnblockAccountRequest
-	1,  // 25: gitpod.v1.AccountService.GetAccount:output_type -> gitpod.v1.GetAccountResponse
-	3,  // 26: gitpod.v1.AccountService.DeleteAccount:output_type -> gitpod.v1.DeleteAccountResponse
-	8,  // 27: gitpod.v1.AccountService.GetSSOLoginURL:output_type -> gitpod.v1.GetSSOLoginURLResponse
-	10, // 28: gitpod.v1.AccountService.ListSSOLogins:output_type -> gitpod.v1.ListSSOLoginsResponse
-	12, // 29: gitpod.v1.AccountService.ListLoginProviders:output_type -> gitpod.v1.ListLoginProvidersResponse
-	15, // 30: gitpod.v1.AccountService.ListJoinableOrganizations:output_type -> gitpod.v1.ListJoinableOrganizationsResponse
-	17, // 31: gitpod.v1.AccountService.BlockAccount:output_type -> gitpod.v1.BlockAccountResponse
-	19, // 32: gitpod.v1.AccountService.UnblockAccount:output_type -> gitpod.v1.UnblockAccountResponse
-	25, // [25:33] is the sub-list for method output_type
-	17, // [17:25] is the sub-list for method input_type
-	17, // [17:17] is the sub-list for extension type_name
-	17, // [17:17] is the sub-list for extension extendee
-	0,  // [0:17] is the sub-list for field type_name
+	27, // 17: gitpod.v1.BlockAccountResponse.disabled_service_account_tokens:type_name -> gitpod.v1.ServiceAccountToken
+	0,  // 18: gitpod.v1.AccountService.GetAccount:input_type -> gitpod.v1.GetAccountRequest
+	2,  // 19: gitpod.v1.AccountService.DeleteAccount:input_type -> gitpod.v1.DeleteAccountRequest
+	7,  // 20: gitpod.v1.AccountService.GetSSOLoginURL:input_type -> gitpod.v1.GetSSOLoginURLRequest
+	9,  // 21: gitpod.v1.AccountService.ListSSOLogins:input_type -> gitpod.v1.ListSSOLoginsRequest
+	11, // 22: gitpod.v1.AccountService.ListLoginProviders:input_type -> gitpod.v1.ListLoginProvidersRequest
+	14, // 23: gitpod.v1.AccountService.ListJoinableOrganizations:input_type -> gitpod.v1.ListJoinableOrganizationsRequest
+	16, // 24: gitpod.v1.AccountService.BlockAccount:input_type -> gitpod.v1.BlockAccountRequest
+	18, // 25: gitpod.v1.AccountService.UnblockAccount:input_type -> gitpod.v1.UnblockAccountRequest
+	1,  // 26: gitpod.v1.AccountService.GetAccount:output_type -> gitpod.v1.GetAccountResponse
+	3,  // 27: gitpod.v1.AccountService.DeleteAccount:output_type -> gitpod.v1.DeleteAccountResponse
+	8,  // 28: gitpod.v1.AccountService.GetSSOLoginURL:output_type -> gitpod.v1.GetSSOLoginURLResponse
+	10, // 29: gitpod.v1.AccountService.ListSSOLogins:output_type -> gitpod.v1.ListSSOLoginsResponse
+	12, // 30: gitpod.v1.AccountService.ListLoginProviders:output_type -> gitpod.v1.ListLoginProvidersResponse
+	15, // 31: gitpod.v1.AccountService.ListJoinableOrganizations:output_type -> gitpod.v1.ListJoinableOrganizationsResponse
+	17, // 32: gitpod.v1.AccountService.BlockAccount:output_type -> gitpod.v1.BlockAccountResponse
+	19, // 33: gitpod.v1.AccountService.UnblockAccount:output_type -> gitpod.v1.UnblockAccountResponse
+	26, // [26:34] is the sub-list for method output_type
+	18, // [18:26] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_gitpod_v1_account_proto_init() }
@@ -1452,6 +1464,7 @@ func file_gitpod_v1_account_proto_init() {
 	}
 	file_gitpod_v1_organization_proto_init()
 	file_gitpod_v1_pagination_proto_init()
+	file_gitpod_v1_service_account_proto_init()
 	file_gitpod_v1_account_proto_msgTypes[2].OneofWrappers = []any{}
 	file_gitpod_v1_account_proto_msgTypes[4].OneofWrappers = []any{}
 	file_gitpod_v1_account_proto_msgTypes[7].OneofWrappers = []any{}

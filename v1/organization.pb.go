@@ -280,9 +280,9 @@ func (ConversationSharingPolicy) EnumDescriptor() ([]byte, []int) {
 type CodexModelPolicyState int32
 
 const (
-	// Unspecified is treated as allowed.
+	// Unspecified uses the default for this model.
 	CodexModelPolicyState_CODEX_MODEL_POLICY_STATE_UNSPECIFIED CodexModelPolicyState = 0
-	// Explicitly allowed. Equivalent to omitting the model from the policy.
+	// Explicitly allowed by the organization, subject to model availability.
 	CodexModelPolicyState_CODEX_MODEL_POLICY_STATE_ALLOWED CodexModelPolicyState = 1
 	// Explicitly disabled.
 	CodexModelPolicyState_CODEX_MODEL_POLICY_STATE_DISABLED CodexModelPolicyState = 2
@@ -4588,7 +4588,7 @@ func (x *EditorVersionPolicy) GetAllowedVersions() []string {
 type CodexModelPolicy struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// model_states maps CodexOpenAIModel enum names to explicit policy states.
-	// Missing entries are treated as allowed.
+	// Models through GPT-6.1 Sol (enum values 1–13) default to allowed. Later models require explicit ALLOWED.
 	ModelStates   map[string]CodexModelPolicyState `protobuf:"bytes,1,rep,name=model_states,json=modelStates,proto3" json:"model_states,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value,enum=gitpod.v1.CodexModelPolicyState"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
@@ -4649,22 +4649,14 @@ type AgentPolicy struct {
 	// a parent can have running simultaneously in the same environment.
 	// Valid range: 0-10. Zero means use the default (5).
 	MaxSubagentsPerEnvironment int32 `protobuf:"varint,6,opt,name=max_subagents_per_environment,json=maxSubagentsPerEnvironment,proto3" json:"max_subagents_per_environment,omitempty"`
-	// allowed_agent_ids contains the agent IDs users may select when the
-	// codex_rollout feature flag is enabled. Empty means all agents are allowed.
+	// allowed_agent_ids contains the agent IDs users may select. Empty means all
+	// agents are allowed.
 	AllowedAgentIds []string `protobuf:"bytes,7,rep,name=allowed_agent_ids,json=allowedAgentIds,proto3" json:"allowed_agent_ids,omitempty"`
-	// Deprecated: use codex_model_policy. This legacy allowlist cannot distinguish
-	// omitted from intentionally empty on update requests. Empty means all Codex
-	// models are allowed.
-	//
-	// Deprecated: Marked as deprecated in gitpod/v1/organization.proto.
-	AllowedCodexModels []CodexOpenAIModel `protobuf:"varint,8,rep,packed,name=allowed_codex_models,json=allowedCodexModels,proto3,enum=gitpod.v1.CodexOpenAIModel" json:"allowed_codex_models,omitempty"`
 	// allowed_codex_reasoning_efforts contains the Codex reasoning efforts users
-	// may select when the codex_rollout feature flag is enabled. Empty means all
-	// Codex reasoning efforts are allowed.
+	// may select. Empty means all Codex reasoning efforts are allowed.
 	AllowedCodexReasoningEfforts []CodexReasoningEffort `protobuf:"varint,9,rep,packed,name=allowed_codex_reasoning_efforts,json=allowedCodexReasoningEfforts,proto3,enum=gitpod.v1.CodexReasoningEffort" json:"allowed_codex_reasoning_efforts,omitempty"`
 	// allowed_codex_service_tiers contains the Codex service tiers users may
-	// select when the codex_rollout feature flag is enabled. Empty means all
-	// Codex service tiers are allowed.
+	// select. Empty means all Codex service tiers are allowed.
 	AllowedCodexServiceTiers []CodexServiceTier `protobuf:"varint,10,rep,packed,name=allowed_codex_service_tiers,json=allowedCodexServiceTiers,proto3,enum=gitpod.v1.CodexServiceTier" json:"allowed_codex_service_tiers,omitempty"`
 	// goal_mode_disabled controls whether Codex goal mode is disabled for the organization.
 	GoalModeDisabled bool `protobuf:"varint,11,opt,name=goal_mode_disabled,json=goalModeDisabled,proto3" json:"goal_mode_disabled,omitempty"`
@@ -4750,14 +4742,6 @@ func (x *AgentPolicy) GetMaxSubagentsPerEnvironment() int32 {
 func (x *AgentPolicy) GetAllowedAgentIds() []string {
 	if x != nil {
 		return x.AllowedAgentIds
-	}
-	return nil
-}
-
-// Deprecated: Marked as deprecated in gitpod/v1/organization.proto.
-func (x *AgentPolicy) GetAllowedCodexModels() []CodexOpenAIModel {
-	if x != nil {
-		return x.AllowedCodexModels
 	}
 	return nil
 }
@@ -8030,22 +8014,14 @@ type UpdateOrganizationPoliciesRequest_UpdateAgentPolicy struct {
 	// a parent can have running simultaneously in the same environment.
 	// Valid range: 0-10. Zero means use the default (5).
 	MaxSubagentsPerEnvironment *int32 `protobuf:"varint,6,opt,name=max_subagents_per_environment,json=maxSubagentsPerEnvironment,proto3,oneof" json:"max_subagents_per_environment,omitempty"`
-	// allowed_agent_ids contains the agent IDs users may select when the
-	// codex_rollout feature flag is enabled. Empty means all agents are allowed.
+	// allowed_agent_ids contains the agent IDs users may select. Empty means all
+	// agents are allowed.
 	AllowedAgentIds []string `protobuf:"bytes,7,rep,name=allowed_agent_ids,json=allowedAgentIds,proto3" json:"allowed_agent_ids,omitempty"`
-	// Deprecated: use codex_model_policy. This legacy allowlist cannot distinguish
-	// omitted from intentionally empty on update requests. Empty means all Codex
-	// models are allowed.
-	//
-	// Deprecated: Marked as deprecated in gitpod/v1/organization.proto.
-	AllowedCodexModels []CodexOpenAIModel `protobuf:"varint,8,rep,packed,name=allowed_codex_models,json=allowedCodexModels,proto3,enum=gitpod.v1.CodexOpenAIModel" json:"allowed_codex_models,omitempty"`
 	// allowed_codex_reasoning_efforts contains the Codex reasoning efforts users
-	// may select when the codex_rollout feature flag is enabled. Empty means all
-	// Codex reasoning efforts are allowed.
+	// may select. Empty means all Codex reasoning efforts are allowed.
 	AllowedCodexReasoningEfforts []CodexReasoningEffort `protobuf:"varint,9,rep,packed,name=allowed_codex_reasoning_efforts,json=allowedCodexReasoningEfforts,proto3,enum=gitpod.v1.CodexReasoningEffort" json:"allowed_codex_reasoning_efforts,omitempty"`
 	// allowed_codex_service_tiers contains the Codex service tiers users may
-	// select when the codex_rollout feature flag is enabled. Empty means all
-	// Codex service tiers are allowed.
+	// select. Empty means all Codex service tiers are allowed.
 	AllowedCodexServiceTiers []CodexServiceTier `protobuf:"varint,10,rep,packed,name=allowed_codex_service_tiers,json=allowedCodexServiceTiers,proto3,enum=gitpod.v1.CodexServiceTier" json:"allowed_codex_service_tiers,omitempty"`
 	// goal_mode_disabled controls whether Codex goal mode is disabled for the organization.
 	GoalModeDisabled *bool `protobuf:"varint,11,opt,name=goal_mode_disabled,json=goalModeDisabled,proto3,oneof" json:"goal_mode_disabled,omitempty"`
@@ -8132,14 +8108,6 @@ func (x *UpdateOrganizationPoliciesRequest_UpdateAgentPolicy) GetMaxSubagentsPer
 func (x *UpdateOrganizationPoliciesRequest_UpdateAgentPolicy) GetAllowedAgentIds() []string {
 	if x != nil {
 		return x.AllowedAgentIds
-	}
-	return nil
-}
-
-// Deprecated: Marked as deprecated in gitpod/v1/organization.proto.
-func (x *UpdateOrganizationPoliciesRequest_UpdateAgentPolicy) GetAllowedCodexModels() []CodexOpenAIModel {
-	if x != nil {
-		return x.AllowedCodexModels
 	}
 	return nil
 }
@@ -8655,7 +8623,7 @@ const file_gitpod_v1_organization_proto_rawDesc = "" +
 	"\fmodel_states\x18\x01 \x03(\v2,.gitpod.v1.CodexModelPolicy.ModelStatesEntryR\vmodelStates\x1a`\n" +
 	"\x10ModelStatesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x126\n" +
-	"\x05value\x18\x02 \x01(\x0e2 .gitpod.v1.CodexModelPolicyStateR\x05value:\x028\x01\"\xce\x06\n" +
+	"\x05value\x18\x02 \x01(\x0e2 .gitpod.v1.CodexModelPolicyStateR\x05value:\x028\x01\"\x97\x06\n" +
 	"\vAgentPolicy\x12)\n" +
 	"\fmcp_disabled\x18\x01 \x01(\bB\x06\xbaH\x03\xc8\x01\x01R\vmcpDisabled\x122\n" +
 	"\x11command_deny_list\x18\x02 \x03(\tB\x06\xbaH\x03\xc8\x01\x01R\x0fcommandDenyList\x124\n" +
@@ -8664,13 +8632,12 @@ const file_gitpod_v1_organization_proto_rawDesc = "" +
 	"\x1bconversation_sharing_policy\x18\x05 \x01(\x0e2$.gitpod.v1.ConversationSharingPolicyR\x19conversationSharingPolicy\x12L\n" +
 	"\x1dmax_subagents_per_environment\x18\x06 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\n" +
 	"(\x00R\x1amaxSubagentsPerEnvironment\x12*\n" +
-	"\x11allowed_agent_ids\x18\a \x03(\tR\x0fallowedAgentIds\x12Q\n" +
-	"\x14allowed_codex_models\x18\b \x03(\x0e2\x1b.gitpod.v1.CodexOpenAIModelB\x02\x18\x01R\x12allowedCodexModels\x12f\n" +
+	"\x11allowed_agent_ids\x18\a \x03(\tR\x0fallowedAgentIds\x12f\n" +
 	"\x1fallowed_codex_reasoning_efforts\x18\t \x03(\x0e2\x1f.gitpod.v1.CodexReasoningEffortR\x1callowedCodexReasoningEfforts\x12Z\n" +
 	"\x1ballowed_codex_service_tiers\x18\n" +
 	" \x03(\x0e2\x1b.gitpod.v1.CodexServiceTierR\x18allowedCodexServiceTiers\x12,\n" +
 	"\x12goal_mode_disabled\x18\v \x01(\bR\x10goalModeDisabled\x12I\n" +
-	"\x12codex_model_policy\x18\f \x01(\v2\x1b.gitpod.v1.CodexModelPolicyR\x10codexModelPolicy\"\x9a\x01\n" +
+	"\x12codex_model_policy\x18\f \x01(\v2\x1b.gitpod.v1.CodexModelPolicyR\x10codexModelPolicyJ\x04\b\b\x10\tR\x14allowed_codex_models\"\x9a\x01\n" +
 	"\x13SecurityAgentPolicy\x12>\n" +
 	"\vcrowdstrike\x18\x01 \x01(\v2\x1c.gitpod.v1.CrowdStrikeConfigR\vcrowdstrike\x12C\n" +
 	"\rcustom_agents\x18\x02 \x03(\v2\x1e.gitpod.v1.CustomSecurityAgentR\fcustomAgents\"\xaf\x02\n" +
@@ -8697,7 +8664,7 @@ const file_gitpod_v1_organization_proto_rawDesc = "" +
 	"\x1eGetOrganizationPoliciesRequest\x124\n" +
 	"\x0forganization_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x0eorganizationId\"f\n" +
 	"\x1fGetOrganizationPoliciesResponse\x12C\n" +
-	"\bpolicies\x18\x01 \x01(\v2\x1f.gitpod.v1.OrganizationPoliciesB\x06\xbaH\x03\xc8\x01\x01R\bpolicies\"\x8c&\n" +
+	"\bpolicies\x18\x01 \x01(\v2\x1f.gitpod.v1.OrganizationPoliciesB\x06\xbaH\x03\xc8\x01\x01R\bpolicies\"\xd5%\n" +
 	"!UpdateOrganizationPoliciesRequest\x124\n" +
 	"\x0forganization_id\x18\x01 \x01(\tB\v\xbaH\b\xc8\x01\x01r\x03\xb0\x01\x01R\x0eorganizationId\x12\xf7\x01\n" +
 	"\x1bmaximum_environment_timeout\x18\x02 \x01(\v2\x19.google.protobuf.DurationB\x96\x01\xbaH\x92\x01\xba\x01\x8e\x01\n" +
@@ -8728,7 +8695,7 @@ const file_gitpod_v1_organization_proto_rawDesc = "" +
 	"\x10veto_file_policy\x18\x1a \x01(\v2\x19.gitpod.v1.VetoFilePolicyH\x14R\x0evetoFilePolicy\x88\x01\x01\x12>\n" +
 	"\x12security_policy_id\x18\x1b \x01(\tB\v\xbaH\b\xd8\x01\x02r\x03\xb0\x01\x01H\x15R\x10securityPolicyId\x88\x01\x01\x12\xed\x01\n" +
 	"\x1aarchive_environments_after\x18\x1c \x01(\v2\x19.google.protobuf.DurationB\x8e\x01\xbaH\x8a\x01\xba\x01w\n" +
-	"%archive_environments_after_whole_days\x12$value must be a whole number of days\x1a(int(this) % int(duration('86400s')) == 0\xaa\x01\r\"\x05\b\x80\x9a\x9e\x012\x04\b\x80\xa3\x05H\x16R\x18archiveEnvironmentsAfter\x88\x01\x01\x1a\xfa\a\n" +
+	"%archive_environments_after_whole_days\x12$value must be a whole number of days\x1a(int(this) % int(duration('86400s')) == 0\xaa\x01\r\"\x05\b\x80\x9a\x9e\x012\x04\b\x80\xa3\x05H\x16R\x18archiveEnvironmentsAfter\x88\x01\x01\x1a\xc3\a\n" +
 	"\x11UpdateAgentPolicy\x12&\n" +
 	"\fmcp_disabled\x18\x01 \x01(\bH\x00R\vmcpDisabled\x88\x01\x01\x12*\n" +
 	"\x11command_deny_list\x18\x02 \x03(\tR\x0fcommandDenyList\x121\n" +
@@ -8737,8 +8704,7 @@ const file_gitpod_v1_organization_proto_rawDesc = "" +
 	"\x1bconversation_sharing_policy\x18\x05 \x01(\x0e2$.gitpod.v1.ConversationSharingPolicyH\x03R\x19conversationSharingPolicy\x88\x01\x01\x12Q\n" +
 	"\x1dmax_subagents_per_environment\x18\x06 \x01(\x05B\t\xbaH\x06\x1a\x04\x18\n" +
 	"(\x00H\x04R\x1amaxSubagentsPerEnvironment\x88\x01\x01\x12*\n" +
-	"\x11allowed_agent_ids\x18\a \x03(\tR\x0fallowedAgentIds\x12Q\n" +
-	"\x14allowed_codex_models\x18\b \x03(\x0e2\x1b.gitpod.v1.CodexOpenAIModelB\x02\x18\x01R\x12allowedCodexModels\x12f\n" +
+	"\x11allowed_agent_ids\x18\a \x03(\tR\x0fallowedAgentIds\x12f\n" +
 	"\x1fallowed_codex_reasoning_efforts\x18\t \x03(\x0e2\x1f.gitpod.v1.CodexReasoningEffortR\x1callowedCodexReasoningEfforts\x12Z\n" +
 	"\x1ballowed_codex_service_tiers\x18\n" +
 	" \x03(\x0e2\x1b.gitpod.v1.CodexServiceTierR\x18allowedCodexServiceTiers\x121\n" +
@@ -8749,7 +8715,7 @@ const file_gitpod_v1_organization_proto_rawDesc = "" +
 	"\x1b_scm_tools_allowed_group_idB\x1e\n" +
 	"\x1c_conversation_sharing_policyB \n" +
 	"\x1e_max_subagents_per_environmentB\x15\n" +
-	"\x13_goal_mode_disabled\x1a\xdd\x01\n" +
+	"\x13_goal_mode_disabledJ\x04\b\b\x10\tR\x14allowed_codex_models\x1a\xdd\x01\n" +
 	"\x19UpdateSecurityAgentPolicy\x12k\n" +
 	"\vcrowdstrike\x18\x01 \x01(\v2D.gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateCrowdStrikeConfigH\x00R\vcrowdstrike\x88\x01\x01\x12C\n" +
 	"\rcustom_agents\x18\x02 \x03(\v2\x1e.gitpod.v1.CustomSecurityAgentR\fcustomAgentsB\x0e\n" +
@@ -9219,11 +9185,10 @@ var file_gitpod_v1_organization_proto_goTypes = []any{
 	(KernelControlsAction)(0),          // 149: gitpod.v1.KernelControlsAction
 	(*VetoFilePathPolicy)(nil),         // 150: gitpod.v1.VetoFilePathPolicy
 	(*VetoFileBlockDevicesPolicy)(nil), // 151: gitpod.v1.VetoFileBlockDevicesPolicy
-	(CodexOpenAIModel)(0),              // 152: gitpod.v1.CodexOpenAIModel
-	(CodexReasoningEffort)(0),          // 153: gitpod.v1.CodexReasoningEffort
-	(CodexServiceTier)(0),              // 154: gitpod.v1.CodexServiceTier
-	(LoginProviderKind)(0),             // 155: gitpod.v1.LoginProviderKind
-	(SortOrder)(0),                     // 156: gitpod.v1.SortOrder
+	(CodexReasoningEffort)(0),          // 152: gitpod.v1.CodexReasoningEffort
+	(CodexServiceTier)(0),              // 153: gitpod.v1.CodexServiceTier
+	(LoginProviderKind)(0),             // 154: gitpod.v1.LoginProviderKind
+	(SortOrder)(0),                     // 155: gitpod.v1.SortOrder
 }
 var file_gitpod_v1_organization_proto_depIdxs = []int32{
 	35,  // 0: gitpod.v1.UpdateOrganizationRequest.invite_domains:type_name -> gitpod.v1.InviteDomains
@@ -9298,171 +9263,169 @@ var file_gitpod_v1_organization_proto_depIdxs = []int32{
 	151, // 69: gitpod.v1.VetoFilePolicy.block_devices:type_name -> gitpod.v1.VetoFileBlockDevicesPolicy
 	134, // 70: gitpod.v1.CodexModelPolicy.model_states:type_name -> gitpod.v1.CodexModelPolicy.ModelStatesEntry
 	4,   // 71: gitpod.v1.AgentPolicy.conversation_sharing_policy:type_name -> gitpod.v1.ConversationSharingPolicy
-	152, // 72: gitpod.v1.AgentPolicy.allowed_codex_models:type_name -> gitpod.v1.CodexOpenAIModel
-	153, // 73: gitpod.v1.AgentPolicy.allowed_codex_reasoning_efforts:type_name -> gitpod.v1.CodexReasoningEffort
-	154, // 74: gitpod.v1.AgentPolicy.allowed_codex_service_tiers:type_name -> gitpod.v1.CodexServiceTier
-	77,  // 75: gitpod.v1.AgentPolicy.codex_model_policy:type_name -> gitpod.v1.CodexModelPolicy
-	80,  // 76: gitpod.v1.SecurityAgentPolicy.crowdstrike:type_name -> gitpod.v1.CrowdStrikeConfig
-	81,  // 77: gitpod.v1.SecurityAgentPolicy.custom_agents:type_name -> gitpod.v1.CustomSecurityAgent
-	135, // 78: gitpod.v1.CrowdStrikeConfig.additional_options:type_name -> gitpod.v1.CrowdStrikeConfig.AdditionalOptionsEntry
-	82,  // 79: gitpod.v1.CustomSecurityAgent.env_mappings:type_name -> gitpod.v1.CustomAgentEnvMapping
-	73,  // 80: gitpod.v1.GetOrganizationPoliciesResponse.policies:type_name -> gitpod.v1.OrganizationPolicies
-	147, // 81: gitpod.v1.UpdateOrganizationPoliciesRequest.maximum_environment_timeout:type_name -> google.protobuf.Duration
-	147, // 82: gitpod.v1.UpdateOrganizationPoliciesRequest.delete_archived_environments_after:type_name -> google.protobuf.Duration
-	136, // 83: gitpod.v1.UpdateOrganizationPoliciesRequest.agent_policy:type_name -> gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateAgentPolicy
-	147, // 84: gitpod.v1.UpdateOrganizationPoliciesRequest.maximum_environment_lifetime:type_name -> google.protobuf.Duration
-	139, // 85: gitpod.v1.UpdateOrganizationPoliciesRequest.editor_version_restrictions:type_name -> gitpod.v1.UpdateOrganizationPoliciesRequest.EditorVersionRestrictionsEntry
-	137, // 86: gitpod.v1.UpdateOrganizationPoliciesRequest.security_agent_policy:type_name -> gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateSecurityAgentPolicy
-	74,  // 87: gitpod.v1.UpdateOrganizationPoliciesRequest.veto_exec_policy:type_name -> gitpod.v1.VetoExecPolicy
-	148, // 88: gitpod.v1.UpdateOrganizationPoliciesRequest.max_port_admission_level:type_name -> gitpod.v1.AdmissionLevel
-	75,  // 89: gitpod.v1.UpdateOrganizationPoliciesRequest.veto_file_policy:type_name -> gitpod.v1.VetoFilePolicy
-	147, // 90: gitpod.v1.UpdateOrganizationPoliciesRequest.archive_environments_after:type_name -> google.protobuf.Duration
-	88,  // 91: gitpod.v1.PolicyEnforcedFailedPreconditionDetails.max_lifetime_exceeded:type_name -> gitpod.v1.EnvironmentMaxLifetimeExceededDetails
-	145, // 92: gitpod.v1.EnvironmentMaxLifetimeExceededDetails.expired_at:type_name -> google.protobuf.Timestamp
-	147, // 93: gitpod.v1.EnvironmentMaxLifetimeExceededDetails.policy_value:type_name -> google.protobuf.Duration
-	89,  // 94: gitpod.v1.GetAnnouncementBannerResponse.banner:type_name -> gitpod.v1.AnnouncementBanner
-	89,  // 95: gitpod.v1.UpdateAnnouncementBannerResponse.banner:type_name -> gitpod.v1.AnnouncementBanner
-	145, // 96: gitpod.v1.TermsOfServiceVersion.created_at:type_name -> google.protobuf.Timestamp
-	145, // 97: gitpod.v1.TermsOfServiceAcceptance.accepted_at:type_name -> google.protobuf.Timestamp
-	94,  // 98: gitpod.v1.TermsOfService.current_version:type_name -> gitpod.v1.TermsOfServiceVersion
-	95,  // 99: gitpod.v1.TermsOfService.current_user_acceptance:type_name -> gitpod.v1.TermsOfServiceAcceptance
-	96,  // 100: gitpod.v1.GetTermsOfServiceResponse.terms_of_service:type_name -> gitpod.v1.TermsOfService
-	96,  // 101: gitpod.v1.UpdateTermsOfServiceResponse.terms_of_service:type_name -> gitpod.v1.TermsOfService
-	95,  // 102: gitpod.v1.AcceptTermsOfServiceResponse.acceptance:type_name -> gitpod.v1.TermsOfServiceAcceptance
-	34,  // 103: gitpod.v1.MemberTermsOfServiceAcceptance.member:type_name -> gitpod.v1.OrganizationMember
-	6,   // 104: gitpod.v1.MemberTermsOfServiceAcceptance.status:type_name -> gitpod.v1.TermsOfServiceAcceptanceStatus
-	145, // 105: gitpod.v1.MemberTermsOfServiceAcceptance.accepted_at:type_name -> google.protobuf.Timestamp
-	141, // 106: gitpod.v1.ListTermsOfServiceVersionsRequest.pagination:type_name -> gitpod.v1.PaginationRequest
-	143, // 107: gitpod.v1.ListTermsOfServiceVersionsResponse.pagination:type_name -> gitpod.v1.PaginationResponse
-	94,  // 108: gitpod.v1.ListTermsOfServiceVersionsResponse.versions:type_name -> gitpod.v1.TermsOfServiceVersion
-	6,   // 109: gitpod.v1.TermsOfServiceAcceptanceFilter.statuses:type_name -> gitpod.v1.TermsOfServiceAcceptanceStatus
-	141, // 110: gitpod.v1.ListTermsOfServiceAcceptancesRequest.pagination:type_name -> gitpod.v1.PaginationRequest
-	106, // 111: gitpod.v1.ListTermsOfServiceAcceptancesRequest.filter:type_name -> gitpod.v1.TermsOfServiceAcceptanceFilter
-	143, // 112: gitpod.v1.ListTermsOfServiceAcceptancesResponse.pagination:type_name -> gitpod.v1.PaginationResponse
-	103, // 113: gitpod.v1.ListTermsOfServiceAcceptancesResponse.acceptances:type_name -> gitpod.v1.MemberTermsOfServiceAcceptance
-	106, // 114: gitpod.v1.GetTermsOfServiceAcceptancesExportRequest.filter:type_name -> gitpod.v1.TermsOfServiceAcceptanceFilter
-	7,   // 115: gitpod.v1.CustomDomain.provider:type_name -> gitpod.v1.CustomDomainProvider
-	145, // 116: gitpod.v1.CustomDomain.created_at:type_name -> google.protobuf.Timestamp
-	145, // 117: gitpod.v1.CustomDomain.updated_at:type_name -> google.protobuf.Timestamp
-	7,   // 118: gitpod.v1.CreateCustomDomainRequest.provider:type_name -> gitpod.v1.CustomDomainProvider
-	113, // 119: gitpod.v1.CreateCustomDomainResponse.custom_domain:type_name -> gitpod.v1.CustomDomain
-	113, // 120: gitpod.v1.GetCustomDomainResponse.custom_domain:type_name -> gitpod.v1.CustomDomain
-	7,   // 121: gitpod.v1.UpdateCustomDomainRequest.provider:type_name -> gitpod.v1.CustomDomainProvider
-	113, // 122: gitpod.v1.UpdateCustomDomainResponse.custom_domain:type_name -> gitpod.v1.CustomDomain
-	126, // 123: gitpod.v1.GetOIDCConfigResponse.oidc_config:type_name -> gitpod.v1.OIDCConfig
-	126, // 124: gitpod.v1.UpdateOIDCConfigRequest.oidc_config:type_name -> gitpod.v1.OIDCConfig
-	126, // 125: gitpod.v1.UpdateOIDCConfigResponse.oidc_config:type_name -> gitpod.v1.OIDCConfig
-	127, // 126: gitpod.v1.OIDCConfig.v2:type_name -> gitpod.v1.OIDCConfigV2
-	128, // 127: gitpod.v1.OIDCConfig.v3:type_name -> gitpod.v1.OIDCConfigV3
-	146, // 128: gitpod.v1.ListMembersRequest.Filter.statuses:type_name -> gitpod.v1.UserStatus
-	1,   // 129: gitpod.v1.ListMembersRequest.Filter.roles:type_name -> gitpod.v1.OrganizationRole
-	155, // 130: gitpod.v1.ListMembersRequest.Filter.login_provider:type_name -> gitpod.v1.LoginProviderKind
-	8,   // 131: gitpod.v1.ListMembersRequest.Sort.field:type_name -> gitpod.v1.ListMembersRequest.SortField
-	156, // 132: gitpod.v1.ListMembersRequest.Sort.order:type_name -> gitpod.v1.SortOrder
-	76,  // 133: gitpod.v1.OrganizationPolicies.EditorVersionRestrictionsEntry.value:type_name -> gitpod.v1.EditorVersionPolicy
-	5,   // 134: gitpod.v1.CodexModelPolicy.ModelStatesEntry.value:type_name -> gitpod.v1.CodexModelPolicyState
-	4,   // 135: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateAgentPolicy.conversation_sharing_policy:type_name -> gitpod.v1.ConversationSharingPolicy
-	152, // 136: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateAgentPolicy.allowed_codex_models:type_name -> gitpod.v1.CodexOpenAIModel
-	153, // 137: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateAgentPolicy.allowed_codex_reasoning_efforts:type_name -> gitpod.v1.CodexReasoningEffort
-	154, // 138: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateAgentPolicy.allowed_codex_service_tiers:type_name -> gitpod.v1.CodexServiceTier
-	77,  // 139: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateAgentPolicy.codex_model_policy:type_name -> gitpod.v1.CodexModelPolicy
-	138, // 140: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateSecurityAgentPolicy.crowdstrike:type_name -> gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateCrowdStrikeConfig
-	81,  // 141: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateSecurityAgentPolicy.custom_agents:type_name -> gitpod.v1.CustomSecurityAgent
-	140, // 142: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateCrowdStrikeConfig.additional_options:type_name -> gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateCrowdStrikeConfig.AdditionalOptionsEntry
-	76,  // 143: gitpod.v1.UpdateOrganizationPoliciesRequest.EditorVersionRestrictionsEntry.value:type_name -> gitpod.v1.EditorVersionPolicy
-	12,  // 144: gitpod.v1.OrganizationService.CreateOrganization:input_type -> gitpod.v1.CreateOrganizationRequest
-	14,  // 145: gitpod.v1.OrganizationService.JoinOrganization:input_type -> gitpod.v1.JoinOrganizationRequest
-	18,  // 146: gitpod.v1.OrganizationService.GetOrganization:input_type -> gitpod.v1.GetOrganizationRequest
-	10,  // 147: gitpod.v1.OrganizationService.UpdateOrganization:input_type -> gitpod.v1.UpdateOrganizationRequest
-	20,  // 148: gitpod.v1.OrganizationService.DeleteOrganization:input_type -> gitpod.v1.DeleteOrganizationRequest
-	22,  // 149: gitpod.v1.OrganizationService.ListMembers:input_type -> gitpod.v1.ListMembersRequest
-	24,  // 150: gitpod.v1.OrganizationService.SetRole:input_type -> gitpod.v1.SetRoleRequest
-	29,  // 151: gitpod.v1.OrganizationService.CreateOrganizationInvite:input_type -> gitpod.v1.CreateOrganizationInviteRequest
-	26,  // 152: gitpod.v1.OrganizationService.GetOrganizationInvite:input_type -> gitpod.v1.GetOrganizationInviteRequest
-	31,  // 153: gitpod.v1.OrganizationService.GetOrganizationInviteSummary:input_type -> gitpod.v1.GetOrganizationInviteSummaryRequest
-	16,  // 154: gitpod.v1.OrganizationService.LeaveOrganization:input_type -> gitpod.v1.LeaveOrganizationRequest
-	36,  // 155: gitpod.v1.OrganizationService.CreateSSOConfiguration:input_type -> gitpod.v1.CreateSSOConfigurationRequest
-	39,  // 156: gitpod.v1.OrganizationService.GetSSOConfiguration:input_type -> gitpod.v1.GetSSOConfigurationRequest
-	41,  // 157: gitpod.v1.OrganizationService.ListSSOConfigurations:input_type -> gitpod.v1.ListSSOConfigurationsRequest
-	46,  // 158: gitpod.v1.OrganizationService.DeleteSSOConfiguration:input_type -> gitpod.v1.DeleteSSOConfigurationRequest
-	43,  // 159: gitpod.v1.OrganizationService.UpdateSSOConfiguration:input_type -> gitpod.v1.UpdateSSOConfigurationRequest
-	49,  // 160: gitpod.v1.OrganizationService.CreateSCIMConfiguration:input_type -> gitpod.v1.CreateSCIMConfigurationRequest
-	51,  // 161: gitpod.v1.OrganizationService.GetSCIMConfiguration:input_type -> gitpod.v1.GetSCIMConfigurationRequest
-	53,  // 162: gitpod.v1.OrganizationService.ListSCIMConfigurations:input_type -> gitpod.v1.ListSCIMConfigurationsRequest
-	55,  // 163: gitpod.v1.OrganizationService.UpdateSCIMConfiguration:input_type -> gitpod.v1.UpdateSCIMConfigurationRequest
-	57,  // 164: gitpod.v1.OrganizationService.DeleteSCIMConfiguration:input_type -> gitpod.v1.DeleteSCIMConfigurationRequest
-	59,  // 165: gitpod.v1.OrganizationService.RegenerateSCIMToken:input_type -> gitpod.v1.RegenerateSCIMTokenRequest
-	62,  // 166: gitpod.v1.OrganizationService.CreateDomainVerification:input_type -> gitpod.v1.CreateDomainVerificationRequest
-	64,  // 167: gitpod.v1.OrganizationService.GetDomainVerification:input_type -> gitpod.v1.GetDomainVerificationRequest
-	66,  // 168: gitpod.v1.OrganizationService.ListDomainVerifications:input_type -> gitpod.v1.ListDomainVerificationsRequest
-	68,  // 169: gitpod.v1.OrganizationService.VerifyDomain:input_type -> gitpod.v1.VerifyDomainRequest
-	70,  // 170: gitpod.v1.OrganizationService.DeleteDomainVerification:input_type -> gitpod.v1.DeleteDomainVerificationRequest
-	83,  // 171: gitpod.v1.OrganizationService.GetOrganizationPolicies:input_type -> gitpod.v1.GetOrganizationPoliciesRequest
-	85,  // 172: gitpod.v1.OrganizationService.UpdateOrganizationPolicies:input_type -> gitpod.v1.UpdateOrganizationPoliciesRequest
-	122, // 173: gitpod.v1.OrganizationService.GetOIDCConfig:input_type -> gitpod.v1.GetOIDCConfigRequest
-	124, // 174: gitpod.v1.OrganizationService.UpdateOIDCConfig:input_type -> gitpod.v1.UpdateOIDCConfigRequest
-	90,  // 175: gitpod.v1.OrganizationService.GetAnnouncementBanner:input_type -> gitpod.v1.GetAnnouncementBannerRequest
-	92,  // 176: gitpod.v1.OrganizationService.UpdateAnnouncementBanner:input_type -> gitpod.v1.UpdateAnnouncementBannerRequest
-	97,  // 177: gitpod.v1.OrganizationService.GetTermsOfService:input_type -> gitpod.v1.GetTermsOfServiceRequest
-	99,  // 178: gitpod.v1.OrganizationService.UpdateTermsOfService:input_type -> gitpod.v1.UpdateTermsOfServiceRequest
-	101, // 179: gitpod.v1.OrganizationService.AcceptTermsOfService:input_type -> gitpod.v1.AcceptTermsOfServiceRequest
-	104, // 180: gitpod.v1.OrganizationService.ListTermsOfServiceVersions:input_type -> gitpod.v1.ListTermsOfServiceVersionsRequest
-	107, // 181: gitpod.v1.OrganizationService.ListTermsOfServiceAcceptances:input_type -> gitpod.v1.ListTermsOfServiceAcceptancesRequest
-	109, // 182: gitpod.v1.OrganizationService.GetTermsOfServiceAcceptancesExport:input_type -> gitpod.v1.GetTermsOfServiceAcceptancesExportRequest
-	111, // 183: gitpod.v1.OrganizationService.SetStripeCustomerID:input_type -> gitpod.v1.SetStripeCustomerIDRequest
-	114, // 184: gitpod.v1.OrganizationService.CreateCustomDomain:input_type -> gitpod.v1.CreateCustomDomainRequest
-	116, // 185: gitpod.v1.OrganizationService.GetCustomDomain:input_type -> gitpod.v1.GetCustomDomainRequest
-	118, // 186: gitpod.v1.OrganizationService.UpdateCustomDomain:input_type -> gitpod.v1.UpdateCustomDomainRequest
-	120, // 187: gitpod.v1.OrganizationService.DeleteCustomDomain:input_type -> gitpod.v1.DeleteCustomDomainRequest
-	13,  // 188: gitpod.v1.OrganizationService.CreateOrganization:output_type -> gitpod.v1.CreateOrganizationResponse
-	15,  // 189: gitpod.v1.OrganizationService.JoinOrganization:output_type -> gitpod.v1.JoinOrganizationResponse
-	19,  // 190: gitpod.v1.OrganizationService.GetOrganization:output_type -> gitpod.v1.GetOrganizationResponse
-	11,  // 191: gitpod.v1.OrganizationService.UpdateOrganization:output_type -> gitpod.v1.UpdateOrganizationResponse
-	21,  // 192: gitpod.v1.OrganizationService.DeleteOrganization:output_type -> gitpod.v1.DeleteOrganizationResponse
-	23,  // 193: gitpod.v1.OrganizationService.ListMembers:output_type -> gitpod.v1.ListMembersResponse
-	25,  // 194: gitpod.v1.OrganizationService.SetRole:output_type -> gitpod.v1.SetRoleResponse
-	30,  // 195: gitpod.v1.OrganizationService.CreateOrganizationInvite:output_type -> gitpod.v1.CreateOrganizationInviteResponse
-	27,  // 196: gitpod.v1.OrganizationService.GetOrganizationInvite:output_type -> gitpod.v1.GetOrganizationInviteResponse
-	32,  // 197: gitpod.v1.OrganizationService.GetOrganizationInviteSummary:output_type -> gitpod.v1.GetOrganizationInviteSummaryResponse
-	17,  // 198: gitpod.v1.OrganizationService.LeaveOrganization:output_type -> gitpod.v1.LeaveOrganizationResponse
-	37,  // 199: gitpod.v1.OrganizationService.CreateSSOConfiguration:output_type -> gitpod.v1.CreateSSOConfigurationResponse
-	40,  // 200: gitpod.v1.OrganizationService.GetSSOConfiguration:output_type -> gitpod.v1.GetSSOConfigurationResponse
-	42,  // 201: gitpod.v1.OrganizationService.ListSSOConfigurations:output_type -> gitpod.v1.ListSSOConfigurationsResponse
-	47,  // 202: gitpod.v1.OrganizationService.DeleteSSOConfiguration:output_type -> gitpod.v1.DeleteSSOConfigurationResponse
-	45,  // 203: gitpod.v1.OrganizationService.UpdateSSOConfiguration:output_type -> gitpod.v1.UpdateSSOConfigurationResponse
-	50,  // 204: gitpod.v1.OrganizationService.CreateSCIMConfiguration:output_type -> gitpod.v1.CreateSCIMConfigurationResponse
-	52,  // 205: gitpod.v1.OrganizationService.GetSCIMConfiguration:output_type -> gitpod.v1.GetSCIMConfigurationResponse
-	54,  // 206: gitpod.v1.OrganizationService.ListSCIMConfigurations:output_type -> gitpod.v1.ListSCIMConfigurationsResponse
-	56,  // 207: gitpod.v1.OrganizationService.UpdateSCIMConfiguration:output_type -> gitpod.v1.UpdateSCIMConfigurationResponse
-	58,  // 208: gitpod.v1.OrganizationService.DeleteSCIMConfiguration:output_type -> gitpod.v1.DeleteSCIMConfigurationResponse
-	60,  // 209: gitpod.v1.OrganizationService.RegenerateSCIMToken:output_type -> gitpod.v1.RegenerateSCIMTokenResponse
-	63,  // 210: gitpod.v1.OrganizationService.CreateDomainVerification:output_type -> gitpod.v1.CreateDomainVerificationResponse
-	65,  // 211: gitpod.v1.OrganizationService.GetDomainVerification:output_type -> gitpod.v1.GetDomainVerificationResponse
-	67,  // 212: gitpod.v1.OrganizationService.ListDomainVerifications:output_type -> gitpod.v1.ListDomainVerificationsResponse
-	69,  // 213: gitpod.v1.OrganizationService.VerifyDomain:output_type -> gitpod.v1.VerifyDomainResponse
-	71,  // 214: gitpod.v1.OrganizationService.DeleteDomainVerification:output_type -> gitpod.v1.DeleteDomainVerificationResponse
-	84,  // 215: gitpod.v1.OrganizationService.GetOrganizationPolicies:output_type -> gitpod.v1.GetOrganizationPoliciesResponse
-	86,  // 216: gitpod.v1.OrganizationService.UpdateOrganizationPolicies:output_type -> gitpod.v1.UpdateOrganizationPoliciesResponse
-	123, // 217: gitpod.v1.OrganizationService.GetOIDCConfig:output_type -> gitpod.v1.GetOIDCConfigResponse
-	125, // 218: gitpod.v1.OrganizationService.UpdateOIDCConfig:output_type -> gitpod.v1.UpdateOIDCConfigResponse
-	91,  // 219: gitpod.v1.OrganizationService.GetAnnouncementBanner:output_type -> gitpod.v1.GetAnnouncementBannerResponse
-	93,  // 220: gitpod.v1.OrganizationService.UpdateAnnouncementBanner:output_type -> gitpod.v1.UpdateAnnouncementBannerResponse
-	98,  // 221: gitpod.v1.OrganizationService.GetTermsOfService:output_type -> gitpod.v1.GetTermsOfServiceResponse
-	100, // 222: gitpod.v1.OrganizationService.UpdateTermsOfService:output_type -> gitpod.v1.UpdateTermsOfServiceResponse
-	102, // 223: gitpod.v1.OrganizationService.AcceptTermsOfService:output_type -> gitpod.v1.AcceptTermsOfServiceResponse
-	105, // 224: gitpod.v1.OrganizationService.ListTermsOfServiceVersions:output_type -> gitpod.v1.ListTermsOfServiceVersionsResponse
-	108, // 225: gitpod.v1.OrganizationService.ListTermsOfServiceAcceptances:output_type -> gitpod.v1.ListTermsOfServiceAcceptancesResponse
-	110, // 226: gitpod.v1.OrganizationService.GetTermsOfServiceAcceptancesExport:output_type -> gitpod.v1.GetTermsOfServiceAcceptancesExportResponse
-	112, // 227: gitpod.v1.OrganizationService.SetStripeCustomerID:output_type -> gitpod.v1.SetStripeCustomerIDResponse
-	115, // 228: gitpod.v1.OrganizationService.CreateCustomDomain:output_type -> gitpod.v1.CreateCustomDomainResponse
-	117, // 229: gitpod.v1.OrganizationService.GetCustomDomain:output_type -> gitpod.v1.GetCustomDomainResponse
-	119, // 230: gitpod.v1.OrganizationService.UpdateCustomDomain:output_type -> gitpod.v1.UpdateCustomDomainResponse
-	121, // 231: gitpod.v1.OrganizationService.DeleteCustomDomain:output_type -> gitpod.v1.DeleteCustomDomainResponse
-	188, // [188:232] is the sub-list for method output_type
-	144, // [144:188] is the sub-list for method input_type
-	144, // [144:144] is the sub-list for extension type_name
-	144, // [144:144] is the sub-list for extension extendee
-	0,   // [0:144] is the sub-list for field type_name
+	152, // 72: gitpod.v1.AgentPolicy.allowed_codex_reasoning_efforts:type_name -> gitpod.v1.CodexReasoningEffort
+	153, // 73: gitpod.v1.AgentPolicy.allowed_codex_service_tiers:type_name -> gitpod.v1.CodexServiceTier
+	77,  // 74: gitpod.v1.AgentPolicy.codex_model_policy:type_name -> gitpod.v1.CodexModelPolicy
+	80,  // 75: gitpod.v1.SecurityAgentPolicy.crowdstrike:type_name -> gitpod.v1.CrowdStrikeConfig
+	81,  // 76: gitpod.v1.SecurityAgentPolicy.custom_agents:type_name -> gitpod.v1.CustomSecurityAgent
+	135, // 77: gitpod.v1.CrowdStrikeConfig.additional_options:type_name -> gitpod.v1.CrowdStrikeConfig.AdditionalOptionsEntry
+	82,  // 78: gitpod.v1.CustomSecurityAgent.env_mappings:type_name -> gitpod.v1.CustomAgentEnvMapping
+	73,  // 79: gitpod.v1.GetOrganizationPoliciesResponse.policies:type_name -> gitpod.v1.OrganizationPolicies
+	147, // 80: gitpod.v1.UpdateOrganizationPoliciesRequest.maximum_environment_timeout:type_name -> google.protobuf.Duration
+	147, // 81: gitpod.v1.UpdateOrganizationPoliciesRequest.delete_archived_environments_after:type_name -> google.protobuf.Duration
+	136, // 82: gitpod.v1.UpdateOrganizationPoliciesRequest.agent_policy:type_name -> gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateAgentPolicy
+	147, // 83: gitpod.v1.UpdateOrganizationPoliciesRequest.maximum_environment_lifetime:type_name -> google.protobuf.Duration
+	139, // 84: gitpod.v1.UpdateOrganizationPoliciesRequest.editor_version_restrictions:type_name -> gitpod.v1.UpdateOrganizationPoliciesRequest.EditorVersionRestrictionsEntry
+	137, // 85: gitpod.v1.UpdateOrganizationPoliciesRequest.security_agent_policy:type_name -> gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateSecurityAgentPolicy
+	74,  // 86: gitpod.v1.UpdateOrganizationPoliciesRequest.veto_exec_policy:type_name -> gitpod.v1.VetoExecPolicy
+	148, // 87: gitpod.v1.UpdateOrganizationPoliciesRequest.max_port_admission_level:type_name -> gitpod.v1.AdmissionLevel
+	75,  // 88: gitpod.v1.UpdateOrganizationPoliciesRequest.veto_file_policy:type_name -> gitpod.v1.VetoFilePolicy
+	147, // 89: gitpod.v1.UpdateOrganizationPoliciesRequest.archive_environments_after:type_name -> google.protobuf.Duration
+	88,  // 90: gitpod.v1.PolicyEnforcedFailedPreconditionDetails.max_lifetime_exceeded:type_name -> gitpod.v1.EnvironmentMaxLifetimeExceededDetails
+	145, // 91: gitpod.v1.EnvironmentMaxLifetimeExceededDetails.expired_at:type_name -> google.protobuf.Timestamp
+	147, // 92: gitpod.v1.EnvironmentMaxLifetimeExceededDetails.policy_value:type_name -> google.protobuf.Duration
+	89,  // 93: gitpod.v1.GetAnnouncementBannerResponse.banner:type_name -> gitpod.v1.AnnouncementBanner
+	89,  // 94: gitpod.v1.UpdateAnnouncementBannerResponse.banner:type_name -> gitpod.v1.AnnouncementBanner
+	145, // 95: gitpod.v1.TermsOfServiceVersion.created_at:type_name -> google.protobuf.Timestamp
+	145, // 96: gitpod.v1.TermsOfServiceAcceptance.accepted_at:type_name -> google.protobuf.Timestamp
+	94,  // 97: gitpod.v1.TermsOfService.current_version:type_name -> gitpod.v1.TermsOfServiceVersion
+	95,  // 98: gitpod.v1.TermsOfService.current_user_acceptance:type_name -> gitpod.v1.TermsOfServiceAcceptance
+	96,  // 99: gitpod.v1.GetTermsOfServiceResponse.terms_of_service:type_name -> gitpod.v1.TermsOfService
+	96,  // 100: gitpod.v1.UpdateTermsOfServiceResponse.terms_of_service:type_name -> gitpod.v1.TermsOfService
+	95,  // 101: gitpod.v1.AcceptTermsOfServiceResponse.acceptance:type_name -> gitpod.v1.TermsOfServiceAcceptance
+	34,  // 102: gitpod.v1.MemberTermsOfServiceAcceptance.member:type_name -> gitpod.v1.OrganizationMember
+	6,   // 103: gitpod.v1.MemberTermsOfServiceAcceptance.status:type_name -> gitpod.v1.TermsOfServiceAcceptanceStatus
+	145, // 104: gitpod.v1.MemberTermsOfServiceAcceptance.accepted_at:type_name -> google.protobuf.Timestamp
+	141, // 105: gitpod.v1.ListTermsOfServiceVersionsRequest.pagination:type_name -> gitpod.v1.PaginationRequest
+	143, // 106: gitpod.v1.ListTermsOfServiceVersionsResponse.pagination:type_name -> gitpod.v1.PaginationResponse
+	94,  // 107: gitpod.v1.ListTermsOfServiceVersionsResponse.versions:type_name -> gitpod.v1.TermsOfServiceVersion
+	6,   // 108: gitpod.v1.TermsOfServiceAcceptanceFilter.statuses:type_name -> gitpod.v1.TermsOfServiceAcceptanceStatus
+	141, // 109: gitpod.v1.ListTermsOfServiceAcceptancesRequest.pagination:type_name -> gitpod.v1.PaginationRequest
+	106, // 110: gitpod.v1.ListTermsOfServiceAcceptancesRequest.filter:type_name -> gitpod.v1.TermsOfServiceAcceptanceFilter
+	143, // 111: gitpod.v1.ListTermsOfServiceAcceptancesResponse.pagination:type_name -> gitpod.v1.PaginationResponse
+	103, // 112: gitpod.v1.ListTermsOfServiceAcceptancesResponse.acceptances:type_name -> gitpod.v1.MemberTermsOfServiceAcceptance
+	106, // 113: gitpod.v1.GetTermsOfServiceAcceptancesExportRequest.filter:type_name -> gitpod.v1.TermsOfServiceAcceptanceFilter
+	7,   // 114: gitpod.v1.CustomDomain.provider:type_name -> gitpod.v1.CustomDomainProvider
+	145, // 115: gitpod.v1.CustomDomain.created_at:type_name -> google.protobuf.Timestamp
+	145, // 116: gitpod.v1.CustomDomain.updated_at:type_name -> google.protobuf.Timestamp
+	7,   // 117: gitpod.v1.CreateCustomDomainRequest.provider:type_name -> gitpod.v1.CustomDomainProvider
+	113, // 118: gitpod.v1.CreateCustomDomainResponse.custom_domain:type_name -> gitpod.v1.CustomDomain
+	113, // 119: gitpod.v1.GetCustomDomainResponse.custom_domain:type_name -> gitpod.v1.CustomDomain
+	7,   // 120: gitpod.v1.UpdateCustomDomainRequest.provider:type_name -> gitpod.v1.CustomDomainProvider
+	113, // 121: gitpod.v1.UpdateCustomDomainResponse.custom_domain:type_name -> gitpod.v1.CustomDomain
+	126, // 122: gitpod.v1.GetOIDCConfigResponse.oidc_config:type_name -> gitpod.v1.OIDCConfig
+	126, // 123: gitpod.v1.UpdateOIDCConfigRequest.oidc_config:type_name -> gitpod.v1.OIDCConfig
+	126, // 124: gitpod.v1.UpdateOIDCConfigResponse.oidc_config:type_name -> gitpod.v1.OIDCConfig
+	127, // 125: gitpod.v1.OIDCConfig.v2:type_name -> gitpod.v1.OIDCConfigV2
+	128, // 126: gitpod.v1.OIDCConfig.v3:type_name -> gitpod.v1.OIDCConfigV3
+	146, // 127: gitpod.v1.ListMembersRequest.Filter.statuses:type_name -> gitpod.v1.UserStatus
+	1,   // 128: gitpod.v1.ListMembersRequest.Filter.roles:type_name -> gitpod.v1.OrganizationRole
+	154, // 129: gitpod.v1.ListMembersRequest.Filter.login_provider:type_name -> gitpod.v1.LoginProviderKind
+	8,   // 130: gitpod.v1.ListMembersRequest.Sort.field:type_name -> gitpod.v1.ListMembersRequest.SortField
+	155, // 131: gitpod.v1.ListMembersRequest.Sort.order:type_name -> gitpod.v1.SortOrder
+	76,  // 132: gitpod.v1.OrganizationPolicies.EditorVersionRestrictionsEntry.value:type_name -> gitpod.v1.EditorVersionPolicy
+	5,   // 133: gitpod.v1.CodexModelPolicy.ModelStatesEntry.value:type_name -> gitpod.v1.CodexModelPolicyState
+	4,   // 134: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateAgentPolicy.conversation_sharing_policy:type_name -> gitpod.v1.ConversationSharingPolicy
+	152, // 135: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateAgentPolicy.allowed_codex_reasoning_efforts:type_name -> gitpod.v1.CodexReasoningEffort
+	153, // 136: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateAgentPolicy.allowed_codex_service_tiers:type_name -> gitpod.v1.CodexServiceTier
+	77,  // 137: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateAgentPolicy.codex_model_policy:type_name -> gitpod.v1.CodexModelPolicy
+	138, // 138: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateSecurityAgentPolicy.crowdstrike:type_name -> gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateCrowdStrikeConfig
+	81,  // 139: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateSecurityAgentPolicy.custom_agents:type_name -> gitpod.v1.CustomSecurityAgent
+	140, // 140: gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateCrowdStrikeConfig.additional_options:type_name -> gitpod.v1.UpdateOrganizationPoliciesRequest.UpdateCrowdStrikeConfig.AdditionalOptionsEntry
+	76,  // 141: gitpod.v1.UpdateOrganizationPoliciesRequest.EditorVersionRestrictionsEntry.value:type_name -> gitpod.v1.EditorVersionPolicy
+	12,  // 142: gitpod.v1.OrganizationService.CreateOrganization:input_type -> gitpod.v1.CreateOrganizationRequest
+	14,  // 143: gitpod.v1.OrganizationService.JoinOrganization:input_type -> gitpod.v1.JoinOrganizationRequest
+	18,  // 144: gitpod.v1.OrganizationService.GetOrganization:input_type -> gitpod.v1.GetOrganizationRequest
+	10,  // 145: gitpod.v1.OrganizationService.UpdateOrganization:input_type -> gitpod.v1.UpdateOrganizationRequest
+	20,  // 146: gitpod.v1.OrganizationService.DeleteOrganization:input_type -> gitpod.v1.DeleteOrganizationRequest
+	22,  // 147: gitpod.v1.OrganizationService.ListMembers:input_type -> gitpod.v1.ListMembersRequest
+	24,  // 148: gitpod.v1.OrganizationService.SetRole:input_type -> gitpod.v1.SetRoleRequest
+	29,  // 149: gitpod.v1.OrganizationService.CreateOrganizationInvite:input_type -> gitpod.v1.CreateOrganizationInviteRequest
+	26,  // 150: gitpod.v1.OrganizationService.GetOrganizationInvite:input_type -> gitpod.v1.GetOrganizationInviteRequest
+	31,  // 151: gitpod.v1.OrganizationService.GetOrganizationInviteSummary:input_type -> gitpod.v1.GetOrganizationInviteSummaryRequest
+	16,  // 152: gitpod.v1.OrganizationService.LeaveOrganization:input_type -> gitpod.v1.LeaveOrganizationRequest
+	36,  // 153: gitpod.v1.OrganizationService.CreateSSOConfiguration:input_type -> gitpod.v1.CreateSSOConfigurationRequest
+	39,  // 154: gitpod.v1.OrganizationService.GetSSOConfiguration:input_type -> gitpod.v1.GetSSOConfigurationRequest
+	41,  // 155: gitpod.v1.OrganizationService.ListSSOConfigurations:input_type -> gitpod.v1.ListSSOConfigurationsRequest
+	46,  // 156: gitpod.v1.OrganizationService.DeleteSSOConfiguration:input_type -> gitpod.v1.DeleteSSOConfigurationRequest
+	43,  // 157: gitpod.v1.OrganizationService.UpdateSSOConfiguration:input_type -> gitpod.v1.UpdateSSOConfigurationRequest
+	49,  // 158: gitpod.v1.OrganizationService.CreateSCIMConfiguration:input_type -> gitpod.v1.CreateSCIMConfigurationRequest
+	51,  // 159: gitpod.v1.OrganizationService.GetSCIMConfiguration:input_type -> gitpod.v1.GetSCIMConfigurationRequest
+	53,  // 160: gitpod.v1.OrganizationService.ListSCIMConfigurations:input_type -> gitpod.v1.ListSCIMConfigurationsRequest
+	55,  // 161: gitpod.v1.OrganizationService.UpdateSCIMConfiguration:input_type -> gitpod.v1.UpdateSCIMConfigurationRequest
+	57,  // 162: gitpod.v1.OrganizationService.DeleteSCIMConfiguration:input_type -> gitpod.v1.DeleteSCIMConfigurationRequest
+	59,  // 163: gitpod.v1.OrganizationService.RegenerateSCIMToken:input_type -> gitpod.v1.RegenerateSCIMTokenRequest
+	62,  // 164: gitpod.v1.OrganizationService.CreateDomainVerification:input_type -> gitpod.v1.CreateDomainVerificationRequest
+	64,  // 165: gitpod.v1.OrganizationService.GetDomainVerification:input_type -> gitpod.v1.GetDomainVerificationRequest
+	66,  // 166: gitpod.v1.OrganizationService.ListDomainVerifications:input_type -> gitpod.v1.ListDomainVerificationsRequest
+	68,  // 167: gitpod.v1.OrganizationService.VerifyDomain:input_type -> gitpod.v1.VerifyDomainRequest
+	70,  // 168: gitpod.v1.OrganizationService.DeleteDomainVerification:input_type -> gitpod.v1.DeleteDomainVerificationRequest
+	83,  // 169: gitpod.v1.OrganizationService.GetOrganizationPolicies:input_type -> gitpod.v1.GetOrganizationPoliciesRequest
+	85,  // 170: gitpod.v1.OrganizationService.UpdateOrganizationPolicies:input_type -> gitpod.v1.UpdateOrganizationPoliciesRequest
+	122, // 171: gitpod.v1.OrganizationService.GetOIDCConfig:input_type -> gitpod.v1.GetOIDCConfigRequest
+	124, // 172: gitpod.v1.OrganizationService.UpdateOIDCConfig:input_type -> gitpod.v1.UpdateOIDCConfigRequest
+	90,  // 173: gitpod.v1.OrganizationService.GetAnnouncementBanner:input_type -> gitpod.v1.GetAnnouncementBannerRequest
+	92,  // 174: gitpod.v1.OrganizationService.UpdateAnnouncementBanner:input_type -> gitpod.v1.UpdateAnnouncementBannerRequest
+	97,  // 175: gitpod.v1.OrganizationService.GetTermsOfService:input_type -> gitpod.v1.GetTermsOfServiceRequest
+	99,  // 176: gitpod.v1.OrganizationService.UpdateTermsOfService:input_type -> gitpod.v1.UpdateTermsOfServiceRequest
+	101, // 177: gitpod.v1.OrganizationService.AcceptTermsOfService:input_type -> gitpod.v1.AcceptTermsOfServiceRequest
+	104, // 178: gitpod.v1.OrganizationService.ListTermsOfServiceVersions:input_type -> gitpod.v1.ListTermsOfServiceVersionsRequest
+	107, // 179: gitpod.v1.OrganizationService.ListTermsOfServiceAcceptances:input_type -> gitpod.v1.ListTermsOfServiceAcceptancesRequest
+	109, // 180: gitpod.v1.OrganizationService.GetTermsOfServiceAcceptancesExport:input_type -> gitpod.v1.GetTermsOfServiceAcceptancesExportRequest
+	111, // 181: gitpod.v1.OrganizationService.SetStripeCustomerID:input_type -> gitpod.v1.SetStripeCustomerIDRequest
+	114, // 182: gitpod.v1.OrganizationService.CreateCustomDomain:input_type -> gitpod.v1.CreateCustomDomainRequest
+	116, // 183: gitpod.v1.OrganizationService.GetCustomDomain:input_type -> gitpod.v1.GetCustomDomainRequest
+	118, // 184: gitpod.v1.OrganizationService.UpdateCustomDomain:input_type -> gitpod.v1.UpdateCustomDomainRequest
+	120, // 185: gitpod.v1.OrganizationService.DeleteCustomDomain:input_type -> gitpod.v1.DeleteCustomDomainRequest
+	13,  // 186: gitpod.v1.OrganizationService.CreateOrganization:output_type -> gitpod.v1.CreateOrganizationResponse
+	15,  // 187: gitpod.v1.OrganizationService.JoinOrganization:output_type -> gitpod.v1.JoinOrganizationResponse
+	19,  // 188: gitpod.v1.OrganizationService.GetOrganization:output_type -> gitpod.v1.GetOrganizationResponse
+	11,  // 189: gitpod.v1.OrganizationService.UpdateOrganization:output_type -> gitpod.v1.UpdateOrganizationResponse
+	21,  // 190: gitpod.v1.OrganizationService.DeleteOrganization:output_type -> gitpod.v1.DeleteOrganizationResponse
+	23,  // 191: gitpod.v1.OrganizationService.ListMembers:output_type -> gitpod.v1.ListMembersResponse
+	25,  // 192: gitpod.v1.OrganizationService.SetRole:output_type -> gitpod.v1.SetRoleResponse
+	30,  // 193: gitpod.v1.OrganizationService.CreateOrganizationInvite:output_type -> gitpod.v1.CreateOrganizationInviteResponse
+	27,  // 194: gitpod.v1.OrganizationService.GetOrganizationInvite:output_type -> gitpod.v1.GetOrganizationInviteResponse
+	32,  // 195: gitpod.v1.OrganizationService.GetOrganizationInviteSummary:output_type -> gitpod.v1.GetOrganizationInviteSummaryResponse
+	17,  // 196: gitpod.v1.OrganizationService.LeaveOrganization:output_type -> gitpod.v1.LeaveOrganizationResponse
+	37,  // 197: gitpod.v1.OrganizationService.CreateSSOConfiguration:output_type -> gitpod.v1.CreateSSOConfigurationResponse
+	40,  // 198: gitpod.v1.OrganizationService.GetSSOConfiguration:output_type -> gitpod.v1.GetSSOConfigurationResponse
+	42,  // 199: gitpod.v1.OrganizationService.ListSSOConfigurations:output_type -> gitpod.v1.ListSSOConfigurationsResponse
+	47,  // 200: gitpod.v1.OrganizationService.DeleteSSOConfiguration:output_type -> gitpod.v1.DeleteSSOConfigurationResponse
+	45,  // 201: gitpod.v1.OrganizationService.UpdateSSOConfiguration:output_type -> gitpod.v1.UpdateSSOConfigurationResponse
+	50,  // 202: gitpod.v1.OrganizationService.CreateSCIMConfiguration:output_type -> gitpod.v1.CreateSCIMConfigurationResponse
+	52,  // 203: gitpod.v1.OrganizationService.GetSCIMConfiguration:output_type -> gitpod.v1.GetSCIMConfigurationResponse
+	54,  // 204: gitpod.v1.OrganizationService.ListSCIMConfigurations:output_type -> gitpod.v1.ListSCIMConfigurationsResponse
+	56,  // 205: gitpod.v1.OrganizationService.UpdateSCIMConfiguration:output_type -> gitpod.v1.UpdateSCIMConfigurationResponse
+	58,  // 206: gitpod.v1.OrganizationService.DeleteSCIMConfiguration:output_type -> gitpod.v1.DeleteSCIMConfigurationResponse
+	60,  // 207: gitpod.v1.OrganizationService.RegenerateSCIMToken:output_type -> gitpod.v1.RegenerateSCIMTokenResponse
+	63,  // 208: gitpod.v1.OrganizationService.CreateDomainVerification:output_type -> gitpod.v1.CreateDomainVerificationResponse
+	65,  // 209: gitpod.v1.OrganizationService.GetDomainVerification:output_type -> gitpod.v1.GetDomainVerificationResponse
+	67,  // 210: gitpod.v1.OrganizationService.ListDomainVerifications:output_type -> gitpod.v1.ListDomainVerificationsResponse
+	69,  // 211: gitpod.v1.OrganizationService.VerifyDomain:output_type -> gitpod.v1.VerifyDomainResponse
+	71,  // 212: gitpod.v1.OrganizationService.DeleteDomainVerification:output_type -> gitpod.v1.DeleteDomainVerificationResponse
+	84,  // 213: gitpod.v1.OrganizationService.GetOrganizationPolicies:output_type -> gitpod.v1.GetOrganizationPoliciesResponse
+	86,  // 214: gitpod.v1.OrganizationService.UpdateOrganizationPolicies:output_type -> gitpod.v1.UpdateOrganizationPoliciesResponse
+	123, // 215: gitpod.v1.OrganizationService.GetOIDCConfig:output_type -> gitpod.v1.GetOIDCConfigResponse
+	125, // 216: gitpod.v1.OrganizationService.UpdateOIDCConfig:output_type -> gitpod.v1.UpdateOIDCConfigResponse
+	91,  // 217: gitpod.v1.OrganizationService.GetAnnouncementBanner:output_type -> gitpod.v1.GetAnnouncementBannerResponse
+	93,  // 218: gitpod.v1.OrganizationService.UpdateAnnouncementBanner:output_type -> gitpod.v1.UpdateAnnouncementBannerResponse
+	98,  // 219: gitpod.v1.OrganizationService.GetTermsOfService:output_type -> gitpod.v1.GetTermsOfServiceResponse
+	100, // 220: gitpod.v1.OrganizationService.UpdateTermsOfService:output_type -> gitpod.v1.UpdateTermsOfServiceResponse
+	102, // 221: gitpod.v1.OrganizationService.AcceptTermsOfService:output_type -> gitpod.v1.AcceptTermsOfServiceResponse
+	105, // 222: gitpod.v1.OrganizationService.ListTermsOfServiceVersions:output_type -> gitpod.v1.ListTermsOfServiceVersionsResponse
+	108, // 223: gitpod.v1.OrganizationService.ListTermsOfServiceAcceptances:output_type -> gitpod.v1.ListTermsOfServiceAcceptancesResponse
+	110, // 224: gitpod.v1.OrganizationService.GetTermsOfServiceAcceptancesExport:output_type -> gitpod.v1.GetTermsOfServiceAcceptancesExportResponse
+	112, // 225: gitpod.v1.OrganizationService.SetStripeCustomerID:output_type -> gitpod.v1.SetStripeCustomerIDResponse
+	115, // 226: gitpod.v1.OrganizationService.CreateCustomDomain:output_type -> gitpod.v1.CreateCustomDomainResponse
+	117, // 227: gitpod.v1.OrganizationService.GetCustomDomain:output_type -> gitpod.v1.GetCustomDomainResponse
+	119, // 228: gitpod.v1.OrganizationService.UpdateCustomDomain:output_type -> gitpod.v1.UpdateCustomDomainResponse
+	121, // 229: gitpod.v1.OrganizationService.DeleteCustomDomain:output_type -> gitpod.v1.DeleteCustomDomainResponse
+	186, // [186:230] is the sub-list for method output_type
+	142, // [142:186] is the sub-list for method input_type
+	142, // [142:142] is the sub-list for extension type_name
+	142, // [142:142] is the sub-list for extension extendee
+	0,   // [0:142] is the sub-list for field type_name
 }
 
 func init() { file_gitpod_v1_organization_proto_init() }

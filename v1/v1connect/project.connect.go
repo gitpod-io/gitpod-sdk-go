@@ -282,6 +282,17 @@ type ProjectServiceClient interface {
 	//	pagination:
 	//	  pageSize: 20
 	//	```
+	//
+	// - List projects with matching annotations:
+	//
+	//	Retrieves projects that contain every specified annotation key-value pair.
+	//
+	//	```yaml
+	//	filter:
+	//	  annotations:
+	//	    example.com/source: "automation"
+	//	    example.com/purpose: "review"
+	//	```
 	ListProjects(context.Context, *connect.Request[v1.ListProjectsRequest]) (*connect.Response[v1.ListProjectsResponse], error)
 	// Deletes a project permanently.
 	//
@@ -817,6 +828,17 @@ type ProjectServiceHandler interface {
 	//	```yaml
 	//	pagination:
 	//	  pageSize: 20
+	//	```
+	//
+	// - List projects with matching annotations:
+	//
+	//	Retrieves projects that contain every specified annotation key-value pair.
+	//
+	//	```yaml
+	//	filter:
+	//	  annotations:
+	//	    example.com/source: "automation"
+	//	    example.com/purpose: "review"
 	//	```
 	ListProjects(context.Context, *connect.Request[v1.ListProjectsRequest]) (*connect.Response[v1.ListProjectsResponse], error)
 	// Deletes a project permanently.

@@ -2477,7 +2477,7 @@ const file_gitpod_v1_group_proto_rawDesc = "" +
 	"resourceId\x12@\n" +
 	"\tprincipal\x18\x03 \x01(\x0e2\x14.gitpod.v1.PrincipalB\f\xbaH\t\x82\x01\x06\x10\x01\x18\x02\x18\x05R\tprincipal\x12+\n" +
 	"\fprincipal_id\x18\x04 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\vprincipalId\"&\n" +
-	"$UnshareResourceWithPrincipalResponse*\xbd\x14\n" +
+	"$UnshareResourceWithPrincipalResponse*\xec\x14\n" +
 	"\fResourceRole\x12\x1d\n" +
 	"\x19RESOURCE_ROLE_UNSPECIFIED\x10\x00\x12\x1b\n" +
 	"\x17RESOURCE_ROLE_ORG_ADMIN\x10\x01\x12\x1c\n" +
@@ -2547,7 +2547,7 @@ const file_gitpod_v1_group_proto_rawDesc = "" +
 	"\x18RESOURCE_ROLE_TEAM_ADMIN\x10>\x12\x1d\n" +
 	"\x19RESOURCE_ROLE_TEAM_VIEWER\x10?\x12'\n" +
 	"#RESOURCE_ROLE_SECURITY_POLICY_ADMIN\x10F\x12(\n" +
-	"$RESOURCE_ROLE_SECURITY_POLICY_VIEWER\x10G\"\x04\b\"\x10\"\"\x04\b9\x109\"\x04\b:\x10:\"\x04\b;\x10;*&RESOURCE_ROLE_AGENT_EXECUTION_IDENTITY2\xd0\n" +
+	"$RESOURCE_ROLE_SECURITY_POLICY_VIEWER\x10G\"\x04\bH\x10H\"\x04\b\"\x10\"\"\x04\b9\x109\"\x04\b:\x10:\"\x04\b;\x10;*'RESOURCE_ROLE_ORG_DEFENCE_FACTORY_ADMIN*&RESOURCE_ROLE_AGENT_EXECUTION_IDENTITY2\xd0\n" +
 	"\n" +
 	"\fGroupService\x12N\n" +
 	"\vCreateGroup\x12\x1d.gitpod.v1.CreateGroupRequest\x1a\x1e.gitpod.v1.CreateGroupResponse\"\x00\x12H\n" +

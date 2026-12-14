@@ -1105,7 +1105,7 @@ const file_gitpod_v1_event_proto_rawDesc = "" +
 	"0AUDIT_LOG_ENTRY_KIND_AGENT_SECURITY_EXEC_AUDITED\x10\x02\x1a\x02\b\x01\x12(\n" +
 	"$AUDIT_LOG_ENTRY_KIND_RESOURCE_CHANGE\x10\x03\x12*\n" +
 	"&AUDIT_LOG_ENTRY_KIND_CREDENTIAL_ACCESS\x10\x04\x12)\n" +
-	"%AUDIT_LOG_ENTRY_KIND_ENVIRONMENT_VETO\x10\x05*\xd3\r\n" +
+	"%AUDIT_LOG_ENTRY_KIND_ENVIRONMENT_VETO\x10\x05*\xf0\r\n" +
 	"\fResourceType\x12\x1d\n" +
 	"\x19RESOURCE_TYPE_UNSPECIFIED\x10\x00\x12\x1d\n" +
 	"\x19RESOURCE_TYPE_ENVIRONMENT\x10\x01\x12\x18\n" +
@@ -1158,7 +1158,7 @@ const file_gitpod_v1_event_proto_rawDesc = "" +
 	"\x1dRESOURCE_TYPE_ROLE_ASSIGNMENT\x10/\x12\x1b\n" +
 	"\x17RESOURCE_TYPE_WARM_POOL\x100\x12\x1e\n" +
 	"\x1aRESOURCE_TYPE_NOTIFICATION\x101\x12!\n" +
-	"\x1dRESOURCE_TYPE_SECURITY_POLICY\x1022\x8c\x02\n" +
+	"\x1dRESOURCE_TYPE_SECURITY_POLICY\x102\"\x04\b5\x105*\x15RESOURCE_TYPE_FINDING2\x8c\x02\n" +
 	"\fEventService\x12P\n" +
 	"\vWatchEvents\x12\x1d.gitpod.v1.WatchEventsRequest\x1a\x1e.gitpod.v1.WatchEventsResponse\"\x000\x01\x12W\n" +
 	"\rListAuditLogs\x12\x1f.gitpod.v1.ListAuditLogsRequest\x1a .gitpod.v1.ListAuditLogsResponse\"\x03\x90\x02\x01\x12Q\n" +

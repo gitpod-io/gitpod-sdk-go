@@ -142,8 +142,10 @@ type CreateProjectRequest struct {
 	// prebuild_configuration defines how prebuilds are created for this project.
 	// If not set, prebuilds are disabled for the project.
 	PrebuildConfiguration *ProjectPrebuildConfiguration `protobuf:"bytes,7,opt,name=prebuild_configuration,json=prebuildConfiguration,proto3" json:"prebuild_configuration,omitempty"`
-	unknownFields         protoimpl.UnknownFields
-	sizeCache             protoimpl.SizeCache
+	// annotations are key-value pairs attached to the project metadata.
+	Annotations   map[string]string `protobuf:"bytes,9,rep,name=annotations,proto3" json:"annotations,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateProjectRequest) Reset() {
@@ -214,6 +216,13 @@ func (x *CreateProjectRequest) GetTechnicalDescription() string {
 func (x *CreateProjectRequest) GetPrebuildConfiguration() *ProjectPrebuildConfiguration {
 	if x != nil {
 		return x.PrebuildConfiguration
+	}
+	return nil
+}
+
+func (x *CreateProjectRequest) GetAnnotations() map[string]string {
+	if x != nil {
+		return x.Annotations
 	}
 	return nil
 }
@@ -561,6 +570,8 @@ type CreateProjectFromEnvironmentRequest struct {
 	Name  string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
 	// environment_id specifies the environment identifier
 	EnvironmentId string `protobuf:"bytes,2,opt,name=environment_id,json=environmentId,proto3" json:"environment_id,omitempty"`
+	// annotations are key-value pairs attached to the project metadata.
+	Annotations   map[string]string `protobuf:"bytes,3,rep,name=annotations,proto3" json:"annotations,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -607,6 +618,13 @@ func (x *CreateProjectFromEnvironmentRequest) GetEnvironmentId() string {
 		return x.EnvironmentId
 	}
 	return ""
+}
+
+func (x *CreateProjectFromEnvironmentRequest) GetAnnotations() map[string]string {
+	if x != nil {
+		return x.Annotations
+	}
+	return nil
 }
 
 type CreateProjectFromEnvironmentResponse struct {
@@ -2073,9 +2091,11 @@ type ProjectMetadata struct {
 	// name is the human readable name of the project
 	Name string `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	// creator is the identity of the project creator
-	Creator       *Subject               `protobuf:"bytes,3,opt,name=creator,proto3" json:"creator,omitempty"`
-	CreatedAt     *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt     *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	Creator   *Subject               `protobuf:"bytes,3,opt,name=creator,proto3" json:"creator,omitempty"`
+	CreatedAt *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	// annotations are key-value pairs attached to the project metadata.
+	Annotations   map[string]string `protobuf:"bytes,6,rep,name=annotations,proto3" json:"annotations,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2141,6 +2161,13 @@ func (x *ProjectMetadata) GetCreatedAt() *timestamppb.Timestamp {
 func (x *ProjectMetadata) GetUpdatedAt() *timestamppb.Timestamp {
 	if x != nil {
 		return x.UpdatedAt
+	}
+	return nil
+}
+
+func (x *ProjectMetadata) GetAnnotations() map[string]string {
+	if x != nil {
+		return x.Annotations
 	}
 	return nil
 }
@@ -2379,7 +2406,7 @@ type CreateProjectsResponse_Failure struct {
 
 func (x *CreateProjectsResponse_Failure) Reset() {
 	*x = CreateProjectsResponse_Failure{}
-	mi := &file_gitpod_v1_project_proto_msgTypes[38]
+	mi := &file_gitpod_v1_project_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2391,7 +2418,7 @@ func (x *CreateProjectsResponse_Failure) String() string {
 func (*CreateProjectsResponse_Failure) ProtoMessage() {}
 
 func (x *CreateProjectsResponse_Failure) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_project_proto_msgTypes[38]
+	mi := &file_gitpod_v1_project_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2442,7 +2469,7 @@ type UpdateProjectsResponse_Failure struct {
 
 func (x *UpdateProjectsResponse_Failure) Reset() {
 	*x = UpdateProjectsResponse_Failure{}
-	mi := &file_gitpod_v1_project_proto_msgTypes[39]
+	mi := &file_gitpod_v1_project_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2454,7 +2481,7 @@ func (x *UpdateProjectsResponse_Failure) String() string {
 func (*UpdateProjectsResponse_Failure) ProtoMessage() {}
 
 func (x *UpdateProjectsResponse_Failure) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_project_proto_msgTypes[39]
+	mi := &file_gitpod_v1_project_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2505,7 +2532,7 @@ type DeleteProjectsResponse_Failure struct {
 
 func (x *DeleteProjectsResponse_Failure) Reset() {
 	*x = DeleteProjectsResponse_Failure{}
-	mi := &file_gitpod_v1_project_proto_msgTypes[40]
+	mi := &file_gitpod_v1_project_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2517,7 +2544,7 @@ func (x *DeleteProjectsResponse_Failure) String() string {
 func (*DeleteProjectsResponse_Failure) ProtoMessage() {}
 
 func (x *DeleteProjectsResponse_Failure) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_project_proto_msgTypes[40]
+	mi := &file_gitpod_v1_project_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2567,14 +2594,17 @@ type ListProjectsRequest_Filter struct {
 	// spec_remote_uris filters the response to only projects whose initializer spec remote URI matches any of the provided URIs (exact match)
 	SpecRemoteUris []string `protobuf:"bytes,5,rep,name=spec_remote_uris,json=specRemoteUris,proto3" json:"spec_remote_uris,omitempty"`
 	// creator_ids filters the response to only projects whose creator ID matches any of the provided IDs
-	CreatorIds    []string `protobuf:"bytes,6,rep,name=creator_ids,json=creatorIds,proto3" json:"creator_ids,omitempty"`
+	CreatorIds []string `protobuf:"bytes,6,rep,name=creator_ids,json=creatorIds,proto3" json:"creator_ids,omitempty"`
+	// annotations filters by exact key-value pairs. Only projects containing
+	// all specified annotations are returned. Additional annotations are allowed.
+	Annotations   map[string]string `protobuf:"bytes,7,rep,name=annotations,proto3" json:"annotations,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListProjectsRequest_Filter) Reset() {
 	*x = ListProjectsRequest_Filter{}
-	mi := &file_gitpod_v1_project_proto_msgTypes[41]
+	mi := &file_gitpod_v1_project_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2586,7 +2616,7 @@ func (x *ListProjectsRequest_Filter) String() string {
 func (*ListProjectsRequest_Filter) ProtoMessage() {}
 
 func (x *ListProjectsRequest_Filter) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_project_proto_msgTypes[41]
+	mi := &file_gitpod_v1_project_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2644,6 +2674,13 @@ func (x *ListProjectsRequest_Filter) GetCreatorIds() []string {
 	return nil
 }
 
+func (x *ListProjectsRequest_Filter) GetAnnotations() map[string]string {
+	if x != nil {
+		return x.Annotations
+	}
+	return nil
+}
+
 type Project_UsedBy struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Subjects are the 10 most recent subjects who have used the project to create an environment
@@ -2656,7 +2693,7 @@ type Project_UsedBy struct {
 
 func (x *Project_UsedBy) Reset() {
 	*x = Project_UsedBy{}
-	mi := &file_gitpod_v1_project_proto_msgTypes[42]
+	mi := &file_gitpod_v1_project_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2668,7 +2705,7 @@ func (x *Project_UsedBy) String() string {
 func (*Project_UsedBy) ProtoMessage() {}
 
 func (x *Project_UsedBy) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_project_proto_msgTypes[42]
+	mi := &file_gitpod_v1_project_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2710,7 +2747,7 @@ type PrebuildTrigger_DailySchedule struct {
 
 func (x *PrebuildTrigger_DailySchedule) Reset() {
 	*x = PrebuildTrigger_DailySchedule{}
-	mi := &file_gitpod_v1_project_proto_msgTypes[44]
+	mi := &file_gitpod_v1_project_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2722,7 +2759,7 @@ func (x *PrebuildTrigger_DailySchedule) String() string {
 func (*PrebuildTrigger_DailySchedule) ProtoMessage() {}
 
 func (x *PrebuildTrigger_DailySchedule) ProtoReflect() protoreflect.Message {
-	mi := &file_gitpod_v1_project_proto_msgTypes[44]
+	mi := &file_gitpod_v1_project_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2749,7 +2786,7 @@ var File_gitpod_v1_project_proto protoreflect.FileDescriptor
 
 const file_gitpod_v1_project_proto_rawDesc = "" +
 	"\n" +
-	"\x17gitpod/v1/project.proto\x12\tgitpod.v1\x1a\x1bbuf/validate/validate.proto\x1a\x15gitpod/v1/count.proto\x1a\x1bgitpod/v1/environment.proto\x1a\x18gitpod/v1/identity.proto\x1a\x1agitpod/v1/pagination.proto\x1a$gitpod/v1/runner_configuration.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xd1\x04\n" +
+	"\x17gitpod/v1/project.proto\x12\tgitpod.v1\x1a\x1bbuf/validate/validate.proto\x1a\x15gitpod/v1/count.proto\x1a\x1bgitpod/v1/environment.proto\x1a\x18gitpod/v1/identity.proto\x1a\x1agitpod/v1/pagination.proto\x1a$gitpod/v1/runner_configuration.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x84\x06\n" +
 	"\x14CreateProjectRequest\x12\x1d\n" +
 	"\x04name\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18PR\x04name\x12K\n" +
 	"\vinitializer\x18\x02 \x01(\v2!.gitpod.v1.EnvironmentInitializerB\x06\xbaH\x03\xc8\x01\x01R\vinitializer\x12\x93\x01\n" +
@@ -2758,7 +2795,11 @@ const file_gitpod_v1_project_proto_rawDesc = "" +
 	"\x15automations_file_path\x18\x05 \x01(\tB]\xbaHZ\xba\x01W\n" +
 	"\rrelative_path\x12*path must not be absolute (start with a /)\x1a\x1athis.matches('^$|^[^/].*')R\x13automationsFilePath\x12=\n" +
 	"\x15technical_description\x18\x06 \x01(\tB\b\xbaH\x05r\x03\x18\x80@R\x14technicalDescription\x12^\n" +
-	"\x16prebuild_configuration\x18\a \x01(\v2'.gitpod.v1.ProjectPrebuildConfigurationR\x15prebuildConfigurationJ\x04\b\x03\x10\x04\"E\n" +
+	"\x16prebuild_configuration\x18\a \x01(\v2'.gitpod.v1.ProjectPrebuildConfigurationR\x15prebuildConfiguration\x12R\n" +
+	"\vannotations\x18\t \x03(\v20.gitpod.v1.CreateProjectRequest.AnnotationsEntryR\vannotations\x1a>\n" +
+	"\x10AnnotationsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01J\x04\b\x03\x10\x04J\x04\b\b\x10\tR\x17defence_factory_enabled\"E\n" +
 	"\x15CreateProjectResponse\x12,\n" +
 	"\aproject\x18\x01 \x01(\v2\x12.gitpod.v1.ProjectR\aproject\"`\n" +
 	"\x15CreateProjectsRequest\x12G\n" +
@@ -2792,17 +2833,21 @@ const file_gitpod_v1_project_proto_rawDesc = "" +
 	"\x05index\x18\x01 \x01(\x05R\x05index\x12\x1d\n" +
 	"\n" +
 	"project_id\x18\x02 \x01(\tR\tprojectId\x12\x14\n" +
-	"\x05error\x18\x03 \x01(\tR\x05error\"u\n" +
+	"\x05error\x18\x03 \x01(\tR\x05error\"\x98\x02\n" +
 	"#CreateProjectFromEnvironmentRequest\x12\x1d\n" +
 	"\x04name\x18\x01 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18PR\x04name\x12/\n" +
-	"\x0eenvironment_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\renvironmentId\"T\n" +
+	"\x0eenvironment_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\renvironmentId\x12a\n" +
+	"\vannotations\x18\x03 \x03(\v2?.gitpod.v1.CreateProjectFromEnvironmentRequest.AnnotationsEntryR\vannotations\x1a>\n" +
+	"\x10AnnotationsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"T\n" +
 	"$CreateProjectFromEnvironmentResponse\x12,\n" +
 	"\aproject\x18\x01 \x01(\v2\x12.gitpod.v1.ProjectR\aproject\"<\n" +
 	"\x11GetProjectRequest\x12'\n" +
 	"\n" +
 	"project_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\tprojectId\"B\n" +
 	"\x12GetProjectResponse\x12,\n" +
-	"\aproject\x18\x01 \x01(\v2\x12.gitpod.v1.ProjectR\aproject\"\x80\a\n" +
+	"\aproject\x18\x01 \x01(\v2\x12.gitpod.v1.ProjectR\aproject\"\x9f\a\n" +
 	"\x14UpdateProjectRequest\x12'\n" +
 	"\n" +
 	"project_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\tprojectId\x12\"\n" +
@@ -2821,16 +2866,17 @@ const file_gitpod_v1_project_proto_rawDesc = "" +
 	"\x16_automations_file_pathB\x18\n" +
 	"\x16_technical_descriptionB\x19\n" +
 	"\x17_prebuild_configurationB\x16\n" +
-	"\x14_recommended_editorsJ\x04\b\x03\x10\x04\"E\n" +
+	"\x14_recommended_editorsJ\x04\b\x03\x10\x04J\x04\b\n" +
+	"\x10\vR\x17defence_factory_enabled\"E\n" +
 	"\x15UpdateProjectResponse\x12,\n" +
-	"\aproject\x18\x01 \x01(\v2\x12.gitpod.v1.ProjectR\aproject\"\xb9\x04\n" +
+	"\aproject\x18\x01 \x01(\v2\x12.gitpod.v1.ProjectR\aproject\"\xd3\x05\n" +
 	"\x13ListProjectsRequest\x12<\n" +
 	"\n" +
 	"pagination\x18\x01 \x01(\v2\x1c.gitpod.v1.PaginationRequestR\n" +
 	"pagination\x12=\n" +
 	"\x06filter\x18\x02 \x01(\v2%.gitpod.v1.ListProjectsRequest.FilterR\x06filter\x12#\n" +
 	"\x04sort\x18\x03 \x01(\v2\x0f.gitpod.v1.SortR\x04sort\x12-\n" +
-	"\x05count\x18\x04 \x01(\v2\x17.gitpod.v1.CountRequestR\x05count\x1a\xd0\x02\n" +
+	"\x05count\x18\x04 \x01(\v2\x17.gitpod.v1.CountRequestR\x05count\x1a\xea\x03\n" +
 	"\x06Filter\x122\n" +
 	"\vproject_ids\x18\x01 \x03(\tB\x11\xbaH\x0e\x92\x01\v\b\x00\x10\x19\"\x05r\x03\xb0\x01\x01R\n" +
 	"projectIds\x12\"\n" +
@@ -2841,7 +2887,11 @@ const file_gitpod_v1_project_proto_rawDesc = "" +
 	"\frunner_kinds\x18\x04 \x03(\x0e2\x15.gitpod.v1.RunnerKindB\x11\xbaH\x0e\x92\x01\v\b\x00\x10\x19\"\x05\x82\x01\x02\x10\x01R\vrunnerKinds\x12;\n" +
 	"\x10spec_remote_uris\x18\x05 \x03(\tB\x11\xbaH\x0e\x92\x01\v\b\x00\x10\x19\"\x05r\x03\x88\x01\x01R\x0especRemoteUris\x122\n" +
 	"\vcreator_ids\x18\x06 \x03(\tB\x11\xbaH\x0e\x92\x01\v\b\x00\x10\x19\"\x05r\x03\xb0\x01\x01R\n" +
-	"creatorIds\"\xb5\x01\n" +
+	"creatorIds\x12X\n" +
+	"\vannotations\x18\a \x03(\v26.gitpod.v1.ListProjectsRequest.Filter.AnnotationsEntryR\vannotations\x1a>\n" +
+	"\x10AnnotationsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"\xb5\x01\n" +
 	"\x14ListProjectsResponse\x12=\n" +
 	"\n" +
 	"pagination\x18\x01 \x01(\v2\x1d.gitpod.v1.PaginationResponseR\n" +
@@ -2898,7 +2948,7 @@ const file_gitpod_v1_project_proto_rawDesc = "" +
 	"project_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\tprojectId\x12n\n" +
 	"\x1bproject_environment_classes\x18\x02 \x03(\v2\".gitpod.v1.ProjectEnvironmentClassB\n" +
 	"\xbaH\a\x92\x01\x04\b\x01\x10\x1eR\x19projectEnvironmentClasses\")\n" +
-	"'UpdateProjectEnvironmentClassesResponse\"\xf2\x06\n" +
+	"'UpdateProjectEnvironmentClassesResponse\"\x91\a\n" +
 	"\aProject\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x126\n" +
 	"\bmetadata\x18\x02 \x01(\v2\x1a.gitpod.v1.ProjectMetadataR\bmetadata\x12C\n" +
@@ -2915,7 +2965,7 @@ const file_gitpod_v1_project_proto_rawDesc = "" +
 	"\x13recommended_editors\x18\f \x01(\v2\x1d.gitpod.v1.RecommendedEditorsR\x12recommendedEditors\x1a_\n" +
 	"\x06UsedBy\x12.\n" +
 	"\bsubjects\x18\x04 \x03(\v2\x12.gitpod.v1.SubjectR\bsubjects\x12%\n" +
-	"\x0etotal_subjects\x18\x03 \x01(\x05R\rtotalSubjects\"\xb1\x01\n" +
+	"\x0etotal_subjects\x18\x03 \x01(\x05R\rtotalSubjectsJ\x04\b\r\x10\x0eR\x17defence_factory_enabled\"\xb1\x01\n" +
 	"\x12RecommendedEditors\x12D\n" +
 	"\aeditors\x18\x01 \x03(\v2*.gitpod.v1.RecommendedEditors.EditorsEntryR\aeditors\x1aU\n" +
 	"\fEditorsEntry\x12\x10\n" +
@@ -2927,7 +2977,7 @@ const file_gitpod_v1_project_proto_rawDesc = "" +
 	"\flocal_runner\x18\x01 \x01(\bH\x00R\vlocalRunner\x12<\n" +
 	"\x14environment_class_id\x18\x02 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01H\x00R\x12environmentClassId\x12\x14\n" +
 	"\x05order\x18\x03 \x01(\x05R\x05orderB\x13\n" +
-	"\x11environment_class\"\x87\x02\n" +
+	"\x11environment_class\"\x96\x03\n" +
 	"\x0fProjectMetadata\x121\n" +
 	"\x0forganization_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x0eorganizationId\x12\x1d\n" +
 	"\x04name\x18\x02 \x01(\tB\t\xbaH\x06r\x04\x10\x01\x18PR\x04name\x12,\n" +
@@ -2935,7 +2985,11 @@ const file_gitpod_v1_project_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"`\n" +
+	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12M\n" +
+	"\vannotations\x18\x06 \x03(\v2+.gitpod.v1.ProjectMetadata.AnnotationsEntryR\vannotations\x1a>\n" +
+	"\x10AnnotationsEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\"`\n" +
 	"\rProjectPolicy\x12#\n" +
 	"\bgroup_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\agroupId\x12*\n" +
 	"\x04role\x18\x02 \x01(\x0e2\x16.gitpod.v1.ProjectRoleR\x04role\"\xe0\x02\n" +
@@ -2993,7 +3047,7 @@ func file_gitpod_v1_project_proto_rawDescGZIP() []byte {
 }
 
 var file_gitpod_v1_project_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_gitpod_v1_project_proto_msgTypes = make([]protoimpl.MessageInfo, 45)
+var file_gitpod_v1_project_proto_msgTypes = make([]protoimpl.MessageInfo, 49)
 var file_gitpod_v1_project_proto_goTypes = []any{
 	(ProjectPhase)(0),                               // 0: gitpod.v1.ProjectPhase
 	(ProjectRole)(0),                                // 1: gitpod.v1.ProjectRole
@@ -3035,114 +3089,122 @@ var file_gitpod_v1_project_proto_goTypes = []any{
 	(*ProjectPolicy)(nil),                           // 37: gitpod.v1.ProjectPolicy
 	(*ProjectPrebuildConfiguration)(nil),            // 38: gitpod.v1.ProjectPrebuildConfiguration
 	(*PrebuildTrigger)(nil),                         // 39: gitpod.v1.PrebuildTrigger
-	(*CreateProjectsResponse_Failure)(nil),          // 40: gitpod.v1.CreateProjectsResponse.Failure
-	(*UpdateProjectsResponse_Failure)(nil),          // 41: gitpod.v1.UpdateProjectsResponse.Failure
-	(*DeleteProjectsResponse_Failure)(nil),          // 42: gitpod.v1.DeleteProjectsResponse.Failure
-	(*ListProjectsRequest_Filter)(nil),              // 43: gitpod.v1.ListProjectsRequest.Filter
-	(*Project_UsedBy)(nil),                          // 44: gitpod.v1.Project.UsedBy
-	nil,                                             // 45: gitpod.v1.RecommendedEditors.EditorsEntry
-	(*PrebuildTrigger_DailySchedule)(nil),           // 46: gitpod.v1.PrebuildTrigger.DailySchedule
-	(*EnvironmentInitializer)(nil),                  // 47: gitpod.v1.EnvironmentInitializer
-	(*PaginationRequest)(nil),                       // 48: gitpod.v1.PaginationRequest
-	(*Sort)(nil),                                    // 49: gitpod.v1.Sort
-	(*CountRequest)(nil),                            // 50: gitpod.v1.CountRequest
-	(*PaginationResponse)(nil),                      // 51: gitpod.v1.PaginationResponse
-	(*CountResponse)(nil),                           // 52: gitpod.v1.CountResponse
-	(*Subject)(nil),                                 // 53: gitpod.v1.Subject
-	(*timestamppb.Timestamp)(nil),                   // 54: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),                     // 55: google.protobuf.Duration
-	(RunnerKind)(0),                                 // 56: gitpod.v1.RunnerKind
+	nil,                                             // 40: gitpod.v1.CreateProjectRequest.AnnotationsEntry
+	(*CreateProjectsResponse_Failure)(nil),          // 41: gitpod.v1.CreateProjectsResponse.Failure
+	(*UpdateProjectsResponse_Failure)(nil),          // 42: gitpod.v1.UpdateProjectsResponse.Failure
+	(*DeleteProjectsResponse_Failure)(nil),          // 43: gitpod.v1.DeleteProjectsResponse.Failure
+	nil,                                             // 44: gitpod.v1.CreateProjectFromEnvironmentRequest.AnnotationsEntry
+	(*ListProjectsRequest_Filter)(nil),              // 45: gitpod.v1.ListProjectsRequest.Filter
+	nil,                                             // 46: gitpod.v1.ListProjectsRequest.Filter.AnnotationsEntry
+	(*Project_UsedBy)(nil),                          // 47: gitpod.v1.Project.UsedBy
+	nil,                                             // 48: gitpod.v1.RecommendedEditors.EditorsEntry
+	nil,                                             // 49: gitpod.v1.ProjectMetadata.AnnotationsEntry
+	(*PrebuildTrigger_DailySchedule)(nil),           // 50: gitpod.v1.PrebuildTrigger.DailySchedule
+	(*EnvironmentInitializer)(nil),                  // 51: gitpod.v1.EnvironmentInitializer
+	(*PaginationRequest)(nil),                       // 52: gitpod.v1.PaginationRequest
+	(*Sort)(nil),                                    // 53: gitpod.v1.Sort
+	(*CountRequest)(nil),                            // 54: gitpod.v1.CountRequest
+	(*PaginationResponse)(nil),                      // 55: gitpod.v1.PaginationResponse
+	(*CountResponse)(nil),                           // 56: gitpod.v1.CountResponse
+	(*Subject)(nil),                                 // 57: gitpod.v1.Subject
+	(*timestamppb.Timestamp)(nil),                   // 58: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),                     // 59: google.protobuf.Duration
+	(RunnerKind)(0),                                 // 60: gitpod.v1.RunnerKind
 }
 var file_gitpod_v1_project_proto_depIdxs = []int32{
-	47, // 0: gitpod.v1.CreateProjectRequest.initializer:type_name -> gitpod.v1.EnvironmentInitializer
+	51, // 0: gitpod.v1.CreateProjectRequest.initializer:type_name -> gitpod.v1.EnvironmentInitializer
 	38, // 1: gitpod.v1.CreateProjectRequest.prebuild_configuration:type_name -> gitpod.v1.ProjectPrebuildConfiguration
-	32, // 2: gitpod.v1.CreateProjectResponse.project:type_name -> gitpod.v1.Project
-	2,  // 3: gitpod.v1.CreateProjectsRequest.projects:type_name -> gitpod.v1.CreateProjectRequest
-	32, // 4: gitpod.v1.CreateProjectsResponse.created_projects:type_name -> gitpod.v1.Project
-	40, // 5: gitpod.v1.CreateProjectsResponse.failed_projects:type_name -> gitpod.v1.CreateProjectsResponse.Failure
-	14, // 6: gitpod.v1.UpdateProjectsRequest.projects:type_name -> gitpod.v1.UpdateProjectRequest
-	32, // 7: gitpod.v1.UpdateProjectsResponse.updated_projects:type_name -> gitpod.v1.Project
-	41, // 8: gitpod.v1.UpdateProjectsResponse.failed_projects:type_name -> gitpod.v1.UpdateProjectsResponse.Failure
-	42, // 9: gitpod.v1.DeleteProjectsResponse.failed_projects:type_name -> gitpod.v1.DeleteProjectsResponse.Failure
-	32, // 10: gitpod.v1.CreateProjectFromEnvironmentResponse.project:type_name -> gitpod.v1.Project
-	32, // 11: gitpod.v1.GetProjectResponse.project:type_name -> gitpod.v1.Project
-	47, // 12: gitpod.v1.UpdateProjectRequest.initializer:type_name -> gitpod.v1.EnvironmentInitializer
-	38, // 13: gitpod.v1.UpdateProjectRequest.prebuild_configuration:type_name -> gitpod.v1.ProjectPrebuildConfiguration
-	33, // 14: gitpod.v1.UpdateProjectRequest.recommended_editors:type_name -> gitpod.v1.RecommendedEditors
-	32, // 15: gitpod.v1.UpdateProjectResponse.project:type_name -> gitpod.v1.Project
-	48, // 16: gitpod.v1.ListProjectsRequest.pagination:type_name -> gitpod.v1.PaginationRequest
-	43, // 17: gitpod.v1.ListProjectsRequest.filter:type_name -> gitpod.v1.ListProjectsRequest.Filter
-	49, // 18: gitpod.v1.ListProjectsRequest.sort:type_name -> gitpod.v1.Sort
-	50, // 19: gitpod.v1.ListProjectsRequest.count:type_name -> gitpod.v1.CountRequest
-	51, // 20: gitpod.v1.ListProjectsResponse.pagination:type_name -> gitpod.v1.PaginationResponse
-	32, // 21: gitpod.v1.ListProjectsResponse.projects:type_name -> gitpod.v1.Project
-	52, // 22: gitpod.v1.ListProjectsResponse.count:type_name -> gitpod.v1.CountResponse
-	48, // 23: gitpod.v1.ListProjectPoliciesRequest.pagination:type_name -> gitpod.v1.PaginationRequest
-	51, // 24: gitpod.v1.ListProjectPoliciesResponse.pagination:type_name -> gitpod.v1.PaginationResponse
-	37, // 25: gitpod.v1.ListProjectPoliciesResponse.policies:type_name -> gitpod.v1.ProjectPolicy
-	1,  // 26: gitpod.v1.CreateProjectPolicyRequest.role:type_name -> gitpod.v1.ProjectRole
-	37, // 27: gitpod.v1.CreateProjectPolicyResponse.policy:type_name -> gitpod.v1.ProjectPolicy
-	1,  // 28: gitpod.v1.UpdateProjectPolicyRequest.role:type_name -> gitpod.v1.ProjectRole
-	37, // 29: gitpod.v1.UpdateProjectPolicyResponse.policy:type_name -> gitpod.v1.ProjectPolicy
-	48, // 30: gitpod.v1.ListProjectEnvironmentClassesRequest.pagination:type_name -> gitpod.v1.PaginationRequest
-	51, // 31: gitpod.v1.ListProjectEnvironmentClassesResponse.pagination:type_name -> gitpod.v1.PaginationResponse
-	35, // 32: gitpod.v1.ListProjectEnvironmentClassesResponse.project_environment_classes:type_name -> gitpod.v1.ProjectEnvironmentClass
-	35, // 33: gitpod.v1.UpdateProjectEnvironmentClassesRequest.project_environment_classes:type_name -> gitpod.v1.ProjectEnvironmentClass
-	36, // 34: gitpod.v1.Project.metadata:type_name -> gitpod.v1.ProjectMetadata
-	47, // 35: gitpod.v1.Project.initializer:type_name -> gitpod.v1.EnvironmentInitializer
-	35, // 36: gitpod.v1.Project.environment_class:type_name -> gitpod.v1.ProjectEnvironmentClass
-	35, // 37: gitpod.v1.Project.environment_classes:type_name -> gitpod.v1.ProjectEnvironmentClass
-	44, // 38: gitpod.v1.Project.used_by:type_name -> gitpod.v1.Project.UsedBy
-	38, // 39: gitpod.v1.Project.prebuild_configuration:type_name -> gitpod.v1.ProjectPrebuildConfiguration
-	0,  // 40: gitpod.v1.Project.desired_phase:type_name -> gitpod.v1.ProjectPhase
-	33, // 41: gitpod.v1.Project.recommended_editors:type_name -> gitpod.v1.RecommendedEditors
-	45, // 42: gitpod.v1.RecommendedEditors.editors:type_name -> gitpod.v1.RecommendedEditors.EditorsEntry
-	53, // 43: gitpod.v1.ProjectMetadata.creator:type_name -> gitpod.v1.Subject
-	54, // 44: gitpod.v1.ProjectMetadata.created_at:type_name -> google.protobuf.Timestamp
-	54, // 45: gitpod.v1.ProjectMetadata.updated_at:type_name -> google.protobuf.Timestamp
-	1,  // 46: gitpod.v1.ProjectPolicy.role:type_name -> gitpod.v1.ProjectRole
-	55, // 47: gitpod.v1.ProjectPrebuildConfiguration.timeout:type_name -> google.protobuf.Duration
-	39, // 48: gitpod.v1.ProjectPrebuildConfiguration.trigger:type_name -> gitpod.v1.PrebuildTrigger
-	53, // 49: gitpod.v1.ProjectPrebuildConfiguration.executor:type_name -> gitpod.v1.Subject
-	46, // 50: gitpod.v1.PrebuildTrigger.daily_schedule:type_name -> gitpod.v1.PrebuildTrigger.DailySchedule
-	56, // 51: gitpod.v1.ListProjectsRequest.Filter.runner_kinds:type_name -> gitpod.v1.RunnerKind
-	53, // 52: gitpod.v1.Project.UsedBy.subjects:type_name -> gitpod.v1.Subject
-	34, // 53: gitpod.v1.RecommendedEditors.EditorsEntry.value:type_name -> gitpod.v1.EditorVersions
-	2,  // 54: gitpod.v1.ProjectService.CreateProject:input_type -> gitpod.v1.CreateProjectRequest
-	4,  // 55: gitpod.v1.ProjectService.CreateProjects:input_type -> gitpod.v1.CreateProjectsRequest
-	6,  // 56: gitpod.v1.ProjectService.UpdateProjects:input_type -> gitpod.v1.UpdateProjectsRequest
-	8,  // 57: gitpod.v1.ProjectService.DeleteProjects:input_type -> gitpod.v1.DeleteProjectsRequest
-	10, // 58: gitpod.v1.ProjectService.CreateProjectFromEnvironment:input_type -> gitpod.v1.CreateProjectFromEnvironmentRequest
-	12, // 59: gitpod.v1.ProjectService.GetProject:input_type -> gitpod.v1.GetProjectRequest
-	14, // 60: gitpod.v1.ProjectService.UpdateProject:input_type -> gitpod.v1.UpdateProjectRequest
-	16, // 61: gitpod.v1.ProjectService.ListProjects:input_type -> gitpod.v1.ListProjectsRequest
-	18, // 62: gitpod.v1.ProjectService.DeleteProject:input_type -> gitpod.v1.DeleteProjectRequest
-	20, // 63: gitpod.v1.ProjectService.ListProjectPolicies:input_type -> gitpod.v1.ListProjectPoliciesRequest
-	22, // 64: gitpod.v1.ProjectService.CreateProjectPolicy:input_type -> gitpod.v1.CreateProjectPolicyRequest
-	26, // 65: gitpod.v1.ProjectService.DeleteProjectPolicy:input_type -> gitpod.v1.DeleteProjectPolicyRequest
-	24, // 66: gitpod.v1.ProjectService.UpdateProjectPolicy:input_type -> gitpod.v1.UpdateProjectPolicyRequest
-	28, // 67: gitpod.v1.ProjectService.ListProjectEnvironmentClasses:input_type -> gitpod.v1.ListProjectEnvironmentClassesRequest
-	30, // 68: gitpod.v1.ProjectService.UpdateProjectEnvironmentClasses:input_type -> gitpod.v1.UpdateProjectEnvironmentClassesRequest
-	3,  // 69: gitpod.v1.ProjectService.CreateProject:output_type -> gitpod.v1.CreateProjectResponse
-	5,  // 70: gitpod.v1.ProjectService.CreateProjects:output_type -> gitpod.v1.CreateProjectsResponse
-	7,  // 71: gitpod.v1.ProjectService.UpdateProjects:output_type -> gitpod.v1.UpdateProjectsResponse
-	9,  // 72: gitpod.v1.ProjectService.DeleteProjects:output_type -> gitpod.v1.DeleteProjectsResponse
-	11, // 73: gitpod.v1.ProjectService.CreateProjectFromEnvironment:output_type -> gitpod.v1.CreateProjectFromEnvironmentResponse
-	13, // 74: gitpod.v1.ProjectService.GetProject:output_type -> gitpod.v1.GetProjectResponse
-	15, // 75: gitpod.v1.ProjectService.UpdateProject:output_type -> gitpod.v1.UpdateProjectResponse
-	17, // 76: gitpod.v1.ProjectService.ListProjects:output_type -> gitpod.v1.ListProjectsResponse
-	19, // 77: gitpod.v1.ProjectService.DeleteProject:output_type -> gitpod.v1.DeleteProjectResponse
-	21, // 78: gitpod.v1.ProjectService.ListProjectPolicies:output_type -> gitpod.v1.ListProjectPoliciesResponse
-	23, // 79: gitpod.v1.ProjectService.CreateProjectPolicy:output_type -> gitpod.v1.CreateProjectPolicyResponse
-	27, // 80: gitpod.v1.ProjectService.DeleteProjectPolicy:output_type -> gitpod.v1.DeleteProjectPolicyResponse
-	25, // 81: gitpod.v1.ProjectService.UpdateProjectPolicy:output_type -> gitpod.v1.UpdateProjectPolicyResponse
-	29, // 82: gitpod.v1.ProjectService.ListProjectEnvironmentClasses:output_type -> gitpod.v1.ListProjectEnvironmentClassesResponse
-	31, // 83: gitpod.v1.ProjectService.UpdateProjectEnvironmentClasses:output_type -> gitpod.v1.UpdateProjectEnvironmentClassesResponse
-	69, // [69:84] is the sub-list for method output_type
-	54, // [54:69] is the sub-list for method input_type
-	54, // [54:54] is the sub-list for extension type_name
-	54, // [54:54] is the sub-list for extension extendee
-	0,  // [0:54] is the sub-list for field type_name
+	40, // 2: gitpod.v1.CreateProjectRequest.annotations:type_name -> gitpod.v1.CreateProjectRequest.AnnotationsEntry
+	32, // 3: gitpod.v1.CreateProjectResponse.project:type_name -> gitpod.v1.Project
+	2,  // 4: gitpod.v1.CreateProjectsRequest.projects:type_name -> gitpod.v1.CreateProjectRequest
+	32, // 5: gitpod.v1.CreateProjectsResponse.created_projects:type_name -> gitpod.v1.Project
+	41, // 6: gitpod.v1.CreateProjectsResponse.failed_projects:type_name -> gitpod.v1.CreateProjectsResponse.Failure
+	14, // 7: gitpod.v1.UpdateProjectsRequest.projects:type_name -> gitpod.v1.UpdateProjectRequest
+	32, // 8: gitpod.v1.UpdateProjectsResponse.updated_projects:type_name -> gitpod.v1.Project
+	42, // 9: gitpod.v1.UpdateProjectsResponse.failed_projects:type_name -> gitpod.v1.UpdateProjectsResponse.Failure
+	43, // 10: gitpod.v1.DeleteProjectsResponse.failed_projects:type_name -> gitpod.v1.DeleteProjectsResponse.Failure
+	44, // 11: gitpod.v1.CreateProjectFromEnvironmentRequest.annotations:type_name -> gitpod.v1.CreateProjectFromEnvironmentRequest.AnnotationsEntry
+	32, // 12: gitpod.v1.CreateProjectFromEnvironmentResponse.project:type_name -> gitpod.v1.Project
+	32, // 13: gitpod.v1.GetProjectResponse.project:type_name -> gitpod.v1.Project
+	51, // 14: gitpod.v1.UpdateProjectRequest.initializer:type_name -> gitpod.v1.EnvironmentInitializer
+	38, // 15: gitpod.v1.UpdateProjectRequest.prebuild_configuration:type_name -> gitpod.v1.ProjectPrebuildConfiguration
+	33, // 16: gitpod.v1.UpdateProjectRequest.recommended_editors:type_name -> gitpod.v1.RecommendedEditors
+	32, // 17: gitpod.v1.UpdateProjectResponse.project:type_name -> gitpod.v1.Project
+	52, // 18: gitpod.v1.ListProjectsRequest.pagination:type_name -> gitpod.v1.PaginationRequest
+	45, // 19: gitpod.v1.ListProjectsRequest.filter:type_name -> gitpod.v1.ListProjectsRequest.Filter
+	53, // 20: gitpod.v1.ListProjectsRequest.sort:type_name -> gitpod.v1.Sort
+	54, // 21: gitpod.v1.ListProjectsRequest.count:type_name -> gitpod.v1.CountRequest
+	55, // 22: gitpod.v1.ListProjectsResponse.pagination:type_name -> gitpod.v1.PaginationResponse
+	32, // 23: gitpod.v1.ListProjectsResponse.projects:type_name -> gitpod.v1.Project
+	56, // 24: gitpod.v1.ListProjectsResponse.count:type_name -> gitpod.v1.CountResponse
+	52, // 25: gitpod.v1.ListProjectPoliciesRequest.pagination:type_name -> gitpod.v1.PaginationRequest
+	55, // 26: gitpod.v1.ListProjectPoliciesResponse.pagination:type_name -> gitpod.v1.PaginationResponse
+	37, // 27: gitpod.v1.ListProjectPoliciesResponse.policies:type_name -> gitpod.v1.ProjectPolicy
+	1,  // 28: gitpod.v1.CreateProjectPolicyRequest.role:type_name -> gitpod.v1.ProjectRole
+	37, // 29: gitpod.v1.CreateProjectPolicyResponse.policy:type_name -> gitpod.v1.ProjectPolicy
+	1,  // 30: gitpod.v1.UpdateProjectPolicyRequest.role:type_name -> gitpod.v1.ProjectRole
+	37, // 31: gitpod.v1.UpdateProjectPolicyResponse.policy:type_name -> gitpod.v1.ProjectPolicy
+	52, // 32: gitpod.v1.ListProjectEnvironmentClassesRequest.pagination:type_name -> gitpod.v1.PaginationRequest
+	55, // 33: gitpod.v1.ListProjectEnvironmentClassesResponse.pagination:type_name -> gitpod.v1.PaginationResponse
+	35, // 34: gitpod.v1.ListProjectEnvironmentClassesResponse.project_environment_classes:type_name -> gitpod.v1.ProjectEnvironmentClass
+	35, // 35: gitpod.v1.UpdateProjectEnvironmentClassesRequest.project_environment_classes:type_name -> gitpod.v1.ProjectEnvironmentClass
+	36, // 36: gitpod.v1.Project.metadata:type_name -> gitpod.v1.ProjectMetadata
+	51, // 37: gitpod.v1.Project.initializer:type_name -> gitpod.v1.EnvironmentInitializer
+	35, // 38: gitpod.v1.Project.environment_class:type_name -> gitpod.v1.ProjectEnvironmentClass
+	35, // 39: gitpod.v1.Project.environment_classes:type_name -> gitpod.v1.ProjectEnvironmentClass
+	47, // 40: gitpod.v1.Project.used_by:type_name -> gitpod.v1.Project.UsedBy
+	38, // 41: gitpod.v1.Project.prebuild_configuration:type_name -> gitpod.v1.ProjectPrebuildConfiguration
+	0,  // 42: gitpod.v1.Project.desired_phase:type_name -> gitpod.v1.ProjectPhase
+	33, // 43: gitpod.v1.Project.recommended_editors:type_name -> gitpod.v1.RecommendedEditors
+	48, // 44: gitpod.v1.RecommendedEditors.editors:type_name -> gitpod.v1.RecommendedEditors.EditorsEntry
+	57, // 45: gitpod.v1.ProjectMetadata.creator:type_name -> gitpod.v1.Subject
+	58, // 46: gitpod.v1.ProjectMetadata.created_at:type_name -> google.protobuf.Timestamp
+	58, // 47: gitpod.v1.ProjectMetadata.updated_at:type_name -> google.protobuf.Timestamp
+	49, // 48: gitpod.v1.ProjectMetadata.annotations:type_name -> gitpod.v1.ProjectMetadata.AnnotationsEntry
+	1,  // 49: gitpod.v1.ProjectPolicy.role:type_name -> gitpod.v1.ProjectRole
+	59, // 50: gitpod.v1.ProjectPrebuildConfiguration.timeout:type_name -> google.protobuf.Duration
+	39, // 51: gitpod.v1.ProjectPrebuildConfiguration.trigger:type_name -> gitpod.v1.PrebuildTrigger
+	57, // 52: gitpod.v1.ProjectPrebuildConfiguration.executor:type_name -> gitpod.v1.Subject
+	50, // 53: gitpod.v1.PrebuildTrigger.daily_schedule:type_name -> gitpod.v1.PrebuildTrigger.DailySchedule
+	60, // 54: gitpod.v1.ListProjectsRequest.Filter.runner_kinds:type_name -> gitpod.v1.RunnerKind
+	46, // 55: gitpod.v1.ListProjectsRequest.Filter.annotations:type_name -> gitpod.v1.ListProjectsRequest.Filter.AnnotationsEntry
+	57, // 56: gitpod.v1.Project.UsedBy.subjects:type_name -> gitpod.v1.Subject
+	34, // 57: gitpod.v1.RecommendedEditors.EditorsEntry.value:type_name -> gitpod.v1.EditorVersions
+	2,  // 58: gitpod.v1.ProjectService.CreateProject:input_type -> gitpod.v1.CreateProjectRequest
+	4,  // 59: gitpod.v1.ProjectService.CreateProjects:input_type -> gitpod.v1.CreateProjectsRequest
+	6,  // 60: gitpod.v1.ProjectService.UpdateProjects:input_type -> gitpod.v1.UpdateProjectsRequest
+	8,  // 61: gitpod.v1.ProjectService.DeleteProjects:input_type -> gitpod.v1.DeleteProjectsRequest
+	10, // 62: gitpod.v1.ProjectService.CreateProjectFromEnvironment:input_type -> gitpod.v1.CreateProjectFromEnvironmentRequest
+	12, // 63: gitpod.v1.ProjectService.GetProject:input_type -> gitpod.v1.GetProjectRequest
+	14, // 64: gitpod.v1.ProjectService.UpdateProject:input_type -> gitpod.v1.UpdateProjectRequest
+	16, // 65: gitpod.v1.ProjectService.ListProjects:input_type -> gitpod.v1.ListProjectsRequest
+	18, // 66: gitpod.v1.ProjectService.DeleteProject:input_type -> gitpod.v1.DeleteProjectRequest
+	20, // 67: gitpod.v1.ProjectService.ListProjectPolicies:input_type -> gitpod.v1.ListProjectPoliciesRequest
+	22, // 68: gitpod.v1.ProjectService.CreateProjectPolicy:input_type -> gitpod.v1.CreateProjectPolicyRequest
+	26, // 69: gitpod.v1.ProjectService.DeleteProjectPolicy:input_type -> gitpod.v1.DeleteProjectPolicyRequest
+	24, // 70: gitpod.v1.ProjectService.UpdateProjectPolicy:input_type -> gitpod.v1.UpdateProjectPolicyRequest
+	28, // 71: gitpod.v1.ProjectService.ListProjectEnvironmentClasses:input_type -> gitpod.v1.ListProjectEnvironmentClassesRequest
+	30, // 72: gitpod.v1.ProjectService.UpdateProjectEnvironmentClasses:input_type -> gitpod.v1.UpdateProjectEnvironmentClassesRequest
+	3,  // 73: gitpod.v1.ProjectService.CreateProject:output_type -> gitpod.v1.CreateProjectResponse
+	5,  // 74: gitpod.v1.ProjectService.CreateProjects:output_type -> gitpod.v1.CreateProjectsResponse
+	7,  // 75: gitpod.v1.ProjectService.UpdateProjects:output_type -> gitpod.v1.UpdateProjectsResponse
+	9,  // 76: gitpod.v1.ProjectService.DeleteProjects:output_type -> gitpod.v1.DeleteProjectsResponse
+	11, // 77: gitpod.v1.ProjectService.CreateProjectFromEnvironment:output_type -> gitpod.v1.CreateProjectFromEnvironmentResponse
+	13, // 78: gitpod.v1.ProjectService.GetProject:output_type -> gitpod.v1.GetProjectResponse
+	15, // 79: gitpod.v1.ProjectService.UpdateProject:output_type -> gitpod.v1.UpdateProjectResponse
+	17, // 80: gitpod.v1.ProjectService.ListProjects:output_type -> gitpod.v1.ListProjectsResponse
+	19, // 81: gitpod.v1.ProjectService.DeleteProject:output_type -> gitpod.v1.DeleteProjectResponse
+	21, // 82: gitpod.v1.ProjectService.ListProjectPolicies:output_type -> gitpod.v1.ListProjectPoliciesResponse
+	23, // 83: gitpod.v1.ProjectService.CreateProjectPolicy:output_type -> gitpod.v1.CreateProjectPolicyResponse
+	27, // 84: gitpod.v1.ProjectService.DeleteProjectPolicy:output_type -> gitpod.v1.DeleteProjectPolicyResponse
+	25, // 85: gitpod.v1.ProjectService.UpdateProjectPolicy:output_type -> gitpod.v1.UpdateProjectPolicyResponse
+	29, // 86: gitpod.v1.ProjectService.ListProjectEnvironmentClasses:output_type -> gitpod.v1.ListProjectEnvironmentClassesResponse
+	31, // 87: gitpod.v1.ProjectService.UpdateProjectEnvironmentClasses:output_type -> gitpod.v1.UpdateProjectEnvironmentClassesResponse
+	73, // [73:88] is the sub-list for method output_type
+	58, // [58:73] is the sub-list for method input_type
+	58, // [58:58] is the sub-list for extension type_name
+	58, // [58:58] is the sub-list for extension extendee
+	0,  // [0:58] is the sub-list for field type_name
 }
 
 func init() { file_gitpod_v1_project_proto_init() }
@@ -3169,7 +3231,7 @@ func file_gitpod_v1_project_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_gitpod_v1_project_proto_rawDesc), len(file_gitpod_v1_project_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   45,
+			NumMessages:   49,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -335,7 +335,10 @@ type CreateWorkflowRequest struct {
 	Description string                 `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
 	Triggers    []*WorkflowTrigger     `protobuf:"bytes,3,rep,name=triggers,proto3" json:"triggers,omitempty"`
 	Action      *WorkflowAction        `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
-	Report      *WorkflowAction        `protobuf:"bytes,5,opt,name=report,proto3" json:"report,omitempty"`
+	// Deprecated: Top-level report actions are not executed. Use report steps in action instead.
+	//
+	// Deprecated: Marked as deprecated in gitpod/v1/workflow.proto.
+	Report *WorkflowAction `protobuf:"bytes,5,opt,name=report,proto3" json:"report,omitempty"`
 	// Optional executor for the workflow. If not provided, defaults to the creator.
 	// Must be either the caller themselves or a service account.
 	Executor *Subject `protobuf:"bytes,6,opt,name=executor,proto3,oneof" json:"executor,omitempty"`
@@ -407,6 +410,7 @@ func (x *CreateWorkflowRequest) GetAction() *WorkflowAction {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in gitpod/v1/workflow.proto.
 func (x *CreateWorkflowRequest) GetReport() *WorkflowAction {
 	if x != nil {
 		return x.Report
@@ -576,8 +580,11 @@ type UpdateWorkflowRequest struct {
 	Description *string                `protobuf:"bytes,3,opt,name=description,proto3,oneof" json:"description,omitempty"`
 	Triggers    []*WorkflowTrigger     `protobuf:"bytes,4,rep,name=triggers,proto3" json:"triggers,omitempty"`
 	Action      *WorkflowAction        `protobuf:"bytes,5,opt,name=action,proto3,oneof" json:"action,omitempty"`
-	Report      *WorkflowAction        `protobuf:"bytes,6,opt,name=report,proto3,oneof" json:"report,omitempty"`
-	Executor    *Subject               `protobuf:"bytes,7,opt,name=executor,proto3,oneof" json:"executor,omitempty"`
+	// Deprecated: Top-level report actions are not executed. Use report steps in action instead.
+	//
+	// Deprecated: Marked as deprecated in gitpod/v1/workflow.proto.
+	Report   *WorkflowAction `protobuf:"bytes,6,opt,name=report,proto3,oneof" json:"report,omitempty"`
+	Executor *Subject        `protobuf:"bytes,7,opt,name=executor,proto3,oneof" json:"executor,omitempty"`
 	// When set, enables or disables the workflow. A disabled workflow will not
 	// be triggered by any automatic trigger and manual starts are rejected.
 	Disabled *bool `protobuf:"varint,8,opt,name=disabled,proto3,oneof" json:"disabled,omitempty"`
@@ -656,6 +663,7 @@ func (x *UpdateWorkflowRequest) GetAction() *WorkflowAction {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in gitpod/v1/workflow.proto.
 func (x *UpdateWorkflowRequest) GetReport() *WorkflowAction {
 	if x != nil {
 		return x.Report
@@ -3159,7 +3167,10 @@ type Workflow_Spec struct {
 	state    protoimpl.MessageState `protogen:"open.v1"`
 	Triggers []*WorkflowTrigger     `protobuf:"bytes,3,rep,name=triggers,proto3" json:"triggers,omitempty"`
 	Action   *WorkflowAction        `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
-	Report   *WorkflowAction        `protobuf:"bytes,5,opt,name=report,proto3" json:"report,omitempty"`
+	// Deprecated: Top-level report actions are not executed. Use report steps in action instead.
+	//
+	// Deprecated: Marked as deprecated in gitpod/v1/workflow.proto.
+	Report *WorkflowAction `protobuf:"bytes,5,opt,name=report,proto3" json:"report,omitempty"`
 	// Marks workflow as pending deletion
 	Deleting bool `protobuf:"varint,6,opt,name=deleting,proto3" json:"deleting,omitempty"`
 	// When true, the workflow will not be triggered by any automatic trigger
@@ -3221,6 +3232,7 @@ func (x *Workflow_Spec) GetAction() *WorkflowAction {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in gitpod/v1/workflow.proto.
 func (x *Workflow_Spec) GetReport() *WorkflowAction {
 	if x != nil {
 		return x.Report
@@ -4578,12 +4590,15 @@ func (x *WorkflowExecution_Metadata) GetExecutor() *Subject {
 
 // WorkflowExecutionSpec contains the specification used for this execution.
 type WorkflowExecution_Spec struct {
-	state         protoimpl.MessageState    `protogen:"open.v1"`
-	Session       string                    `protobuf:"bytes,1,opt,name=session,proto3" json:"session,omitempty"`
-	DesiredPhase  WorkflowExecutionPhase    `protobuf:"varint,2,opt,name=desired_phase,json=desiredPhase,proto3,enum=gitpod.v1.WorkflowExecutionPhase" json:"desired_phase,omitempty"`
-	Trigger       *WorkflowExecutionTrigger `protobuf:"bytes,3,opt,name=trigger,proto3" json:"trigger,omitempty"`
-	Action        *WorkflowAction           `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
-	Report        *WorkflowAction           `protobuf:"bytes,5,opt,name=report,proto3" json:"report,omitempty"`
+	state        protoimpl.MessageState    `protogen:"open.v1"`
+	Session      string                    `protobuf:"bytes,1,opt,name=session,proto3" json:"session,omitempty"`
+	DesiredPhase WorkflowExecutionPhase    `protobuf:"varint,2,opt,name=desired_phase,json=desiredPhase,proto3,enum=gitpod.v1.WorkflowExecutionPhase" json:"desired_phase,omitempty"`
+	Trigger      *WorkflowExecutionTrigger `protobuf:"bytes,3,opt,name=trigger,proto3" json:"trigger,omitempty"`
+	Action       *WorkflowAction           `protobuf:"bytes,4,opt,name=action,proto3" json:"action,omitempty"`
+	// Deprecated: Top-level report actions are not executed. Use report steps in action instead.
+	//
+	// Deprecated: Marked as deprecated in gitpod/v1/workflow.proto.
+	Report        *WorkflowAction `protobuf:"bytes,5,opt,name=report,proto3" json:"report,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4646,6 +4661,7 @@ func (x *WorkflowExecution_Spec) GetAction() *WorkflowAction {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in gitpod/v1/workflow.proto.
 func (x *WorkflowExecution_Spec) GetReport() *WorkflowAction {
 	if x != nil {
 		return x.Report
@@ -5327,7 +5343,7 @@ var File_gitpod_v1_workflow_proto protoreflect.FileDescriptor
 
 const file_gitpod_v1_workflow_proto_rawDesc = "" +
 	"\n" +
-	"\x18gitpod/v1/workflow.proto\x12\tgitpod.v1\x1a\x1bbuf/validate/validate.proto\x1a\x15gitpod/v1/agent.proto\x1a\x15gitpod/v1/count.proto\x1a\x18gitpod/v1/identity.proto\x1a\x1agitpod/v1/pagination.proto\x1a\x15gitpod/v1/usage.proto\x1a\x1egitpod/v1/workflow_error.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcb\x05\n" +
+	"\x18gitpod/v1/workflow.proto\x12\tgitpod.v1\x1a\x1bbuf/validate/validate.proto\x1a\x15gitpod/v1/agent.proto\x1a\x15gitpod/v1/count.proto\x1a\x18gitpod/v1/identity.proto\x1a\x1agitpod/v1/pagination.proto\x1a\x15gitpod/v1/usage.proto\x1a\x1egitpod/v1/workflow_error.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xcf\x05\n" +
 	"\x15CreateWorkflowRequest\x12v\n" +
 	"\x04name\x18\x01 \x01(\tBb\xbaH_\xba\x01\\\n" +
 	"\vname_length\x12(Name must be between 1 and 80 characters\x1a#size(this) >= 1 && size(this) <= 80R\x04name\x12{\n" +
@@ -5335,8 +5351,8 @@ const file_gitpod_v1_workflow_proto_rawDesc = "" +
 	"\x12description_length\x12*Description must be at most 500 characters\x1a\x11size(this) <= 500R\vdescription\x12\xa3\x01\n" +
 	"\btriggers\x18\x03 \x03(\v2\x1a.gitpod.v1.WorkflowTriggerBk\xbaHh\xba\x01e\n" +
 	"\x0etriggers_count\x12.Automation must have between 1 and 10 triggers\x1a#size(this) >= 1 && size(this) <= 10R\btriggers\x129\n" +
-	"\x06action\x18\x04 \x01(\v2\x19.gitpod.v1.WorkflowActionB\x06\xbaH\x03\xc8\x01\x01R\x06action\x121\n" +
-	"\x06report\x18\x05 \x01(\v2\x19.gitpod.v1.WorkflowActionR\x06report\x123\n" +
+	"\x06action\x18\x04 \x01(\v2\x19.gitpod.v1.WorkflowActionB\x06\xbaH\x03\xc8\x01\x01R\x06action\x125\n" +
+	"\x06report\x18\x05 \x01(\v2\x19.gitpod.v1.WorkflowActionB\x02\x18\x01R\x06report\x123\n" +
 	"\bexecutor\x18\x06 \x01(\v2\x12.gitpod.v1.SubjectH\x00R\bexecutor\x88\x01\x01\x12&\n" +
 	"\bagent_id\x18\a \x01(\tB\v\xbaH\b\xd8\x01\x01r\x03\xb0\x01\x01R\aagentId\x12?\n" +
 	"\x0ecodex_settings\x18\b \x01(\v2\x18.gitpod.v1.CodexSettingsR\rcodexSettingsB\v\n" +
@@ -5347,7 +5363,7 @@ const file_gitpod_v1_workflow_proto_rawDesc = "" +
 	"\vworkflow_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\n" +
 	"workflowId\"F\n" +
 	"\x13GetWorkflowResponse\x12/\n" +
-	"\bworkflow\x18\x01 \x01(\v2\x13.gitpod.v1.WorkflowR\bworkflow\"\xe3\x06\n" +
+	"\bworkflow\x18\x01 \x01(\v2\x13.gitpod.v1.WorkflowR\bworkflow\"\xe7\x06\n" +
 	"\x15UpdateWorkflowRequest\x12)\n" +
 	"\vworkflow_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\n" +
 	"workflowId\x12{\n" +
@@ -5357,8 +5373,8 @@ const file_gitpod_v1_workflow_proto_rawDesc = "" +
 	"\x12description_length\x12*Description must be at most 500 characters\x1a\x11size(this) <= 500H\x01R\vdescription\x88\x01\x01\x12\x89\x01\n" +
 	"\btriggers\x18\x04 \x03(\v2\x1a.gitpod.v1.WorkflowTriggerBQ\xbaHN\xba\x01K\n" +
 	"\x0etriggers_count\x12'Automation can have at most 10 triggers\x1a\x10size(this) <= 10R\btriggers\x126\n" +
-	"\x06action\x18\x05 \x01(\v2\x19.gitpod.v1.WorkflowActionH\x02R\x06action\x88\x01\x01\x126\n" +
-	"\x06report\x18\x06 \x01(\v2\x19.gitpod.v1.WorkflowActionH\x03R\x06report\x88\x01\x01\x123\n" +
+	"\x06action\x18\x05 \x01(\v2\x19.gitpod.v1.WorkflowActionH\x02R\x06action\x88\x01\x01\x12:\n" +
+	"\x06report\x18\x06 \x01(\v2\x19.gitpod.v1.WorkflowActionB\x02\x18\x01H\x03R\x06report\x88\x01\x01\x123\n" +
 	"\bexecutor\x18\a \x01(\v2\x12.gitpod.v1.SubjectH\x04R\bexecutor\x88\x01\x01\x12\x1f\n" +
 	"\bdisabled\x18\b \x01(\bH\x05R\bdisabled\x88\x01\x01\x12\x1e\n" +
 	"\bagent_id\x18\t \x01(\tH\x06R\aagentId\x88\x01\x01\x12D\n" +
@@ -5485,7 +5501,7 @@ const file_gitpod_v1_workflow_proto_rawDesc = "" +
 	"\x19workflow_execution_action\x18\x01 \x01(\v2\".gitpod.v1.WorkflowExecutionActionR\x17workflowExecutionAction\"q\n" +
 	"$CancelWorkflowExecutionActionRequest\x12I\n" +
 	"\x1cworkflow_execution_action_id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x19workflowExecutionActionId\"'\n" +
-	"%CancelWorkflowExecutionActionResponse\"\x94\x06\n" +
+	"%CancelWorkflowExecutionActionResponse\"\x98\x06\n" +
 	"\bWorkflow\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x128\n" +
 	"\bmetadata\x18\x02 \x01(\v2\x1c.gitpod.v1.Workflow.MetadataR\bmetadata\x12,\n" +
@@ -5500,11 +5516,11 @@ const file_gitpod_v1_workflow_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x1a\xb8\x02\n" +
+	"updated_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x1a\xbc\x02\n" +
 	"\x04Spec\x126\n" +
 	"\btriggers\x18\x03 \x03(\v2\x1a.gitpod.v1.WorkflowTriggerR\btriggers\x121\n" +
-	"\x06action\x18\x04 \x01(\v2\x19.gitpod.v1.WorkflowActionR\x06action\x121\n" +
-	"\x06report\x18\x05 \x01(\v2\x19.gitpod.v1.WorkflowActionR\x06report\x12\x1a\n" +
+	"\x06action\x18\x04 \x01(\v2\x19.gitpod.v1.WorkflowActionR\x06action\x125\n" +
+	"\x06report\x18\x05 \x01(\v2\x19.gitpod.v1.WorkflowActionB\x02\x18\x01R\x06report\x12\x1a\n" +
 	"\bdeleting\x18\x06 \x01(\bR\bdeleting\x12\x1a\n" +
 	"\bdisabled\x18\a \x01(\bR\bdisabled\x12\x19\n" +
 	"\bagent_id\x18\b \x01(\tR\aagentId\x12?\n" +
@@ -5542,7 +5558,7 @@ const file_gitpod_v1_workflow_proto_rawDesc = "" +
 	"\ffrom_trigger\x18\x04 \x01(\v2-.gitpod.v1.WorkflowTriggerContext.FromTriggerH\x00R\vfromTrigger\x1a=\n" +
 	"\bProjects\x121\n" +
 	"\vproject_ids\x18\x01 \x03(\tB\x10\xbaH\r\x92\x01\n" +
-	"\x10\xf4\x03\"\x05r\x03\xb0\x01\x01R\n" +
+	"\x10\xe8\a\"\x05r\x03\xb0\x01\x01R\n" +
 	"projectIds\x1a\xe8\x03\n" +
 	"\fRepositories\x12h\n" +
 	"\x0frepository_urls\x18\x01 \x01(\v2=.gitpod.v1.WorkflowTriggerContext.Repositories.RepositoryURLsH\x00R\x0erepositoryUrls\x12h\n" +
@@ -5558,16 +5574,16 @@ const file_gitpod_v1_workflow_proto_rawDesc = "" +
 	"\x06prompt\x18\x01 \x01(\tBy\xbaHv\xba\x01s\n" +
 	"\x13agent_prompt_length\x124Agent prompt must be between 1 and 20,000 characters\x1a&size(this) >= 1 && size(this) <= 20000R\x06prompt\x1a\r\n" +
 	"\vFromTriggerB\t\n" +
-	"\acontext\"\xa0\x06\n" +
+	"\acontext\"\xa3\x06\n" +
 	"\x0eWorkflowAction\x12@\n" +
 	"\x06limits\x18\x01 \x01(\v2 .gitpod.v1.WorkflowAction.LimitsB\x06\xbaH\x03\xc8\x01\x01R\x06limits\x12\x94\x01\n" +
 	"\x05steps\x18\x02 \x03(\v2\x17.gitpod.v1.WorkflowStepBe\xbaHb\xba\x01_\n" +
-	"\vsteps_count\x12+Automation must have between 1 and 50 steps\x1a#size(this) >= 1 && size(this) <= 50R\x05steps\x1a\xb4\x04\n" +
+	"\vsteps_count\x12+Automation must have between 1 and 50 steps\x1a#size(this) >= 1 && size(this) <= 50R\x05steps\x1a\xb7\x04\n" +
 	"\x06Limits\x12\x89\x01\n" +
 	"\fmax_parallel\x18\x01 \x01(\x05Bf\xbaHc\xba\x01`\n" +
-	"\x12max_parallel_range\x121Maximum parallel actions must be between 1 and 25\x1a\x17this >= 1 && this <= 25R\vmaxParallel\x12\x7f\n" +
-	"\tmax_total\x18\x02 \x01(\x05Bb\xbaH_\xba\x01\\\n" +
-	"\x0fmax_total_range\x12/Maximum total actions must be between 1 and 100\x1a\x18this >= 1 && this <= 100R\bmaxTotal\x12R\n" +
+	"\x12max_parallel_range\x121Maximum parallel actions must be between 1 and 25\x1a\x17this >= 1 && this <= 25R\vmaxParallel\x12\x81\x01\n" +
+	"\tmax_total\x18\x02 \x01(\x05Bd\xbaHa\xba\x01^\n" +
+	"\x0fmax_total_range\x120Maximum total actions must be between 1 and 1000\x1a\x19this >= 1 && this <= 1000R\bmaxTotal\x12R\n" +
 	"\rper_execution\x18\x03 \x01(\v2-.gitpod.v1.WorkflowAction.Limits.PerExecutionR\fperExecution\x1aD\n" +
 	"\fPerExecution\x124\n" +
 	"\bmax_time\x18\x01 \x01(\v2\x19.google.protobuf.DurationR\amaxTime:\x82\x01\xbaH\x7f\x1a}\n" +
@@ -5637,7 +5653,7 @@ const file_gitpod_v1_workflow_proto_rawDesc = "" +
 	"\x06Manual\x1aE\n" +
 	"\x04Time\x12=\n" +
 	"\ftriggered_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\vtriggeredAtB\t\n" +
-	"\atriggerJ\x04\b\x05\x10\x06R\bincident\"\x98\n" +
+	"\atriggerJ\x04\b\x05\x10\x06R\bincident\"\x9c\n" +
 	"\n" +
 	"\x11WorkflowExecution\x12\x18\n" +
 	"\x02id\x18\x01 \x01(\tB\b\xbaH\x05r\x03\xb0\x01\x01R\x02id\x12A\n" +
@@ -5652,13 +5668,13 @@ const file_gitpod_v1_workflow_proto_rawDesc = "" +
 	"\vfinished_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
 	"finishedAt\x12,\n" +
 	"\acreator\x18\x04 \x01(\v2\x12.gitpod.v1.SubjectR\acreator\x12.\n" +
-	"\bexecutor\x18\x05 \x01(\v2\x12.gitpod.v1.SubjectR\bexecutor\x1a\x8d\x02\n" +
+	"\bexecutor\x18\x05 \x01(\v2\x12.gitpod.v1.SubjectR\bexecutor\x1a\x91\x02\n" +
 	"\x04Spec\x12\x18\n" +
 	"\asession\x18\x01 \x01(\tR\asession\x12F\n" +
 	"\rdesired_phase\x18\x02 \x01(\x0e2!.gitpod.v1.WorkflowExecutionPhaseR\fdesiredPhase\x12=\n" +
 	"\atrigger\x18\x03 \x01(\v2#.gitpod.v1.WorkflowExecutionTriggerR\atrigger\x121\n" +
-	"\x06action\x18\x04 \x01(\v2\x19.gitpod.v1.WorkflowActionR\x06action\x121\n" +
-	"\x06report\x18\x05 \x01(\v2\x19.gitpod.v1.WorkflowActionR\x06report\x1a\x93\x04\n" +
+	"\x06action\x18\x04 \x01(\v2\x19.gitpod.v1.WorkflowActionR\x06action\x125\n" +
+	"\x06report\x18\x05 \x01(\v2\x19.gitpod.v1.WorkflowActionB\x02\x18\x01R\x06report\x1a\x93\x04\n" +
 	"\x06Status\x12\x18\n" +
 	"\asession\x18\x01 \x01(\tR\asession\x127\n" +
 	"\x05phase\x18\x02 \x01(\x0e2!.gitpod.v1.WorkflowExecutionPhaseR\x05phase\x120\n" +

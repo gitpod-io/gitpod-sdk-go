@@ -240,6 +240,17 @@ type ProjectServiceClient interface {
 	//	pagination:
 	//	  pageSize: 20
 	//	```
+	//
+	// - List projects with matching annotations:
+	//
+	//	Retrieves projects that contain every specified annotation key-value pair.
+	//
+	//	```yaml
+	//	filter:
+	//	  annotations:
+	//	    example.com/source: "automation"
+	//	    example.com/purpose: "review"
+	//	```
 	ListProjects(ctx context.Context, in *ListProjectsRequest, opts ...grpc.CallOption) (*ListProjectsResponse, error)
 	// Deletes a project permanently.
 	//
@@ -733,6 +744,17 @@ type ProjectServiceServer interface {
 	//	```yaml
 	//	pagination:
 	//	  pageSize: 20
+	//	```
+	//
+	// - List projects with matching annotations:
+	//
+	//	Retrieves projects that contain every specified annotation key-value pair.
+	//
+	//	```yaml
+	//	filter:
+	//	  annotations:
+	//	    example.com/source: "automation"
+	//	    example.com/purpose: "review"
 	//	```
 	ListProjects(context.Context, *ListProjectsRequest) (*ListProjectsResponse, error)
 	// Deletes a project permanently.
